@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | Interactive rating component</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution {
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .attribution a {
+      color: hsl(228, 45%, 44%);
+    }
+
+    :root {
+      --White: hsl(0, 0%, 100%);
+      --Light-grey: hsl(217, 12%, 63%);
+      --Dark-Blue: hsl(213, 19%, 18%);
+      --Very-Dark-Blue: hsl(216, 12%, 8%);
+      --Light-grey-opacity: hsla(217, 12%, 63%, 0.1);
+      --Orange: hsl(25, 97%, 53%)
+    }
+
+    body {
+      font-family: 'Overpass', sans-serif;
+      background-color: var(--Very-Dark-Blue);
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    p,
+    button
+     {
+      color: var(--Light-grey);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .main {
+      display: grid;
+      width: 360px;
+      height: auto;
+      padding: 30px 20px 30px 20px;
+      border-radius: 20px;
+      background-color: var(--Dark-Blue);
+    }
+
+    .star {
+      background-color: var(--Light-grey-opacity);
+      padding: 15px;
+      border-radius: 50%;
+    }
+
+    .title {
+      color: var(--White);
+      font-size: 25px;
+      font-weight: 700;
+      margin-top: 20px;
+    }
+
+    .description {
+      font-size: 15px;
+      font-weight: 400;
+      margin-top: 15px;
+    }
+
+    .ratings {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      width: 350px;
+
+    }
+
+    .rating {
+      background-color: var(--Light-grey-opacity);
+      color: var(--Light-grey);
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rating:hover {
+      background-color: var(--White);
+      color: var(--Light-grey);
+    }
+
+    .rating:active {
+      background-color: var(--Orange);
+      color: var(--Dark-Blue);
+    }
+
+
+
+    .submit {
+      background-color: var(--Orange);
+      color: var(--Very-Dark-Blue);
+      border: none;
+      border-radius: 20px;
+      width: 97%;
+      height: 40px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      margin: 25px 0 10px 0;
+    }
+
+    .submit:active {
+      background-color: var(--White);
+      color: var(--Dark-Blue);
+    }
+
+    .submit-card {
+      display: grid;
+      align-items: center;
+      width: 360px;
+      height: auto;
+      padding: 30px 20px 30px 20px;
+      border-radius: 20px;
+      background-color: var(--Dark-Blue);
+      text-align: center
+    }
+
+    .thank-you {
+      width: 200px;
+      margin: 0 auto;
+    }
+    .selected-rating {
+      background-color: var(--Light-grey-opacity);
+      color: var(--Orange);
+      border-radius: 20px;
+      width: 200px;
+      padding: 8px;
+      margin: 30px auto 35px auto;
+    } 
+    h2 {
+      color: var(--White);
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0 0 15px 0;
+    }
+    </style>
+</head>
+
+<body>
+
+  <div class="main">
+    <img src="images/icon-star.svg" alt="star" class="star"> 
+    <p class="title">How did we do?</p>
+    <p class="description">
+      Please let us know how we did with your support
+      request. All feedback is appreciated to help us improve
+      our offering!
+    </p>
+    <div class="ratings">
+      <button class="rating">1</button>
+      <button class="rating">2</button>
+      <button class="rating">3</button>
+      <button class="rating">4</button>
+      <button class="rating">5</button>
+    </div>
+    <button class="submit">SUBMIT</button>
+  </div>
+
+  <div class="submit-card" style="display:none ;">
+    <img src="./images/illustration-thank-you.svg" alt="thank you" class="thank-you">
+    <p class="selected-rating">You selected 4 out of 5</p>
+    <h2>Thank you!</h2>
+    <p>We appreciate you taking the time to give a rating. If you ever need more support, don't hesitate to get in
+      touch!</p>
+  </div>
+
+
+
+  <script>
+    const ratingButtons = document.querySelectorAll('.rating');
+    ratingButtons.forEach(btn => {
+      btn.addEventListener('click', function () {
+        ratingButtons.forEach(b => b.classList.remove('selected'));
+        this.classList.add('selected');
+      });
+    });
+
+    const submitButton = document.querySelector('.submit');
+    const mainCard = document.querySelector('.main');
+    const submitCard = document.querySelector('.submit-card');
+    const selectedRating = document.querySelector('.selected-rating');
+
+    submitButton.addEventListener('click', function () {
+      const selected = document.querySelector('.rating.selected');
+      if (selected) {
+        const ratingValue = selected.textContent;
+        selectedRating.textContent = `You selected ${ratingValue} out of 5`;
+        mainCard.style.display = 'none';
+        submitCard.style.display = 'grid';
+      } else {
+        alert('Please select a rating before submitting.');
+      }
+    });
+  </script>
+</body>
+
+</html>
