@@ -1,0 +1,81 @@
+
+/* ==========================================================================
+   1. THE GLOBAL RESET & BOX MODEL
+   ========================================================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. DESIGN SYSTEM / CSS VARIABLES
+   ========================================================================== */
+:root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Poppins', var(--font-sans);
+
+    /* Accessible color palette */
+    --clr-primary: #2563eb;       /* Royal Blue */
+    --clr-neutral-900: #0f172a;   /* Deep Slate (Text) */
+    --clr-neutral-100: #f8fafc;   /* Off-white (Background) */
+
+    /* Standard Design Tokens */
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --transition-smooth: 0.3s ease;
+}
+
+/* ==========================================================================
+   3. DOCUMENT BASE SETUP
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    /* Keeps the footer down even if the page has little content */
+    height: 100%; 
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--clr-neutral-100);
+    color: var(--clr-neutral-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased; /* Makes fonts look sharper on Mac/iOS */
+    min-height: 100%;
+}
+
+/* ==========================================================================
+   4. TYPOGRAPHY & ELEMENT DEFAULTS
+   ========================================================================== */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+a {
+    text-align: inherit;
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+
+/* Fixes responsive images so they don't break layouts */
+img, picture, video, svg {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+
+/* Inherit fonts for inputs and buttons (otherwise they use ugly browser defaults) */
+input, button, textarea, select {
+    font: inherit;
+}
+
+/* Remove list dots by default for cleaner navigation layouts */
+ul, ol {
+    list-style: none;
+}
+
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
