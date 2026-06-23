@@ -1,8 +1,9 @@
-
 /* ==========================================================================
    1. THE GLOBAL RESET & BOX MODEL
    ========================================================================== */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -16,9 +17,12 @@
     --font-heading: 'Poppins', var(--font-sans);
 
     /* Accessible color palette */
-    --clr-primary: #2563eb;       /* Royal Blue */
-    --clr-neutral-900: #0f172a;   /* Deep Slate (Text) */
-    --clr-neutral-100: #f8fafc;   /* Off-white (Background) */
+    --clr-primary: #2563eb;
+    /* Royal Blue */
+    --clr-neutral-900: #0f172a;
+    /* Deep Slate (Text) */
+    --clr-neutral-100: #f8fafc;
+    /* Off-white (Background) */
 
     /* Standard Design Tokens */
     --radius-md: 8px;
@@ -32,7 +36,7 @@
 html {
     scroll-behavior: smooth;
     /* Keeps the footer down even if the page has little content */
-    height: 100%; 
+    height: 100%;
 }
 
 body {
@@ -40,12 +44,15 @@ body {
     background-color: var(--clr-neutral-100);
     color: var(--clr-neutral-900);
     line-height: 1.6;
-    -webkit-font-smoothing: antialiased; /* Makes fonts look sharper on Mac/iOS */
+    -webkit-font-smoothing: antialiased;
+    /* Makes fonts look sharper on Mac/iOS */
     min-height: 100%;
     display: flex;
+    justify-content: center;
     position: relative;
 }
-.background{
+
+.background {
     position: absolute;
     top: 0;
     left: 0;
@@ -53,7 +60,39 @@ body {
     height: 100%;
     object-fit: cover;
 }
-.pattern-lines{
+
+.background-container {
+    display: none
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 3;
+}
+.form-group { margin-bottom: 1rem; }
+.avatar-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin-top: 0.5rem;
+}
+.logo {
+    position: absolute;
+    z-index: 1;
+    top: 3rem;
+    left: 50%;
+    width: 280px;
+    height: 40px;
+    object-fit: cover;
+
+}
+
+.pattern-lines {
     z-index: 1;
     position: absolute;
     top: 0;
@@ -62,25 +101,28 @@ body {
     height: 100%;
     object-fit: cover;
 }
-.pattern-squiggly-line-top{
+
+.pattern-squiggly-line-top {
     z-index: 2;
     position: absolute;
-    top: 4rem;
+    top: 6rem;
     right: 0;
     width: 30%;
     height: 25%;
     object-fit: cover;
 }
-.pattern-squiggly-line-bottom{
+
+.pattern-squiggly-line-bottom {
     z-index: 2;
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 60%;
-    height: 60%;
+    width: 55%;
+    height: 46%;
     object-fit: cover;
 }
-.pattern-circles{
+
+.pattern-circles {
     z-index: 1;
     position: absolute;
     top: 40%;
@@ -90,10 +132,14 @@ body {
     object-fit: cover;
 
 }
+
 /* ==========================================================================
    4. TYPOGRAPHY & ELEMENT DEFAULTS
    ========================================================================== */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
     font-family: var(--font-heading);
     line-height: 1.2;
     font-weight: 700;
@@ -107,21 +153,36 @@ a {
 }
 
 /* Fixes responsive images so they don't break layouts */
-img, picture, video, svg {
+img,
+picture,
+video,
+svg {
     max-width: 100%;
     display: block;
     height: auto;
 }
 
 /* Inherit fonts for inputs and buttons (otherwise they use ugly browser defaults) */
-input, button, textarea, select {
+input,
+button,
+textarea,
+select {
     font: inherit;
 }
 
 /* Remove list dots by default for cleaner navigation layouts */
-ul, ol {
+ul,
+ol {
     list-style: none;
 }
 
-    .attribution { font-size: 11px; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
+.attribution {
+    font-size: 11px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+
+/* Form spacing and avatar preview */
