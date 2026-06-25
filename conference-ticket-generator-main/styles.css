@@ -1,6 +1,8 @@
 /* ==========================================================================
    1. THE GLOBAL RESET & BOX MODEL
    ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;700;800&display=swap');
+
 *,
 *::before,
 *::after {
@@ -13,16 +15,20 @@
    2. DESIGN SYSTEM / CSS VARIABLES
    ========================================================================== */
 :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-heading: 'Poppins', var(--font-sans);
+    --font-sans: 'Inconsolata', monospace;
+    --font-heading: var(--font-sans);
 
-    /* Accessible color palette */
-    --clr-primary: #2563eb;
-    /* Royal Blue */
-    --clr-neutral-900: #0f172a;
-    /* Deep Slate (Text) */
-    --clr-neutral-100: #f8fafc;
-    /* Off-white (Background) */
+    /* Color Palette */
+    --clr-neutral-0: hsl(0, 0%, 100%);
+    --clr-neutral-300: hsl(252, 6%, 83%);
+    --clr-neutral-500: hsl(245, 15%, 58%);
+    --clr-neutral-700: hsl(245, 19%, 35%);
+    --clr-neutral-900: hsl(248, 70%, 10%);
+
+    --clr-orange-500: hsl(7, 88%, 67%);
+    --clr-orange-700: hsl(7, 71%, 60%);
+
+    --gradient-text: linear-gradient(to right, hsl(7, 86%, 67%), hsl(0, 0%, 100%));
 
     /* Standard Design Tokens */
     --radius-md: 8px;
@@ -62,7 +68,7 @@ body {
 }
 
 .background-container {
-    display: none
+    display: flex;
 }
 
 .main {
@@ -71,8 +77,12 @@ body {
     justify-content: center;
     flex-direction: column;
     z-index: 3;
+    width: 60%}
+
+.form-group {
+    margin-bottom: 1rem;
 }
-.form-group { margin-bottom: 1rem; }
+
 .avatar-preview img {
     width: 120px;
     height: 120px;
@@ -81,11 +91,13 @@ body {
     display: block;
     margin-top: 0.5rem;
 }
+
 .logo {
     position: absolute;
     z-index: 1;
     top: 3rem;
     left: 50%;
+    transform: translateX(-50%);
     width: 280px;
     height: 40px;
     object-fit: cover;
@@ -103,7 +115,7 @@ body {
 }
 
 .pattern-squiggly-line-top {
-    z-index: 2;
+    z-index: 1;
     position: absolute;
     top: 6rem;
     right: 0;
@@ -113,7 +125,7 @@ body {
 }
 
 .pattern-squiggly-line-bottom {
-    z-index: 2;
+    z-index: 1;
     position: absolute;
     bottom: 0;
     left: 0;
@@ -143,8 +155,35 @@ h4 {
     font-family: var(--font-heading);
     line-height: 1.2;
     font-weight: 700;
+    z-index: 3;
 }
 
+h1{
+    font-size: 3.5rem;
+    text-align: center;
+    margin-top: 5rem;
+    margin-bottom: 1rem;
+    color: var(--clr-neutral-0);
+
+}
+h2,p{
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--clr-neutral-300);
+}
+h3{
+    font-size: 1rem;
+    text-align: left;
+    margin-bottom: 1rem;
+    color: var(--clr-neutral-500);
+}
+label{
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--clr-neutral-0);
+
+}
 a {
     text-align: inherit;
     text-decoration: none;
@@ -186,3 +225,72 @@ ol {
 }
 
 /* Form spacing and avatar preview */
+
+.form-fieldset {
+    margin-bottom: 1rem;
+    border: none;
+    padding: 0;
+    height: 100%;
+    width: 600px;
+
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+}
+
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 1.5rem;
+    border: 1px dashed var(--clr-neutral-500);
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+
+}
+
+#upload-icon {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem;
+    border-radius: 20%;
+    background-color: rgba(255, 255, 255, 0.2);
+
+}
+#info-icon {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 0.8rem;
+    background-color: rgba(255, 255, 255, 0.1);
+
+}
+.info-container{
+display:flex;
+align-items: flex-start;
+height: 40px;
+width: 480px;
+justify-content: flex-start;
+padding-right: 2rem;
+margin-top: 0.8rem;
+}
+
+textarea,
+input {
+    padding: 1.2rem;
+    border: 1px solid var(--clr-neutral-500);
+    border-radius: 0.7rem;
+    color: var(--clr-neutral-0);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.4rem;
+}
+    
