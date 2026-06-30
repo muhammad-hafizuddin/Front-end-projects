@@ -1,67 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
+
   <title>Frontend Mentor | Conference ticket generator</title>
   <link rel="stylesheet" href="styles.css">
 
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
 
 </head>
+
 <body>
   <main class="main">
     <h1>Your Journey to Coding Conf 2026 Starts Here!</h1>
     <h2>Secure your spot at next year's biggest coding conference.</h2>
 
-      <form action="/submit-detail" method="POST">
-    
-    <fieldset class="form-fieldset">
+    <form action="/submit-detail" method="POST">
+      <fieldset class="form-fieldset">
         <div class="form-group">
           <label for="avatar-input">Upload Avatar</label>
           <div class="upload-container">
             <input type="file" id="avatar-input" name="avatar" accept="image/png, image/jpeg" style="display: none;">
-            <label for="avatar-input">
+            <label for="avatar-input" class="upload-label">
               <img id="upload-icon" src="./assets/images/icon-upload.svg" alt="Upload Icon">
             </label>
             <p>Drag and drop or click to upload</p>
           </div>
           <div class="info-container">
-               <img id="info-icon" src="./assets/images/icon-info.svg" alt="Upload Icon">
-                <h3>Upload your photo (PNG or JPG, max size 500KB)</h3>
+            <img id="info-icon" src="./assets/images/icon-info.svg" alt="Upload Icon">
+            <h3>Upload your photo (PNG or JPG, max size 500KB)</h3>
           </div>
         </div>
 
         <div class="form-group">
-            <label for="user-name">Full Name</label>
-            <input type="text" id="user-name" name="name" required placeholder="John Doe">
+          <label for="user-name">Full Name</label>
+          <input type="text" id="user-name" name="name" required placeholder="John Doe">
         </div>
 
         <div class="form-group">
-            <label for="user-email">Email Address</label>
-            <input type="email" id="user-email" name="email" required placeholder="john@example.com">
+          <label for="user-email">Email Address</label>
+          <input type="email" id="user-email" name="email" required placeholder="john@example.com">
         </div>
 
         <div class="form-group">
-            <label for="user-message">Github Username</label>
-            <input id="username" type="text" name="github-username" required placeholder="Enter your Github username...">
+          <label for="user-message">Github Username</label>
+          <input id="username" type="text" name="github-username" required placeholder="Enter your Github username...">
         </div>
 
         <button type="submit" class="ticket-button">Generate My Ticket</button>
-    </fieldset>
+      </fieldset>
 
-</form>
+    </form>
   </main>
   <div class="background-container">
     <img src="./assets/images/logo-full.svg" alt="logo" class="logo">
     <img src="./assets/images/background-desktop.png" alt="Background" class="background">
     <img src="./assets/images/pattern-lines.svg" alt="pattern-lines" class="pattern-lines">
-    <img src="./assets/images/pattern-squiggly-line-top.svg" alt="pattern-squiggly-line-top" class="pattern-squiggly-line-top">
-    <img src="./assets/images/pattern-squiggly-line-bottom-desktop .svg" alt="pattern-squiggly-line-bottom" class="pattern-squiggly-line-bottom">
-</div>
+    <img src="./assets/images/pattern-squiggly-line-top.svg" alt="pattern-squiggly-line-top"
+      class="pattern-squiggly-line-top">
+    <img src="./assets/images/pattern-squiggly-line-bottom-desktop.svg" alt="pattern-squiggly-line-bottom"
+      class="pattern-squiggly-line-bottom">
+
+  </div>
 
   <!-- <script>
     (function(){
@@ -77,6 +82,7 @@
       });
     })();
   </script> -->
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
