@@ -10,18 +10,19 @@
 
   <title>Frontend Mentor | Conference ticket generator</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="mobile.css">
 
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
 
 </head>
 
 <body>
-  <main class="main">
+  <main class="main" style="display: none;">
     <img src="./assets/images/logo-full.svg" alt="logo" class="logo">
     <h1>Your Journey to Coding Conf 2026 Starts Here!</h1>
     <h2>Secure your spot at next year's biggest coding conference.</h2>
 
-    <form action="/submit-detail" method="POST">
+    <form action="/submit-detail" method="POST" class="ticket-form" >
       <fieldset class="form-fieldset">
         <div class="form-group">
           <label for="avatar-input">Upload Avatar</label>
@@ -58,15 +59,25 @@
 
     </form>
   </main>
-  <div class="background-container">
-    
+  <main class="ticket">
+    <div class="top-text">
+       <h1 class="ticket-title">Congrats, <span id="user-name-display">Jonathan Kristof!</span> Your ticket is ready!</h1>
+       <h3>We've emailed your ticket to <span id="user-email-display">john@example.com</span> and will send updates in the run to the event</h3>
+    </div>
+    <img src="./assets/images/pattern-ticket.svg" alt="pattern-ticket" class="pattern-ticket">
+  </main>
+
+  <div class="background-container" >
     <img src="./assets/images/background-desktop.png" alt="Background" class="background-desktop">
     <img src="./assets/images/background-mobile.png" alt="Background" class="background-mobile">
+    <img src="./assets/images/background-tablet.png" alt="Background" class="background-tablet">
     <img src="./assets/images/pattern-lines.svg" alt="pattern-lines" class="pattern-lines">
     <img src="./assets/images/pattern-squiggly-line-top.svg" alt="pattern-squiggly-line-top"
       class="pattern-squiggly-line-top">
     <img src="./assets/images/pattern-squiggly-line-bottom-desktop.svg" alt="pattern-squiggly-line-bottom"
       class="pattern-squiggly-line-bottom">
+    <img src="./assets/images/pattern-squiggly-line-bottom-mobile-tablet.svg" alt="pattern-squiggly-line-bottom-mobile-tablet"
+      class="pattern-squiggly-line-bottom-mobile-tablet">
 
   </div>
 
