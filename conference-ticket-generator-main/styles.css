@@ -366,13 +366,136 @@ input:focus {
     flex-direction: column;
     z-index: 3;
     width: 100%;
-    margin-top: 2rem;
+    height:100vh;
+
+    
+}
+.ticket-logo-top{
+    width: 280px;
+    height: 40px;
+    top:-5rem;
+}
+.ticket-header {
+    display: flex;
+    position: relative;
+    justify-content: space-between;
+    align-items: center;
+    width: 680px;
+    height: 280px;
+}
+
+.top-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    margin-top:-20px;
+
 }
 .ticket-title {
     font-size: 2.6rem;
-    text-align: center;
-    color: var(--clr-neutral-500);
+    align-items: center;
+    color: var(--clr-neutral-0);
     margin-top: 2rem;
     z-index:2;
+
+}
+.ticket-subtitle {
+    align-items: center;
+    margin-top: 2rem;
+    z-index:2;
+    width:400px;
+    text-align:center;
+    margin-bottom: 5rem;
+    color: var(--clr-neutral-0);
 }
 
+.ticket-container {
+    position: relative;
+    width: 680px;
+    height: 280px;
+    margin-top: 2rem;
+    margin-left: 2rem;
+    z-index: 1;
+
+}
+.ticket-date-container{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 2;
+}
+.ticket-logo{
+    width: 280px;
+    height: 40px;
+}
+
+.ticket-date{
+    font-size: 1.2rem;
+    margin-left:4rem;
+}
+    
+.ticket-text-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    position: absolute;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    gap: 1rem;
+    z-index: 2;
+}
+
+/*USER NAME AND GITHUB USERNAME*/
+.avatar-preview{
+    width: 80px;
+    height: 80px;
+    border-radius: 20%;
+}
+.github-username-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+
+    margin-left: 1rem;
+}
+.github-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    
+}
+
+.username{
+    font-size: 1.6rem;
+    margin:0;
+}
+.icon-github {
+    width: 20px;
+    height: 20px;
+
+}
+.user-github-display-ticket{
+    font-size: 1.2rem;
+}
+
+.ticket-footer{
+    position: absolute;
+    transform: translateY(-50%) rotate(-90deg);
+    left:78%;
+    bottom: 25%;
+    z-index: 1;
+    color: var(--clr-neutral-500);
+    font-weight: 500;
+    font-size: 2rem;
+
+
+}
