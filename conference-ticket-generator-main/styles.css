@@ -426,10 +426,11 @@ input:focus {
     align-items: center;
     margin-top: 2rem;
     z-index: 2;
-    width: 400px;
+    width: 450px;
     text-align: center;
     margin-bottom: 5rem;
     color: var(--clr-neutral-0);
+    font-size:1.4rem;
 }
 
 .ticket-container {
@@ -461,7 +462,7 @@ input:focus {
 }
 
 .ticket-date {
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     margin-left: 4rem;
 }
 
