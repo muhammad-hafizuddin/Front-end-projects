@@ -37,6 +37,15 @@
     --transition-smooth: 0.3s ease;
 }
 
+/* Utility: apply gradient to text using --gradient-text */
+.gradient-text {
+    background-image: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
 /* ==========================================================================
    3. DOCUMENT BASE SETUP
    ========================================================================== */
@@ -361,7 +370,11 @@ input:focus {
 /* ==========================================================================
    5. ticket.
    ========================================================================== */
-.ticket {
+
+.email{
+    color:var(--clr-orange-500);
+}
+   .ticket {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -379,13 +392,15 @@ input:focus {
     top: -5rem;
 }
 
+
 .ticket-header {
     display: flex;
-    position: relative;
-    justify-content: space-between;
     align-items: center;
-    width: 680px;
+    justify-content: end;
+    width: 600px;
     height: 280px;
+    z-index: 3;
+    position: relative;
 }
 
 .top-text {
@@ -418,12 +433,15 @@ input:focus {
 }
 
 .ticket-container {
-    position: relative;
-    width: 680px;
+    display: flex;
+    justify-content:space-evenly;
+    flex-direction: column;
+    align-items: start; 
+    width: 600px;
     height: 280px;
-    margin-top: 2rem;
-    margin-left: 2rem;
     z-index: 1;
+    background-image: url('./assets/images/pattern-ticket.svg');
+    padding-left: 2rem;
 
 }
 
@@ -432,7 +450,6 @@ input:focus {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.5rem;
-    position: absolute;
     top: 1.5rem;
     left: 1.5rem;
     z-index: 2;
@@ -453,7 +470,6 @@ input:focus {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    position: absolute;
     bottom: 1.5rem;
     left: 1.5rem;
     gap: 1rem;
@@ -472,7 +488,6 @@ input:focus {
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
-
     margin-left: 1rem;
 }
 
@@ -492,7 +507,6 @@ input:focus {
 .icon-github {
     width: 20px;
     height: 20px;
-
 }
 
 .user-github-display-ticket {
@@ -500,14 +514,15 @@ input:focus {
 }
 
 .ticket-footer {
-    position: absolute;
     transform: translateY(-50%) rotate(-90deg);
-    left: 78%;
-    bottom: 25%;
-    z-index: 1;
+    z-index: 2;
     color: var(--clr-neutral-500);
     font-weight: 500;
     font-size: 2rem;
+    height: 30px;
+    position: absolute;
+    margin-top:3rem;
+    margin-right:1rem;
 
 
 }

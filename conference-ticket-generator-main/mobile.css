@@ -162,13 +162,6 @@
     height: 40px;
 
     }
-    .ticket-header {
-        display: flex;
-        position: relative;
-        justify-content: center;
-        align-items: center;
-        width: 375px;
-    }
 
     .top-text {
         display: flex;
@@ -196,14 +189,31 @@
         color: var(--clr-neutral-0);
         font-size: 1.4rem;
     }
-
-    .ticket-container {
-        position: relative;
-        width: 375px;
-        height: 380px;
-        z-index: 3;
+ .ticket-header {
         display: flex;
-        justify-content: flex-start;
+        align-items: center;
+        /* justify-content: end; */
+        width: 375px;
+        height: 200px;
+        z-index: 3;
+        position: relative;
+    }
+    .ticket-container {
+        display: flex;
+        justify-content:space-evenly;
+        flex-direction: column;
+        align-items: start; 
+        width: 375px;
+        height: 200px;
+        z-index: 1;
+        background-image: url('./assets/images/pattern-ticket.svg');
+        /* ensure the SVG scales down nicely on small screens */
+        background-repeat: no-repeat;
+        background-position: center left; /* adjust as needed */
+        background-size: 100% auto; /* shrink width to 85% while preserving aspect ratio */
+        padding-left: 2rem;
+
+}
 
     }
    .pattern-ticket{
@@ -213,48 +223,42 @@
     }
     .ticket-date-container{
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
         position: absolute;
         z-index: 2;
+       
     }
     .ticket-logo{
-        width: 200px;
-        height: 40px;
+        width: 180px;
+        height: 40px; 
+        margin-bottom:0 ;
     }
 
     .ticket-date{
-        font-size: 1rem;
+        font-size: 0.8rem;
         margin-left:2.1rem;
+        margin-top:-0.5rem ;
     }
         
     .ticket-text-container {
         position: absolute;
         left: 1.5rem;
         z-index: 2;
+        display: flex;
+        align-items: end;
     }
 
     /*USER NAME AND GITHUB USERNAME*/
     .avatar-preview{
-        width: 60px;
-        height: 60px;
+        width: 50px;
+        height: 50px;
         border-radius: 20%;
     }
     .github-username-container{
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .github-container{
-        display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: center;
-        
+        margin:0;
     }
 
     .username{
-        font-size: 1.4rem;
+        font-size: 1rem;
         margin:0;
     }
     .icon-github {
@@ -263,22 +267,18 @@
 
     }
     .user-github-display-ticket{
-        font-size: 1.2rem;
+        font-size: 1rem;
     }
 
     .ticket-footer{
-        position: absolute;
-        transform: translateY(-50%) rotate(-90deg);
-        left:78%;
-        bottom: 25%;
-        z-index: 1;
-        color: var(--clr-neutral-500);
         font-weight: 500;
-        font-size: 2rem;
+        font-size: 1.3rem;
+
+
 
 
     }
-}
+
 @media (min-width:768px) and (max-width:1440px) {
 
     .background-desktop {
