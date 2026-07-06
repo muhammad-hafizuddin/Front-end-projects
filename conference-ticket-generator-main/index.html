@@ -18,7 +18,7 @@
 
 <body>
   <img src="./assets/images/logo-full.svg" alt="logo" class="logo">
-  <main class="main" style="display: none;">
+  <main class="main" >
     <h1 class="ticket-title">Your Journey to Coding Conf 2026 Starts Here!</h1>
     <h2 class="ticket-subtitle">Secure your spot at next year's biggest coding conference.</h2>
 
@@ -51,7 +51,7 @@
 
         <div class="form-group">
           <label for="user-message">Github Username</label>
-          <input id="username" type="text" name="github-username" required placeholder="Enter your Github username...">
+          <input id="user-message" type="text" name="github-username" required placeholder="Enter your Github username...">
         </div>
 
         <button type="submit" class="ticket-button">Generate My Ticket</button>
@@ -60,7 +60,7 @@
     </form>
   </main>
 
-  <main class="ticket">
+  <main class="ticket" style="display: none;">
     <div class="top-text">
       <h1 class="ticket-title">Congrats, <span id="user-name-display" class="gradient-text">Jonathan Kristof!</span> Your ticket is ready!
       </h1>
