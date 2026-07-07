@@ -117,7 +117,7 @@ body {
     width: 120px;
     height: 120px;
     object-fit: cover;
-    border-radius: 50%;
+
     display: block;
     margin-top: 0.5rem;
 }
@@ -479,8 +479,8 @@ input:focus {
 
 /*USER NAME AND GITHUB USERNAME*/
 .avatar-preview {
-    width: 80px;
-    height: 80px;
+    width: 120px;
+    height: 120px;
     border-radius: 20%;
 }
 
@@ -526,4 +526,96 @@ input:focus {
     margin-right:1rem;
 
 
+}
+/*error messages*/
+.hidden {
+    display: none !important;
+}
+ 
+.error-message {
+    display: block;
+    color: var(--clr-orange-500);
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+    text-align: left;
+}
+ 
+input.error,
+.upload-container.error {
+    border-color: var(--clr-orange-500);
+}
+ 
+input.error:focus {
+    border-color: var(--clr-orange-500);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+ 
+.avatar-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 20%;
+    margin-bottom: 0.5rem;
+}
+/* ==========================================================================
+   7. AVATAR UPLOAD STATES (default / hover / focus / filled)
+   ========================================================================== */
+
+.upload-container {
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.upload-container:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Keyboard focus ring on the hidden file input bubbles up to the container */
+.upload-container:focus-within {
+    outline: 2px solid var(--clr-neutral-0);
+    outline-offset: 2px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.avatar-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.remove-image-btn,
+.change-image-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: var(--clr-neutral-0);
+    transition: var(--transition-smooth);
+}
+
+.remove-image-btn {
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+}
+
+.remove-image-btn:hover {
+    color: var(--clr-orange-500);
+}
+
+.change-image-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.change-image-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.remove-image-btn:focus-visible,
+.change-image-btn:focus-visible {
+    outline: 2px solid var(--clr-neutral-0);
+    outline-offset: 2px;
 }

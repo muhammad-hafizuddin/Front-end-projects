@@ -18,40 +18,53 @@
 
 <body>
   <img src="./assets/images/logo-full.svg" alt="logo" class="logo">
-  <main class="main" >
+  <main class="main">
     <h1 class="ticket-title">Your Journey to Coding Conf 2026 Starts Here!</h1>
     <h2 class="ticket-subtitle">Secure your spot at next year's biggest coding conference.</h2>
 
-    <form action="/submit-detail" method="POST" class="ticket-form">
+    <form action="/submit-detail" method="POST" class="ticket-form" novalidate>
       <fieldset class="form-fieldset">
         <div class="form-group">
           <label for="avatar-input">Upload Avatar</label>
-          <div class="upload-container">
-            <input type="file" id="avatar-input" name="avatar" accept="image/png, image/jpeg" style="display: none;">
+          <div class="upload-container" id="upload-container">
+            <input type="file" id="avatar-input" name="avatar" accept="image/png, image/jpeg"
+              aria-describedby="avatar-hint avatar-error" style="display: none;">
+            <img id="avatar-thumb" src="" alt="" class="avatar-thumb hidden">
             <label for="avatar-input" class="upload-label">
-              <img id="upload-icon" src="./assets/images/icon-upload.svg" alt="Upload Icon">
+              <img id="upload-icon" src="./assets/images/icon-upload.svg" alt="">
             </label>
-            <p>Drag and drop or click to upload</p>
+            <p id="upload-text">Drag and drop or click to upload</p>
+            <div class="avatar-actions hidden" id="avatar-actions">
+              <button type="button" class="remove-image-btn" id="remove-image-btn">Remove image</button>
+              <button type="button" class="change-image-btn" id="change-image-btn">Change image</button>
+            </div>
           </div>
           <div class="info-container">
-            <img id="info-icon" src="./assets/images/icon-info.svg" alt="Upload Icon">
-            <h3>Upload your photo (PNG or JPG, max size 500KB)</h3>
+            <img id="info-icon" src="./assets/images/icon-info.svg" alt="">
+            <h3 id="avatar-hint">Upload your photo (JPG or PNG, max size: 500KB)</h3>
           </div>
+          <span class="error-message hidden" id="avatar-error" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="user-name">Full Name</label>
-          <input type="text" id="user-name" name="name" required placeholder="John Doe">
+          <input type="text" id="user-name" name="name" required
+            aria-describedby="name-error" aria-invalid="false">
+          <span class="error-message hidden" id="name-error" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="user-email">Email Address</label>
-          <input type="email" id="user-email" name="email" required placeholder="john@example.com">
+          <input type="email" id="user-email" name="email" required placeholder="example@email.com"
+            aria-describedby="email-error" aria-invalid="false">
+          <span class="error-message hidden" id="email-error" role="alert"></span>
         </div>
 
         <div class="form-group">
           <label for="user-message">Github Username</label>
-          <input id="user-message" type="text" name="github-username" required placeholder="Enter your Github username...">
+          <input id="user-message" type="text" name="github-username" required placeholder="@yourusername"
+            aria-describedby="username-error" aria-invalid="false">
+          <span class="error-message hidden" id="username-error" role="alert"></span>
         </div>
 
         <button type="submit" class="ticket-button">Generate My Ticket</button>
@@ -60,32 +73,32 @@
     </form>
   </main>
 
-  <main class="ticket" style="display: none;">
+  <main class="ticket" id="ticket-view" style="display: none;" aria-live="polite" tabindex="-1">
     <div class="top-text">
-      <h1 class="ticket-title">Congrats, <span id="user-name-display" class="gradient-text">Jonathan Kristof!</span> Your ticket is ready!
+      <h1 class="ticket-title">Congrats, <span id="user-name-display" class="gradient-text"></span>! Your ticket is ready!
       </h1>
-      <h3 class="ticket-subtitle">We've emailed your ticket to <span class="email">john@example.com</span> and
+      <h3 class="ticket-subtitle">We've emailed your ticket to <span id="user-email-display" class="email"></span> and
         will send updates in the run to the event</h3>
     </div>
     <div class="ticket-header">
         <div class="ticket-container">
         <div class="ticket-date-container">
           <img src="./assets/images/logo-full.svg" alt="logo" class="ticket-logo">
-          <p class="ticket-date">March 28, 2026 / Austin, tx</p>
+          <p class="ticket-date">Jan 31, 2026 / Austin, TX</p>
         </div>
 
         <div class="ticket-text-container">
-          <img id="avatar-preview" src="./assets/images/image-avatar.jpg" alt="Avatar Preview" class="avatar-preview">
+          <img id="avatar-preview" src="./assets/images/image-avatar.jpg" alt="" class="avatar-preview">
           <div class="github-username-container">
-            <h2 id="username" class="username">Jonathan Kristof</h2>
+            <h2 id="username" class="username"></h2>
             <div class="github-container">
-              <img src="./assets/images/icon-github.svg" alt="pattern-ticket" class="icon-github">
-              <p class="user-github-display-ticket">john_doegithub</p>
+              <img src="./assets/images/icon-github.svg" alt="" class="icon-github">
+              <p id="user-github-display-ticket" class="user-github-display-ticket"></p>
             </div>
           </div>
         </div>
       </div>
-        <h1 class="ticket-footer">60910#</h1> 
+        <h1 id="ticket-number" class="ticket-footer">#00000</h1>
     </div>
   </main>
 
@@ -103,20 +116,6 @@
 
   </div>
 
-  <!-- <script>
-    (function(){
-      const input = document.getElementById('avatar-input');
-      const preview = document.getElementById('avatar-preview');
-      if(!input || !preview) return;
-      input.addEventListener('change', function(){
-        const file = this.files && this.files[0];
-        if(!file) { preview.src = ''; return; }
-        if(!file.type.startsWith('image/')) { alert('Please select an image file.'); this.value = ''; preview.src = ''; return; }
-        preview.src = URL.createObjectURL(file);
-        preview.onload = () => URL.revokeObjectURL(preview.src);
-      });
-    })();
-  </script> -->
   <script src="script.js"></script>
 </body>
 
