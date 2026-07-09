@@ -1,0 +1,621 @@
+/* ==========================================================================
+   1. THE GLOBAL RESET & BOX MODEL
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;700;800&display=swap');
+
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ==========================================================================
+   2. DESIGN SYSTEM / CSS VARIABLES
+   ========================================================================== */
+:root {
+    --font-sans: 'Inconsolata', monospace;
+    --font-heading: var(--font-sans);
+
+    /* Color Palette */
+    --clr-neutral-0: hsl(0, 0%, 100%);
+    --clr-neutral-300: hsl(252, 6%, 83%);
+    --clr-neutral-500: hsl(245, 15%, 58%);
+    --clr-neutral-700: hsl(245, 19%, 35%);
+    --clr-neutral-900: hsl(248, 70%, 10%);
+
+    --clr-orange-500: hsl(7, 88%, 67%);
+    --clr-orange-700: hsl(7, 71%, 60%);
+
+    --gradient-text: linear-gradient(to right, hsl(7, 86%, 67%), hsl(0, 0%, 100%));
+
+    /* Standard Design Tokens */
+    --radius-md: 8px;
+    --radius-lg: 16px;
+    --transition-smooth: 0.3s ease;
+}
+
+/* Utility: apply gradient to text using --gradient-text */
+.gradient-text {
+    background-image: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* ==========================================================================
+   3. DOCUMENT BASE SETUP
+   ========================================================================== */
+html {
+    scroll-behavior: smooth;
+    /* Keeps the footer down even if the page has little content */
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
+@media (min-width:1440px) {}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--clr-neutral-100);
+    color: var(--clr-neutral-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* Makes fonts look sharper on Mac/iOS */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+
+}
+
+
+.background-desktop,
+.background-mobile,
+.background-tablet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    inset: 0;
+
+}
+
+.pattern-squiggly-line-bottom-mobile-tablet {
+    display: none;
+}
+
+.background-container {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 3;
+    width: 100%;
+    margin-top: 2rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.avatar-preview img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.logo {
+    position: absolute;
+    z-index: 1;
+    top: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 40px;
+    object-fit: cover;
+
+}
+
+.pattern-lines {
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pattern-squiggly-line-top {
+    z-index: 1;
+    position: absolute;
+    top: 6rem;
+    right: 0;
+    width: 30%;
+    height: 25%;
+    object-fit: cover;
+}
+
+.pattern-squiggly-line-bottom {
+    z-index: 2;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 55%;
+    height: 46%;
+    object-fit: cover;
+}
+
+.pattern-squiggly-line-bottom-mobile-tablet {
+    z-index: 2;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 768px;
+    height: 40%;
+    object-fit: cover;
+}
+
+.pattern-circles {
+    z-index: 1;
+    position: absolute;
+    top: 40%;
+    right: 20%;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+
+}
+
+/* ==========================================================================
+   4. TYPOGRAPHY & ELEMENT DEFAULTS
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+    font-weight: 700;
+    z-index: 3;
+}
+
+h1 {
+    font-size: 2.6rem;
+    text-align: center;
+    color: var(--clr-neutral-0);
+
+}
+
+h2,
+p {
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--clr-neutral-300);
+}
+
+h2 {
+    margin-bottom: 1rem;
+
+}
+
+h3 {
+    font-size: 1rem;
+    text-align: left;
+    margin-bottom: 1rem;
+    margin-left: 1rem;
+    color: var(--clr-neutral-500);
+}
+
+label {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--clr-neutral-0);
+
+}
+
+a {
+    text-align: inherit;
+    text-decoration: none;
+    color: inherit;
+    display: inline-block;
+}
+
+/* Fixes responsive images so they don't break layouts */
+img,
+picture,
+video,
+svg {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+
+/* Inherit fonts for inputs and buttons (otherwise they use ugly browser defaults) */
+input,
+button,
+select {
+    font: inherit;
+}
+
+/* Remove list dots by default for cleaner navigation layouts */
+ul,
+ol {
+    list-style: none;
+}
+
+.attribution {
+    font-size: 11px;
+    text-align: center;
+}
+
+.attribution a {
+    color: hsl(228, 45%, 44%);
+}
+
+/* Form spacing and avatar preview */
+
+.form-fieldset {
+    margin-bottom: 1rem;
+    border: none;
+    padding: 0;
+    height: 100%;
+    max-width: 1440px;
+
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+.upload-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 40%;
+    padding: 1.5rem;
+    border: 1px dashed var(--clr-neutral-500);
+    border-radius: 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+
+}
+
+#upload-icon {
+    width: 65px;
+    height: 65px;
+    margin-bottom: 0.5rem;
+    padding: 0.8rem;
+    border-radius: 20%;
+    background-color: rgba(255, 255, 255, 0.2);
+
+}
+
+#info-icon {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 0.8rem;
+}
+
+.info-container {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    width: 480px;
+    justify-content: flex-start;
+    padding-right: 2rem;
+    margin-top: 0.8rem;
+}
+
+input {
+    padding: 1.2rem;
+    border: 1px solid var(--clr-neutral-500);
+    border-radius: 0.7rem;
+    color: var(--clr-neutral-0);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.4rem;
+}
+
+input:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+input:focus {
+    outline: none;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    transition: var(--transition-smooth);
+}
+
+.ticket-button {
+    padding: 0.8rem;
+    background-color: var(--clr-orange-500);
+    color: var(--clr-neutral-900);
+    border: none;
+    width: 100%;
+    border-radius: 0.7rem;
+    font-size: 1.4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   5. ticket.
+   ========================================================================== */
+
+.email{
+    color:var(--clr-orange-500);
+}
+   .ticket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    z-index: 3;
+    width: 100%;
+    height: 100vh;
+
+
+}
+
+.ticket-logo-top {
+    width: 280px;
+    height: 40px;
+    top: -5rem;
+}
+
+
+.ticket-header {
+    display: flex;
+    align-items: center;
+    justify-content: end;
+    width: 600px;
+    height: 280px;
+    z-index: 3;
+    position: relative;
+}
+
+.top-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    margin-top: -20px;
+
+}
+
+.ticket-title {
+    font-size: 2.6rem;
+    align-items: center;
+    color: var(--clr-neutral-0);
+    margin-top: 2rem;
+    z-index: 2;
+
+}
+
+.ticket-subtitle {
+    align-items: center;
+    margin-top: 2rem;
+    z-index: 2;
+    width: 450px;
+    text-align: center;
+    margin-bottom: 5rem;
+    color: var(--clr-neutral-0);
+    font-size:1.4rem;
+}
+
+.ticket-container {
+    display: flex;
+    justify-content:space-evenly;
+    flex-direction: column;
+    align-items: start; 
+    width: 600px;
+    height: 280px;
+    z-index: 1;
+    background-image: url('./assets/images/pattern-ticket.svg');
+    padding-left: 2rem;
+
+}
+
+.ticket-date-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 2;
+}
+
+.ticket-logo {
+    width: 280px;
+    height: 40px;
+}
+
+.ticket-date {
+    font-size: 1.4rem;
+    margin-left: 4rem;
+}
+
+.ticket-text-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    gap: 1rem;
+    z-index: 2;
+}
+
+/*USER NAME AND GITHUB USERNAME*/
+.avatar-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 20%;
+}
+
+.github-username-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-left: 1rem;
+}
+
+.github-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+
+}
+
+.username {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.icon-github {
+    width: 20px;
+    height: 20px;
+}
+
+.user-github-display-ticket {
+    font-size: 1.2rem;
+}
+
+.ticket-footer {
+    transform: translateY(-50%) rotate(-90deg);
+    z-index: 2;
+    color: var(--clr-neutral-500);
+    font-weight: 500;
+    font-size: 2rem;
+    height: 30px;
+    position: absolute;
+    margin-top:3rem;
+    margin-right:1rem;
+
+
+}
+/*error messages*/
+.hidden {
+    display: none !important;
+}
+ 
+.error-message {
+    display: block;
+    color: var(--clr-orange-500);
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+    text-align: left;
+}
+ 
+input.error,
+.upload-container.error {
+    border-color: var(--clr-orange-500);
+}
+ 
+input.error:focus {
+    border-color: var(--clr-orange-500);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+ 
+.avatar-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 20%;
+    margin-bottom: 0.5rem;
+}
+/* ==========================================================================
+   7. AVATAR UPLOAD STATES (default / hover / focus / filled)
+   ========================================================================== */
+
+.upload-container {
+    position: relative;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.upload-container:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Keyboard focus ring on the hidden file input bubbles up to the container */
+.upload-container:focus-within {
+    outline: 2px solid var(--clr-neutral-0);
+    outline-offset: 2px;
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.avatar-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.remove-image-btn,
+.change-image-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    color: var(--clr-neutral-0);
+    transition: var(--transition-smooth);
+}
+
+.remove-image-btn {
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+}
+
+.remove-image-btn:hover {
+    color: var(--clr-orange-500);
+}
+
+.change-image-btn {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.change-image-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.remove-image-btn:focus-visible,
+.change-image-btn:focus-visible {
+    outline: 2px solid var(--clr-neutral-0);
+    outline-offset: 2px;
+}
