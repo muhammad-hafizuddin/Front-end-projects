@@ -5,38 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
   
   <title>Frontend Mentor | Bento grid</title>
 
   <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+
 </head>
 <body>
 
-  Social Media 10x Faster with AI
-  Over 4,000 5-star reviews
+  <div class="bento-grid">
 
-  Manage multiple accounts and platforms.
+  <!-- Top-left: Create and schedule -->
+  <section class="card create-card">
+    <h2>Create and schedule content <em>quicker.</em></h2>
+    <img src="./assets/images/illustration-create-post.webp" alt="create-post">
+  </section>
 
-  Maintain a consistent posting schedule.
+  <!-- Top-center: Hero card -->
+  <section class="card hero-card">
+    <h1>Social Media <span class="highlight">10x</span> <em>Faster</em> with AI</h1>
+    <img src="./assets/images/illustration-five-stars.webp" alt="five-star">
+    <p>Over 4,000 5-star reviews</p>
+  </section>
 
-  Schedule to social media.
-  Optimize post timings to publish content at the perfect time for your audience.
-  
-  Grow followers with non-stop content.
+  <!-- Top-right: Tall schedule card -->
+  <section class="card schedule-card">
+    <h2>Schedule to social media.</h2>
+        <img src="./assets/images/illustration-schedule-posts.webp" alt="schedule-post">
 
-  >56% faster audience growth
-  
-  Create and schedule content quicker.
+    <p>Optimize post timings to publish content at the perfect time for your audience.</p>
+  </section>
 
-  Write your content using AI.
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+  <!-- Middle-left: Write with AI -->
+  <section class="card write-ai-card">
+    <h2>Write your content using AI.</h2>
+       <img src="./assets/images/illustration-ai-content.webp" alt="ai-content">
+  </section>
+
+  <!-- Middle-center: Manage accounts -->
+  <section class="card manage-card">
+    <img src="./assets/images/illustration-multiple-platforms.webp" alt="multi-platform">
+    <h2>Manage multiple accounts and platforms.</h2>
+  </section>
+
+  <!-- Middle: Posting schedule -->
+  <section class="card posting-schedule-card">
+    <h2>Maintain a consistent posting schedule.</h2>
+       <img src="./assets/images/illustration-consistent-schedule.webp" alt="consistent-schedule">
+  </section>
+
+  <!-- Bottom-left: Stat card -->
+  <section class="card stat-card">
+    <p class="big-stat">&gt;56%</p>
+    <p>faster audience growth</p>
+        <img src="./assets/images/illustration-audience-growth.webp" alt="audience-growth">
+
+  </section>
+
+  <!-- Bottom-right: Grow followers (wide) -->
+  <section class="card grow-followers-card">
+        <img src="./assets/images/illustration-grow-followers.webp" alt="growth-follower">
+    <h2>Grow followers with non-stop content.</h2>
+  </section>
+
+</div>
 </body>
 </html>
