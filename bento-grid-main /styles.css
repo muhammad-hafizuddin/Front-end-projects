@@ -13,6 +13,7 @@
 /* 2. Root defaults */
 html {
   -webkit-text-size-adjust: 100%; /* stop iOS auto-zooming text */
+  line-height:1.4;
 }
 
 body {
@@ -39,7 +40,7 @@ body {
   --font-weight-regular: 300;
   --font-weight-medium: 500;
 
-  --fs-reg: 1.125rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-reg: 1.35rem; /* 18px, using rem so it respects user font-size settings */
   --fs-md: 2.25rem; /* 18px, using rem so it respects user font-size settings */
   --fs-lg: 2.5rem; /* 18px, using rem so it respects user font-size settings */
   --fs-xl: 3rem; /* 18px, using rem so it respects user font-size settings */
@@ -65,13 +66,17 @@ select {
 
 /* 5. Avoid text overflow issues */
 
-h1, h2{
+h1, h2, p{
   color:var(--heading-color, inherit);
   font-size: var(--heading-font-size, var(--fs-md));
   line-height: 1.1;
   text-wrap:balance;
 }
-
+span{
+    color:var(--heading-span-foreground, var(--clr-yellow-500));
+    display: var(--heading-span-display, inline);
+    font-size: var(--heading-span-font-size, inherit);
+}
 /* 6. Remove list bullets when you're using <ul>/<ol> for layout, not lists */
 ul[role="list"],
 ol[role="list"] {
@@ -127,16 +132,11 @@ html {
     --bent-card-padding:48px;
     --bento-card-image-width:70%;
     --bento-card-gap:16px;
-    span{
-    color:var(--clr-yellow-500);
-}
+    
 }
 .bento-grid> :nth-child(3){
     --bento-card-surface: var(--clr-purple-100);
-    --bento-card-image-width:70%;
-    img{
-        margin-bottom: -60px;
-    }
+    --bento-card-horizontal-alignment: center;
 
 }
 .bento-grid> :nth-child(5){
@@ -162,7 +162,25 @@ html {
     }
 
 }
+.bento-grid> :nth-child(7){
+    filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .25));
+    --heading-span-foreground:var(--clr-black);
+    --heading-span-display: block;
+    --heading-span-font-size:var(--fs-xl);
+    --heading-font-size:var(--fs-reg);
 
+)
+
+
+}
+.bento-grid> :nth-child(8){
+    --bento-card-surface: var(--clr-purple-500);
+    --bento-card-foreground: var(--clr-white);
+    --bento-card-horizontal-alignment: center;
+    --bento-card-image-width:70%;
+    --bento-card-image-order:-1;
+
+}
 
 /* .create-card{
     grid-area: box-1;
