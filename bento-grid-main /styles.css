@@ -19,9 +19,8 @@ body {
   font-family: var(--font-family);
   font-weight: var(--font-weight-regular);
   font-size: var(--fs-body);
-  line-height: 1.5;
   color: var(--clr-black);
-  background-color: var(--clr-white);
+  background-color: var(--clr-purple-100);
   -webkit-font-smoothing: antialiased;
 }
 :root {
@@ -37,10 +36,14 @@ body {
 
   /* Typography */
   --font-family: "DM Sans", sans-serif;
-  --font-weight-regular: 400;
+  --font-weight-regular: 300;
   --font-weight-medium: 500;
 
-  --fs-body: 1.125rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-reg: 1.125rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-md: 2.25rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-lg: 2.5rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-xl: 3rem; /* 18px, using rem so it respects user font-size settings */
+
 }
 /* 3. Make images/media behave */
 img,
@@ -61,9 +64,12 @@ select {
 }
 
 /* 5. Avoid text overflow issues */
-p,
-h1, h2, h3, h4, h5, h6 {
-  overflow-wrap: break-word;
+
+h1, h2{
+  color:var(--heading-color, inherit);
+  font-size: var(--heading-font-size, var(--fs-md));
+  line-height: 1.1;
+  text-wrap:balance;
 }
 
 /* 6. Remove list bullets when you're using <ul>/<ol> for layout, not lists */
@@ -79,51 +85,109 @@ html {
 
 .bento-grid {
   display: grid;
-  grid-template-columns: 300px 300px 300px 300px;  /* left col, center col (wider), right col */
-  grid-template-rows: 300px 300px 300px 300px; /* left col, center col (wider), right col */
-  gap: 2rem;
-  grid-template-areas: 
-  "box-1 box-3 box-3 box-6"
-  "box-1 box-3 box-3 box-6"
-  "box-2 box-5 box-7 box-6"
-  "box-2 box-8 box-9 box-9";
- 
+  gap:24px;
+  background-color: var(--clr-white);
+  
 
 }
 
-.create-card{
-    background-color: yellow;
+/* using * to selected all child element from bento-grid(parent) e*/
+.bento-grid > *{
+    background-color:var(--bento-card-surface,var(--clr-white));
+    padding: var(--bento-card-padding,32px);
+    border-radius:var(--bento-card-radius, 21px);
+    color: var(--bento-card-foreground, var( --clr-black));
+
+    display: grid;
+    gap:var(--bento-card-gap,32px );
+    align-content: var(--bento-card-vertical-alignment, start);
+    justify-items: var(--bento-card-horizontal-alignment, start);
+    text-align:var(--bento-card-horizontal-alignment, start); 
+
+    /*overflow: hidden;, the browser hides the extra content,
+     but the image can still be scrolled programmatically 
+     (via JavaScript or keyboard focus).
+    overflow: clip; completely locks the element down.
+     It turns off all scrolling mechanisms entirely.
+      The browser treats the clipped area as if it absolutely 
+      does not exist for scrolling.*/
+    overflow:clip;
+}
+
+.bento-grid img{
+    max-width: var(--bento-card-image-width, 100%);
+    width: var(--bento-card-image-width, 100%);
+    order:var(--bento-card-image-order);
+}
+.bento-grid> :nth-child(2){
+    --bento-card-foreground: var(--clr-white);
+    --bento-card-surface: var(--clr-purple-500);
+    --heading-font-size: var(--fs-xl);
+    --bento-card-horizontal-alignment: center;
+    --bent-card-padding:48px;
+    --bento-card-image-width:70%;
+    --bento-card-gap:16px;
+    span{
+    color:var(--clr-yellow-500);
+}
+}
+.bento-grid> :nth-child(3){
+    --bento-card-surface: var(--clr-purple-100);
+    --bento-card-image-width:70%;
+    img{
+        margin-bottom: -60px;
+    }
+
+}
+.bento-grid> :nth-child(5){
+    --bento-card-image-order:-1;
+    /*fixing shadow issue asset*/
+
+    /*box-shadow: Draws a shadow behind the rectangular boundary of the image
+     file, creating an ugly box outline around a transparent graphic.
+
+    filter: drop-shadow(): Ignores the transparent pixels and wraps
+     the shadow directly around the silhouette of the subject inside
+      the image.*/
+    img{   
+    filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .25));
+    border-radius:100vw;
+}
+}
+.bento-grid> :nth-child(6){
+    --bento-card-surface: var(--clr-yellow-500);
+    --bento-card-image-width:70%;
+    img{
+        margin-bottom: -60px;
+    }
+
+}
+
+
+/* .create-card{
     grid-area: box-1;
 }
 .write-ai-card{
-    background-color: yellow;
     grid-area: box-2;
 }
 .hero-card{
-    background-color: yellow;
     grid-area: box-3;
 }
 .schedule-card{
-    background-color: yellow;
     grid-area: box-4;
 }
 .manage-card{
-    background-color: yellow;
         grid-area: box-5;
 }
 .schedule-card{
-    background-color: yellow;
     grid-area:box-6;
 }
 .posting-schedule-card{
-    background-color: yellow;
     grid-area: box-7;
 }
 .stat-card{
-      background-color: yellow;
         grid-area: box-8;
 }
 .grow-follower-card{
-    background-color: yellow;
     grid-area:box-9;
-}
+} */
