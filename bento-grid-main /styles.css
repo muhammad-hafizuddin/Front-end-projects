@@ -21,7 +21,7 @@ body {
   font-weight: var(--font-weight-regular);
   font-size: var(--fs-body);
   color: var(--clr-black);
-  background-color: var(--clr-purple-100);
+  background-color: var(--clr-white);
   -webkit-font-smoothing: antialiased;
 }
 :root {
@@ -37,11 +37,11 @@ body {
 
   /* Typography */
   --font-family: "DM Sans", sans-serif;
-  --font-weight-regular: 300;
+  --font-weight-regular: 100;
   --font-weight-medium: 500;
 
   --fs-reg: 1.35rem; /* 18px, using rem so it respects user font-size settings */
-  --fs-md: 2.25rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-md: 2.15rem; /* 18px, using rem so it respects user font-size settings */
   --fs-lg: 2.5rem; /* 18px, using rem so it respects user font-size settings */
   --fs-xl: 3rem; /* 18px, using rem so it respects user font-size settings */
 
@@ -76,6 +76,7 @@ span{
     color:var(--heading-span-foreground, var(--clr-yellow-500));
     display: var(--heading-span-display, inline);
     font-size: var(--heading-span-font-size, inherit);
+    font-style: var(--heading-span-style, normal);
 }
 /* 6. Remove list bullets when you're using <ul>/<ol> for layout, not lists */
 ul[role="list"],
@@ -91,9 +92,33 @@ html {
 .bento-grid {
   display: grid;
   gap:24px;
-  background-color: var(--clr-white);
+  /*"You can grow as wide as the screen stretches, but the moment you
+   hit 1200px, stop growing." This prevents lines of text from becoming
+    too long and hard to read on massive desktop monitors.*/
+  max-inline-size:1200px;
+/*t takes all the leftover empty space on both the left and right sides
+ of your 1200px container and divides it completely evenly.
+  This pushes the container directly into the dead center of the
+   browser viewport.*/
+  margin-inline:auto;
+  grid-template-areas: 
+  'one'
+  'two'
+  'three'
+  'four'
+  'five'
+  'six'
+  'seven'
+  'eight';
   
-
+    @media (width > 960px){
+        grid-template-areas: 
+        "one two two three"
+        "one five six three"
+        "four five six three "
+        "four seven eight eight";
+        
+    }
 }
 
 /* using * to selected all child element from bento-grid(parent) e*/
@@ -105,7 +130,7 @@ html {
 
     display: grid;
     gap:var(--bento-card-gap,32px );
-    align-content: var(--bento-card-vertical-alignment, start);
+    align-items: var(--bento-card-vertical-alignment, start);
     justify-items: var(--bento-card-horizontal-alignment, start);
     text-align:var(--bento-card-horizontal-alignment, start); 
 
@@ -124,6 +149,20 @@ html {
     width: var(--bento-card-image-width, 100%);
     order:var(--bento-card-image-order);
 }
+.bento-grid> :nth-child(1){
+    --bento-card-surface: var(--clr-yellow-100);
+    --bento-card-foreground: var(--clr-black);
+    --heading-span-foreground:var(--clr-purple-500);
+    --heading-span-style: italic;
+    --bento-card-image-width:60%;
+
+    grid-area: one;
+
+    @media (width > 960px){
+        --bento-card-vertical-alignment:center;
+        --bento-card-image-width:100%;
+    }
+}
 .bento-grid> :nth-child(2){
     --bento-card-foreground: var(--clr-white);
     --bento-card-surface: var(--clr-purple-500);
@@ -132,15 +171,32 @@ html {
     --bent-card-padding:48px;
     --bento-card-image-width:70%;
     --bento-card-gap:16px;
+    grid-area: two;
+
     
 }
 .bento-grid> :nth-child(3){
     --bento-card-surface: var(--clr-purple-100);
     --bento-card-horizontal-alignment: center;
+    grid-area: three;
+
+
+}
+
+.bento-grid> :nth-child(4){
+    --bento-card-surface: var(--clr-yellow-500);
+    --bento-card-horizontal-alignment: start;
+    --bento-card-image-width:80%;
+    grid-area: four;
+
 
 }
 .bento-grid> :nth-child(5){
     --bento-card-image-order:-1;
+    --bento-card-image-width:100%;
+    filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .1));
+
+    grid-area: five;
     /*fixing shadow issue asset*/
 
     /*box-shadow: Draws a shadow behind the rectangular boundary of the image
@@ -152,34 +208,47 @@ html {
     img{   
     filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .25));
     border-radius:100vw;
+    
+
 }
 }
 .bento-grid> :nth-child(6){
     --bento-card-surface: var(--clr-yellow-500);
     --bento-card-image-width:70%;
+    grid-area: six;
+
     img{
         margin-bottom: -60px;
     }
 
 }
 .bento-grid> :nth-child(7){
-    filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .25));
+    filter: drop-shadow(0 0 1rem hsl(0 0% 0% / .1));
     --heading-span-foreground:var(--clr-black);
     --heading-span-display: block;
     --heading-span-font-size:var(--fs-xl);
     --heading-font-size:var(--fs-reg);
-
-)
-
+    --bento-card-image-width:70%;
+    grid-area: seven;
 
 }
+
 .bento-grid> :nth-child(8){
     --bento-card-surface: var(--clr-purple-500);
     --bento-card-foreground: var(--clr-white);
     --bento-card-horizontal-alignment: center;
-    --bento-card-image-width:70%;
+    --bento-card-image-width:75%;
     --bento-card-image-order:-1;
+    grid-area: eight;
 
+    @media (width > 960px){
+        grid-template-columns: 1fr 1fr;
+        --bento-card-horizontal-alignment: start;
+        --bento-card-image-width:100%;
+        --bento-card-vertical-alignment:center;
+
+
+    }
 }
 
 /* .create-card{
