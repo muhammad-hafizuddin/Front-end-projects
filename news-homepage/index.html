@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   
   <title>Frontend Mentor | News homepage</title>
 
@@ -16,45 +20,63 @@
 </head>
 <body>
 
-  Home
-  New
-  Popular
-  Trending
-  Categories
-
-  The Bright Future of Web 3.0?
-
-  We dive into the next evolution of the web that claims to put the power of the platforms back into the hands of the people. 
-  But is it really fulfilling its promise?
-
-  Read more
-
-  New 
-
-  Hydrogen VS Electric Cars
-  Will hydrogen-fueled cars ever catch up to EVs?
-
-  The Downsides of AI Artistry
-  What are the possible adverse effects of on-demand AI image generation?
-
-  Is VC Funding Drying Up?
-  Private funding by VC firms is down 50% YOY. We take a look at what that means.
-
-  01
-  Reviving Retro PCs
-  What happens when old PCs are given modern upgrades?
-
-  02
-  Top 10 Laptops of 2022
-  Our best picks for various needs and budgets.
-
-  03
-  The Growth of Gaming
-  How the pandemic has sparked fresh opportunities.
+  <header>      
+    <img src="assets/images/logo.svg" alt="logo" class="header-logo">
+    <div class="header-content">
+  <p class="home">Home</p>
+  <p class="news">New</p>
+  <p class="popular">Popular</p>
+  <p class="trending">Trending</p>
+  <p class="categories">Categories</p>
+    </div>
   
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
+
+  <main class="main-section">
+    <h1 class="title">The Bright Future of Web 3.0?</h1>
+    <div class="main-text">
+      <p class="middle-text">
+      We dive into the next evolution of the web that claims to put the power of the platforms back into the hands of the people.
+      But is it really fulfilling its promise?
+    </p>
+    </div>
+    <button class="read-more-button">Read more</button>
+  </main>
+
+  <aside>
+    <h1 class="new">New</h1>
+    <div class="aside-1">
+      <h2 class="aside-heading">Hydrogen VS Electric Cars</h2>
+      <p class="aside-text">Will hydrogen-fueled cars ever catch up to EVs?</p>
+    </div>
+    <div class="aside-2">
+      <h2 class="aside-heading">The Downsides of AI Artistry</h2>
+      <p class="aside-text">What are the possible adverse effects of on-demand AI image generation?</p>
+    </div>
+    <div class="aside-3">
+      <h2 class="aside-heading">Is VC Funding Drying Up?</h2>
+      <p class="aside-text">Private funding by VC firms is down 50% YOY. We take a look at what that means.</p>
+    </div>
+    
+  </aside>
+
+  <footer class="footer">
+    <div class="footer-1">
+       <h2>01</h2>
+        <h3>Reviving Retro PCs</h3>
+        <p>What happens when old PCs are given modern upgrades?</p>
+  </div>
+    <div class="footer-2">
+      <h2>02</h2>
+      <h3>Top 10 Laptops of 2022</h3>
+      <p>Our best picks for various needs and budgets.</p>
+    </div>
+    <div class="footer-3">
+       <h2>03</h2>
+      <h3>The Growth of Gaming</h3>
+       <p>How the pandemic has sparked fresh opportunities.</p>  
+    </div>
+   
   </footer>
+  
 </body>
 </html>
