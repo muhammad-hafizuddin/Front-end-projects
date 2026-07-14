@@ -97,8 +97,8 @@ header{
 
 .header-content{
   display: flex;
-  max-width: 100%;
-  width: 36%;
+  max-width: 530px;
+  width: 100%;
   justify-content: space-between;
   align-items: center;
 }
@@ -113,6 +113,11 @@ main{
 
 .main-section{
   max-width: 90%;
+}
+
+.main-section img{
+  width: 100%;
+
 }
 .main-section h1 {
   font-size: var(--fs-lg);
@@ -130,15 +135,17 @@ main{
   word-spacing: 0.4rem;
   letter-spacing: 0.4rem;
   font-size: var(--fs-md-ml);
-  width: 60%;
+  width: 240px;
+  max-width: 100%;
 }
 .main-title-text{
   display: flex;
-  width: 100%;
+  width: 1080px;
   max-width: 100%;
   line-height: 1.6;
   margin-top:2rem;
   justify-content: space-between;
+
 }
 
 .main-text{
@@ -153,7 +160,9 @@ aside{
   display: flex;
   flex-direction: column;
   padding: 2rem;
-  width:80% ;
+  width:100% ;
+  max-width: 440px;
+  /* min-width: 440px; */
   justify-content: space-around;
 }
 
