@@ -62,8 +62,9 @@ ol[role="list"] {
 
   --fs-body: 1.1375rem; /* 15px ÷ 16 */
   --fs-md-ml: 1.3375rem; /* 15px ÷ 16 */
-  --fs-md: 2.9375rem; /* 15px ÷ 16 */
-  --fs-lg: 4.6375rem; /* 15px ÷ 16 */
+  --fs-md: 1.4375rem; /* 15px ÷ 16 */
+  --fs-md-lg: 2.9375rem; /* 15px ÷ 16 */
+  --fs-lg: 4.3375rem; /* 15px ÷ 16 */
 }
 
 /* ==========================================================================
@@ -97,24 +98,26 @@ header{
 .header-content{
   display: flex;
   max-width: 100%;
-  width: 32%;
+  width: 36%;
   justify-content: space-between;
   align-items: center;
 }
 /*MAIN SECTION*/
 
 main{
-  display: grid;
-  grid-template-columns: 3fr 1fr;
+  display: flex;
+  gap: 2rem;
+  width:100%;
 
 }
 
 .main-section{
-  max-width: 95%;
+  max-width: 90%;
 }
 .main-section h1 {
   font-size: var(--fs-lg);
   width: 45%;
+  text-align: self-en;
 }
 .main-section p {
   font-size: var(--fs-body);
@@ -127,18 +130,48 @@ main{
   word-spacing: 0.4rem;
   letter-spacing: 0.4rem;
   font-size: var(--fs-md-ml);
+  width: 60%;
 }
 .main-title-text{
   display: flex;
-  justify-content: space-between;
   width: 100%;
   max-width: 100%;
   line-height: 1.6;
   margin-top:2rem;
-
-
+  justify-content: space-between;
 }
 
 .main-text{
    width: 42%;
+   display: flex;
+   flex-direction: column;
+   justify-content: space-between;
+}
+
+aside{
+  background-color: var(--clr-very-dark-blue);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  width:80% ;
+  justify-content: space-around;
+}
+
+aside div{
+  border-bottom: 0.1rem solid;
+  padding-bottom: 2rem;
+}
+aside h1{
+  color:var(--clr-soft-orange)
+}
+
+aside h2, aside p{
+  color: var(--clr-off-white);
+}
+aside h2{
+  font-size: var(--fs-md);
+
+}
+aside p{
+margin-top: 1rem;
 }
