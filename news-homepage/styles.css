@@ -60,7 +60,10 @@ ol[role="list"] {
   --fw-bold: 700;
   --fw-extrabold: 800;
 
-  --fs-body: 0.9375rem; /* 15px ÷ 16 */
+  --fs-body: 1.1375rem; /* 15px ÷ 16 */
+  --fs-md-ml: 1.3375rem; /* 15px ÷ 16 */
+  --fs-md: 2.9375rem; /* 15px ÷ 16 */
+  --fs-lg: 4.6375rem; /* 15px ÷ 16 */
 }
 
 /* ==========================================================================
@@ -74,10 +77,68 @@ body {
   color: var(--clr-dark-grayish-blue);
   background-color: var(--clr-off-white);
   -webkit-font-smoothing: antialiased;
+  margin:8rem;
 }
 
 h1, h2, h3 {
   color: var(--clr-very-dark-blue);
   font-weight: var(--fw-extrabold);
   line-height: 1.1;
+}
+
+
+header{
+    display: flex;
+    justify-content: space-between;
+    max-width: 100%;
+    margin-bottom: 3rem;
+}
+
+.header-content{
+  display: flex;
+  max-width: 100%;
+  width: 32%;
+  justify-content: space-between;
+  align-items: center;
+}
+/*MAIN SECTION*/
+
+main{
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+
+}
+
+.main-section{
+  max-width: 95%;
+}
+.main-section h1 {
+  font-size: var(--fs-lg);
+  width: 45%;
+}
+.main-section p {
+  font-size: var(--fs-body);
+}
+.main-section button{
+  background-color: var(--clr-soft-red);
+  padding:1rem 1.8rem 1rem 1.8rem;
+  border: none;
+  font-weight: var(--fw-extrabold);
+  word-spacing: 0.4rem;
+  letter-spacing: 0.4rem;
+  font-size: var(--fs-md-ml);
+}
+.main-title-text{
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 100%;
+  line-height: 1.6;
+  margin-top:2rem;
+
+
+}
+
+.main-text{
+   width: 42%;
 }
