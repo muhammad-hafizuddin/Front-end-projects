@@ -22,7 +22,17 @@
   <div class="main-content">
     <header class="header">    
     <img src="assets/images/logo.svg" alt="logo" class="header-logo">
-    <nav class="header-content">
+
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+        <img src="assets/images/icon-menu.svg" alt="" class="icon-menu" width="28" height="27">
+      </button>
+
+        <div class="nav-overlay"></div>
+
+    <nav class="header-content" id="primary-nav" inert>
+        <button class="menu-close-btn" aria-label="Close menu">
+        <img src="assets/images/icon-menu-close.svg" alt="" class="icon-menu-close" width="28" height="27">
+      </button>
       <ul>
         <li><a href="#">Home</a></li>
         <li><a href="#">New</a></li>
@@ -92,5 +102,6 @@
    
   </footer>
   </div>
+  <script src="main.js"></script>
 </body>
 </html>
