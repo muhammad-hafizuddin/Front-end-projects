@@ -109,9 +109,7 @@ input::-webkit-inner-spin-button {
 input:focus {
   border-color: var(--color-purple-500);
 }
-input.error::placeholder {
-  color: var(--color-red-400);
-}
+
 input.error {
   border-color: var(--color-red-400);
 }
@@ -135,7 +133,6 @@ button img{
     height: 28px;
 }
 button:hover {
-  opacity: 0.85;
    background-color: var(--color-black);
 
 }
@@ -153,13 +150,17 @@ button:hover {
 .divider {
   border: none;
   border-top: 1px solid var(--color-grey-200);
+  width: 100%;
 }
 
 /* the button sits ON TOP of the line */
 .divider-wrapper {
   position: relative;
-  background-color: var(--color-red-400);
   width: 100%;
+  height: 64px;
+  align-items: center;
+  display: flex;
+
 }
 
 .divider-wrapper button {
@@ -169,15 +170,43 @@ button:hover {
   transform: translate(-50% , -50%); /* centers it vertically on the line */
 }
 
-  form h1{
-    font-size: var(--font-size-output);
-  }
+  .age-summary h1{
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--color-black);
+  font-size: 64px;
 
+  }
   .age-summary span{
     color: var(--color-purple-500);
+    font-style: italic;
   }
 
+ @media(min-width:768px){
+    form{
+        padding:56px;
+        gap:2.5rem;
+        width: 840px;
+    }
 
+    .input-wrapper{
+        gap:2rem;
+        max-width: 60%;
+    }
+
+    .divider-wrapper button{
+        left:auto;
+        right:0;
+        top:50%;
+        transform: translateY(-50%);
+    }
+
+    .age-summary h1{
+        font-size: var(--font-size-output);
+
+    }
+ }
 /* ─── Attribution ───────────────────────────────── */
 .attribution {
   font-size: 0.6875rem;
