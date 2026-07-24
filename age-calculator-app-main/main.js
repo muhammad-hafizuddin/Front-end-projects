@@ -31,6 +31,33 @@ function getDaysInMonth(month, year) {
   return new Date(year, month, 0).getDate();
 }
 
+// paste after all your const declarations
+// and before the form.addEventListener('submit') block
+
+function blockNonNumeric(e) {
+  const allowed = ['Backspace','Delete','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter'];
+  if (allowed.includes(e.key)) return;
+  if (!/^\d$/.test(e.key)) e.preventDefault();
+}
+
+dayInput.addEventListener('keydown', blockNonNumeric);
+monthInput.addEventListener('keydown', blockNonNumeric);
+yearInput.addEventListener('keydown', blockNonNumeric);
+
+dayInput.addEventListener('input', () => {
+  if (dayInput.value > 31)   dayInput.value = 31;
+  if (dayInput.value < 0)    dayInput.value = '';
+});
+
+monthInput.addEventListener('input', () => {
+  if (monthInput.value > 12)  monthInput.value = 12;
+  if (monthInput.value < 0)   monthInput.value = '';
+});
+
+yearInput.addEventListener('input', () => {
+  if (yearInput.value > 3000) yearInput.value = 3000;
+  if (yearInput.value < 0)    yearInput.value = '';
+});
 // ── main submit handler ───────────────────────────────
 
 form.addEventListener('submit', (e) => {

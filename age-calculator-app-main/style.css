@@ -67,7 +67,7 @@ form{
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 8px; /* controls the space between label and input */
+  gap: 10px; /* controls the space between label and input */
 }
 
 .label {
@@ -120,8 +120,8 @@ button {
   color: var(--color-white);
   border: none;
   border-radius: 50%;
-  width: 64px;
-  height: 64px;
+  width: 100px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -129,8 +129,8 @@ button {
 }
 
 button img{
-    width: 28px;
-    height: 28px;
+    width: 45px;
+    height: 45px;
 }
 button:hover {
    background-color: var(--color-black);
@@ -186,13 +186,13 @@ button:hover {
  @media(min-width:768px){
     form{
         padding:56px;
-        gap:2.5rem;
+        gap:1rem;
         width: 840px;
     }
 
     .input-wrapper{
         gap:2rem;
-        max-width: 60%;
+        max-width: 65%;
     }
 
     .divider-wrapper button{
