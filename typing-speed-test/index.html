@@ -30,28 +30,48 @@
   </header>
   <div class="stat-bar">
     <div class="stat-left">
-
+       <p class="wpm">WPM: <span class="stat-wpm">0</span></p>
+       <span class="divider">|</span>
+       <p class="accuracy">Accuracy: </p>
+       <span class="divider">|</span>
+       <p class="time">Time: </p>
     </div>
     <div class="stat-right">
-
+      <div class="control-group">
+      <p class="control-label">Difficulty:</p>
+      <button class="btn-difficulty active" data-difficulty="easy">Easy</button>
+      <button class="btn-difficulty" data-difficulty="medium">Medium</button>
+      <button class="btn-difficulty" data-difficulty="hard">Hard</button>
+    </div>
+      <span class="divider">|</span>
+      <div class="control-group">
+      <p class="control-label">Mode:</p>
+      <button class="btn-mode active" data-mode="timed">Timed (60s)</button>
+      <button class="btn-mode" data-mode="passage">Passage</button>
+    </div>
     </div>
   </div>
+
+  <section class="passage-area">
+    <p id="passage-text">
+    </p>
+    <div class="start-overlay">
+      <button id="button-start"> Start Typing Test</button>
+      <p>Or click the text and start typing</p>
+    </div>
+
+  </section>
 <!-- <img src="assets/images/icon-completed.svg" alt="complete–logo">
 <img src="assets/images/icon-down-arrow.svg" alt="down-arrow">
 <img src="assets/images/icon-new-pb.svg" alt="new-pb">
-<img src="assets/images/icon-personal-best.svg" alt="personal-best">
 <img src="assets/images/icon-restart.svg" alt="restart">
 <img src="assets/images/logo-large.svg" alt="logo-large">
-<img src="assets/images/logo-small.svg" alt="logo-small">
 <img src="assets/images/pattern-confetti.svg" alt="pattern-confet">
 <img src="assets/images/pattern-star-1.svg" alt="star-1">
 <img src="assets/images/pattern-star-2.svg" alt="star-2"> -->
   Personal best: <!-- PB --> WPM
 
-  WPM: <!-- WPM -->
-  Accuracy: <!-- Accuracy -->
-  Time: <!-- Time -->
-
+ 
   Difficulty:
   Easy
   Medium
