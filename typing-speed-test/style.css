@@ -57,3 +57,240 @@ body {
 .hidden {
   display:none;
 }
+
+header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+}
+
+.logo-desktop{
+    display: block;
+}
+.logo-mobile{
+    display: none;
+}
+
+.right-header{
+    display: flex;
+    align-items: center;
+    gap:1rem;
+    color: var(--neutral-400);
+}
+#pb-value{
+    color: var(--neutral-0);
+    font-weight: 600;
+}
+
+.stat-bar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem  ;
+    border-bottom: solid 1px var(--neutral-800);
+
+}
+
+.stat-left{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 2rem;
+}
+
+.stat-left > p{
+   font-size: var(--font-size-base);
+   color: var(--neutral-400);
+}
+
+#stat-wpm, #stat-accuracy, #stat-time{
+   font-size: var(--font-size-base);
+   font-weight: 600;
+   color: var(--neutral-0);
+}
+
+.stat-right{
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 2rem;
+
+}
+
+.control-group{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size:var(--font-size-base);
+    color: var(--neutral-400);
+}
+
+.control-group button{
+    background-color: var(--neutral-900);
+    color: var(--neutral-0);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    border: 1px solid var(--neutral-500);
+    padding:0.4rem 0.6rem;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.control-group button.active{
+    color: var(--blue-400);
+    border: 1px solid var(--blue-400);
+}
+.control-group button:hover{
+    color: var(--blue-400);
+    border: 1px solid var(--blue-400);
+}
+
+.divider{
+    color: var(--neutral-500);
+    font-size: 20px;
+}
+
+.passage-area{
+    position:relative;
+    padding: 1rem 2rem;
+}
+
+#passage-text{
+    font-size: 28px;
+    color: var(--neutral-500);
+    filter: blur(4px);
+    line-height: 1.4;
+}
+
+#passage-text.active {
+  filter: none;
+}
+
+.start-overlay{
+    position:absolute;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+     display: flex;
+    flex-direction: column;
+     align-items: center;
+    gap: 1rem;
+}
+
+.start-overlay p {
+  color: var(--neutral-0);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+}
+
+#btn-start{
+    background-color: var(--blue-600);
+    color: var(--neutral-0);
+    padding: 1rem 1.6rem;
+    border: none;
+    border-radius:10px;
+    font-weight: 600;
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#btn-start:hover {
+  background-color: var(--blue-400);
+}
+
+.result-screen {
+  display: flex;
+  flex-direction: column;
+  align-items:center;   /* center everything horizontally */
+  text-align: center;
+  padding: 6rem 2rem;
+  gap: 3rem;
+  position: relative;
+}
+
+.stat-card{
+    display: flex;
+    gap:1rem;
+}
+
+.card{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 2rem;
+    border:solid 1px var(--neutral-800);
+    border-radius: 10px;
+    color: var(--neutral-500);
+}
+
+#icon-complete {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 10px hsl(140, 40%, 20%),   /* inner dark green ring */
+    0 0 0 20px hsl(140, 40%, 12%);   /* outer darker ring */
+}
+
+.result-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--neutral-0);
+}
+
+.result-subtitle {
+  font-size: var(--font-size-base);
+  color: var(--neutral-400);
+}
+.card-label {
+  font-size: var(--font-size-base);
+  color: var(--neutral-500);
+}
+
+.card-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--neutral-0);
+}
+
+.text-green { color: var(--green-500); }
+.text-red   { color: var(--red-500); }
+
+
+#btn-action{
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    display: flex;
+    align-items: center;
+    color: var(--neutral-900);
+    padding: 1rem;
+    border-radius: 10px;
+    border: none;
+    background-color: var(--neutral-0);
+    cursor: pointer;
+    gap: 1rem;
+    font-weight: 900;
+}
+
+.restart-btn{
+    filter: brightness(0);
+}
+#btn-action:hover {
+  background-color: var(--neutral-400);
+}
+
+.star-1{
+    position: absolute;
+    bottom:24%;
+    right: 5%;
+    transform: translate(-50%, -30%);
+}
+.star-2{
+    position: absolute;
+    top:24%;
+    left: 5%;
+    transform: translate(-50%, -30%);
+}

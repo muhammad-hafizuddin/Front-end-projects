@@ -18,11 +18,11 @@
     </div>
     <div class="right-header">
       <img src="assets/images/icon-personal-best.svg" alt="personal-best-logo">
-      <p class="personal-best-text">Personal best: <span id="pb-value">--</span>WPM</p>
+      <p class="personal-best-text">Personal best: <span id="pb-value">80WPM</span></p>
     </div>
   </header>
 
-  <main>
+  <main hidden>
     <div class="stat-bar">
       <div class="stat-left">
         <p class="wpm">WPM: <span id="stat-wpm">0</span></p>
@@ -53,8 +53,13 @@
   </main>
  
 
-  <section class="passage-area">
-    <p id="passage-text">
+  <section class="passage-area hidden">
+    <p id="passage-text">Lorem ipsum dolor sit amet consectetur adipisicing elit.
+       Quo dolor quia, officia expedita id vero velit nemo molestiae optio, magnam beatae porro rerum maiores tempora! Fuga quos laboriosam temporibus reprehenderit.orem ipsum dolor sit amet consectetur adipisicing elit.
+       Quo dolor quia, officia expedita id vero velit nemo molestiae optio, magnam beatae porro rerum maiores tempora! Fuga quos laboriosam temporibus reprehenderit.orem ipsum dolor sit amet consectetur adipisicing elit.
+       Quo dolor quia, officia expedita id vero velit nemo molestiae optio, magnam beatae porro rerum maiores tempora! Fuga quos laboriosam temporibus reprehenderit.orem ipsum dolor sit amet consectetur adipisicing elit.
+       Quo dolor quia, officia expedita id vero velit nemo molestiae optio, magnam beatae porro rerum maiores tempora! Fuga quos laboriosam temporibus reprehenderit.orem ipsum dolor sit amet consectetur adipisicing elit.
+       Quo dolor quia, officia expedita id vero velit nemo molestiae optio, magnam beatae porro rerum maiores tempora! Fuga quos laboriosam temporibus reprehenderit.
     </p>
     <div class="start-overlay">
       <button id="btn-start"> Start Typing Test</button>
@@ -62,7 +67,7 @@
     </div>
   </section>
 
-  <section class="result-screen hidden">
+  <section class="result-screen">
 
       <!-- icon — swapped by JS -->
       <img src="assets/images/icon-completed.svg" alt="complete icon" id="icon-complete">
@@ -70,12 +75,12 @@
 
         <!-- title + subtitle — updated by JS -->
       <div class="title-text">
-        <h2 id="title-baseline"  class="result-title">Baseline Established!</h2>
-        <p id="subtitle-baseline"class="result-subtitle">You've set the bar. Now the real challenge begins—time to beat it.</p>
+        <h2 id="title-baseline"  class="result-title" Hidden>Baseline Established!</h2>
+        <p id="subtitle-baseline"class="result-subtitle" hidden>You've set the bar. Now the real challenge begins—time to beat it.</p>
         <h2 id="title-highscore" class="result-title" hidden>High Score Smashed!</h2>
-        <p id="subtitle-highscore"class="result-subtitle" hidden >You're getting faster. That was incredible typing.</p>
-        <h2 id="title-complete"  class="result-title" hidden>Test Complete!</h2>        
-        <p id="subtitle-complete" class="result-subtitle" hidden>Solid run. Keep pushing to beat your high score.</p>
+        <p id="subtitle-highscore"class="result-subtitle" hidden>You're getting faster. That was incredible typing.</p>
+        <h2 id="title-complete"  class="result-title" >Test Complete!</h2>        
+        <p id="subtitle-complete" class="result-subtitle" >Solid run. Keep pushing to beat your high score.</p>
       </div>
 
         <!-- stat cards -->
@@ -98,8 +103,8 @@
 
         <!-- action button — text swapped by JS -->
       <button id="btn-action">
-        Beat This Score
-        <img src="assets/images/icon-restart.svg" alt="">
+        Go Again
+        <img src="assets/images/icon-restart.svg" alt="" class="restart-btn">
       </button>
 
         <!-- decorative stars — always visible on results -->
@@ -111,10 +116,7 @@
 
   </section>
 
-  <footer class="attribution">
-  Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
-  Coded by <a href="https://github.com/muhammad-hafizuddin" target="_blank">Muhammad</a>.
-</footer>
+ 
 
 <script src="main.js"></script>
 </body>
