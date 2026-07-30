@@ -106,7 +106,7 @@ header{
 
 #stat-wpm, #stat-accuracy, #stat-time{
    font-size: var(--font-size-base);
-   font-weight: 600;
+   font-weight: 700;
    color: var(--neutral-0);
 }
 
@@ -154,6 +154,7 @@ header{
 .passage-area{
     position:relative;
     padding: 1rem 2rem;
+    min-height: 400px; 
 }
 
 #passage-text{
@@ -202,7 +203,7 @@ header{
 }
 
 .result-screen {
-  display: flex;
+  /* display: flex;  FOR JS USED*/ 
   flex-direction: column;
   align-items:center;   /* center everything horizontally */
   text-align: center;
@@ -224,6 +225,7 @@ header{
     border:solid 1px var(--neutral-800);
     border-radius: 10px;
     color: var(--neutral-500);
+    min-width: 160px;
 }
 
 #icon-complete {
@@ -272,7 +274,7 @@ header{
     background-color: var(--neutral-0);
     cursor: pointer;
     gap: 1rem;
-    font-weight: 900;
+    font-weight: 700;
 }
 
 .restart-btn{
