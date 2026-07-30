@@ -5,22 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
 
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
   <title>Frontend Mentor | Typing Speed Test</title>
-
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
   <header>
     <div class="left-header">
-      <img src="assets/images/logo-large.svg" alt="logo-small">
-        <div class="header-text">
-          <h1>Typing Speed Test</h1>
-          <p>Type as fast as you can in 60 seconds</p>
+      <img src="assets/images/logo-large.svg" alt="Typing Speed Test" class="logo-desktop">
+  <img src="assets/images/logo-small.svg" alt="Typing Speed Test" class="logo-mobile">
+
+        
         </div>
     </div>
     <div class="right-header">
@@ -28,13 +23,16 @@
       <p class="personal-best-text">Personal best: <span id="pb-value">--</span>WPM</p>
     </div>
   </header>
+
   <div class="stat-bar">
     <div class="stat-left">
-       <p class="wpm">WPM: <span class="stat-wpm">0</span></p>
+       <p class="wpm">WPM: <span id="stat-wpm">0</span></p>
        <span class="divider">|</span>
-       <p class="accuracy">Accuracy: </p>
+       <p class="accuracy">Accuracy:
+        <span id="stat-accuracy">100%</span> </p>
        <span class="divider">|</span>
-       <p class="time">Time: </p>
+       <p class="time">Time: <span id="stat-time">0:60</span></p>
+       
     </div>
     <div class="stat-right">
       <div class="control-group">
@@ -59,49 +57,62 @@
       <button id="button-start"> Start Typing Test</button>
       <p>Or click the text and start typing</p>
     </div>
+  </section>
+
+  <section class="result-screen hidden">
+
+      <!-- icon — swapped by JS -->
+      <img src="assets/images/icon-completed.svg" alt="complete icon" id="icon-complete">
+      <img src="assets/images/icon-new-pb.svg" alt="new pb icon" id="icon-pb" hidden>
+
+        <!-- title + subtitle — updated by JS -->
+      <div class="title-text">
+        <h2 id="title-baseline"  class="result-title">Baseline Established!</h2>
+        <p id="subtitle-baseline"class="result-subtitle">You've set the bar. Now the real challenge begins—time to beat it.</p>
+        <h2 id="title-highscore" class="result-title" hidden>High Score Smashed!</h2>
+        <p id="subtitle-highscore"class="result-subtitle" hidden >You're getting faster. That was incredible typing.</p>
+        <h2 id="title-complete"  class="result-title" hidden>Test Complete!</h2>        
+        <p id="subtitle-complete" class="result-subtitle" hidden>Solid run. Keep pushing to beat your high score.</p>
+      </div>
+
+        <!-- stat cards -->
+      <div class="stat-card">
+        <div class="card">
+          <p class="card-label">WPM:</p>
+          <span id="result-wpm" class="card-value">--</span>
+        </div>
+        <div class="card">
+          <p class="card-label">Accuracy:</p>
+          <span id="result-accuracy" class="card-value">--</span>
+        </div>
+        <div class="card">
+          <p class="card-label">Characters</p>
+          <div class="card-value">
+          <span id="char-correct" class="text-green">--</span>/<span id="char-incorrect" class="text-red">--</span>
+          </div>
+        </div>
+      </div>
+
+        <!-- action button — text swapped by JS -->
+      <button id="btn-action">
+        Beat This Score
+        <img src="assets/images/icon-restart.svg" alt="">
+      </button>
+
+        <!-- decorative stars — always visible on results -->
+    <img src="assets/images/pattern-star-1.svg" alt="" class="star-1">
+    <img src="assets/images/pattern-star-2.svg" alt="" class="star-2">
+
+      <!-- confetti — only shown on new personal best -->
+    <img src="assets/images/pattern-confetti.svg" alt="" id="confetti" hidden>
 
   </section>
-<!-- <img src="assets/images/icon-completed.svg" alt="complete–logo">
-<img src="assets/images/icon-down-arrow.svg" alt="down-arrow">
-<img src="assets/images/icon-new-pb.svg" alt="new-pb">
-<img src="assets/images/icon-restart.svg" alt="restart">
-<img src="assets/images/logo-large.svg" alt="logo-large">
-<img src="assets/images/pattern-confetti.svg" alt="pattern-confet">
-<img src="assets/images/pattern-star-1.svg" alt="star-1">
-<img src="assets/images/pattern-star-2.svg" alt="star-2"> -->
-  Personal best: <!-- PB --> WPM
-
- 
-  Difficulty:
-  Easy
-  Medium
-  Hard
-
-  Mode:
-  Timed (60s)
-  Passage
-
-  <!-- Passage -->
-
-  Start Typing Test
-  Or click the text and start typing
-
-  <!-- Test Complete Start -->
-
-  Test Complete!
-  Solid run. Keep pushing to beat your high score.
-
-  WPM: <!-- WPM -->
-  Accuracy: <!-- Accuracy -->
-  Characters: <!-- Correct/Incorrect -->
-
-  Go Again
-  
-  <!-- Test Complete End -->
 
   <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
+  Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
+  Coded by <a href="https://github.com/muhammad-hafizuddin" target="_blank">Muhammad</a>.
+</footer>
+
+<script src="main.js"></script>
 </body>
 </html>
