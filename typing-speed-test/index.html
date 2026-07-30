@@ -13,10 +13,8 @@
   <header>
     <div class="left-header">
       <img src="assets/images/logo-large.svg" alt="Typing Speed Test" class="logo-desktop">
-  <img src="assets/images/logo-small.svg" alt="Typing Speed Test" class="logo-mobile">
-
-        
-        </div>
+      <img src="assets/images/logo-small.svg" alt="Typing Speed Test" class="logo-mobile">
+    </div>
     </div>
     <div class="right-header">
       <img src="assets/images/icon-personal-best.svg" alt="personal-best-logo">
@@ -24,37 +22,42 @@
     </div>
   </header>
 
-  <div class="stat-bar">
-    <div class="stat-left">
-       <p class="wpm">WPM: <span id="stat-wpm">0</span></p>
-       <span class="divider">|</span>
-       <p class="accuracy">Accuracy:
-        <span id="stat-accuracy">100%</span> </p>
-       <span class="divider">|</span>
-       <p class="time">Time: <span id="stat-time">0:60</span></p>
-       
+  <main>
+    <div class="stat-bar">
+      <div class="stat-left">
+        <p class="wpm">WPM: <span id="stat-wpm">0</span></p>
+        <span class="divider">|</span>
+        <p class="accuracy">Accuracy:
+          <span id="stat-accuracy">100%</span> </p>
+        <span class="divider">|</span>
+        <p class="time">Time: <span id="stat-time">0:60</span></p>
+      </div>
+
+      <div class="stat-right">
+        <div class="control-group">
+        <p class="control-label">Difficulty:</p>
+        <button class="btn-difficulty active" data-difficulty="easy">Easy</button>
+        <button class="btn-difficulty" data-difficulty="medium">Medium</button>
+        <button class="btn-difficulty" data-difficulty="hard">Hard</button>
+      </div>
+
+        <span class="divider">|</span>
+
+        <div class="control-group">
+        <p class="control-label">Mode:</p>
+        <button class="btn-mode active" data-mode="timed">Timed (60s)</button>
+        <button class="btn-mode" data-mode="passage">Passage</button>
+      </div>
+      </div>
     </div>
-    <div class="stat-right">
-      <div class="control-group">
-      <p class="control-label">Difficulty:</p>
-      <button class="btn-difficulty active" data-difficulty="easy">Easy</button>
-      <button class="btn-difficulty" data-difficulty="medium">Medium</button>
-      <button class="btn-difficulty" data-difficulty="hard">Hard</button>
-    </div>
-      <span class="divider">|</span>
-      <div class="control-group">
-      <p class="control-label">Mode:</p>
-      <button class="btn-mode active" data-mode="timed">Timed (60s)</button>
-      <button class="btn-mode" data-mode="passage">Passage</button>
-    </div>
-    </div>
-  </div>
+  </main>
+ 
 
   <section class="passage-area">
     <p id="passage-text">
     </p>
     <div class="start-overlay">
-      <button id="button-start"> Start Typing Test</button>
+      <button id="btn-start"> Start Typing Test</button>
       <p>Or click the text and start typing</p>
     </div>
   </section>
