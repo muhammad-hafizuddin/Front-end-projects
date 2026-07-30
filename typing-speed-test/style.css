@@ -231,8 +231,8 @@ header{
   height: 80px;
   border-radius: 50%;
   box-shadow:
-    0 0 0 10px hsl(140, 40%, 20%),   /* inner dark green ring */
-    0 0 0 20px hsl(140, 40%, 12%);   /* outer darker ring */
+    0 0 0 12px hsl(140, 40%, 20%),   /* inner dark green ring */
+    0 0 0 24px hsl(140, 40%, 10%);   /* outer darker ring */
 }
 
 .result-title {
