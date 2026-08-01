@@ -42,3 +42,14 @@ const btnAction=document.getElementById('btn-action');
 
 // confetti
 const confetti     = document.getElementById('confetti');
+
+// these change as the test runs
+let timer        = null;  // holds the setInterval reference
+let timeLeft     = 60;    // countdown
+let isRunning    = false;  // is test currently active?
+let currentIndex = 0;     // which character is the user on?
+let correctChars = 0;     // how many correct
+let wrongChars   = 0;     // how many wrong
+let passage      = '';    // the current passage text
+let difficulty   = 'easy'; // selected difficulty
+let mode         = 'timed'; // selected mode
