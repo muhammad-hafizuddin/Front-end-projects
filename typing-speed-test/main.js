@@ -53,3 +53,27 @@ let wrongChars   = 0;     // how many wrong
 let passage      = '';    // the current passage text
 let difficulty   = 'easy'; // selected difficulty
 let mode         = 'timed'; // selected mode
+
+
+// ✓ correct — async unlocks await inside the function
+const loadPassage = async () => {
+    // ✓ with await — JS waits until file is fully loaded
+    const response = await fetch('data.json');
+
+    //fetch returns a Response object — not your actual data yet. It is
+    //  like receiving a sealed box. .json() opens the box and converts 
+    // the contents into a JavaScript object you can use:
+    // data = { easy: [...], medium: [...], hard: [...] } ← opened box
+    const data = await response.json();
+
+    //data.difficulty   // ✗ looks for key literally named "difficulty" — undefined!
+    // ✓ looks for key "easy" — correct!
+    const passages = data[difficulty];
+
+    // returns decimal between 0 (inclusive) and 1 (exclusive)
+    // Math.floor rounds DOWN to nearest whole number
+    const randomIndex = Math.floor(Math.random() * passages.length);
+
+    // randomPassage = { id: "easy-7", text: "The cat sat..." }
+    const randomPassage = passages[randomIndex];
+}
