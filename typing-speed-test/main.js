@@ -55,25 +55,104 @@ let difficulty   = 'easy'; // selected difficulty
 let mode         = 'timed'; // selected mode
 
 
+// LOAD PASSAGE — fetches data.json and picks a random passage
 // ✓ correct — async unlocks await inside the function
 const loadPassage = async () => {
-    // ✓ with await — JS waits until file is fully loaded
-    const response = await fetch('data.json');
 
-    //fetch returns a Response object — not your actual data yet. It is
-    //  like receiving a sealed box. .json() opens the box and converts 
-    // the contents into a JavaScript object you can use:
-    // data = { easy: [...], medium: [...], hard: [...] } ← opened box
-    const data = await response.json();
+    // ✓ with try/catch — errors are handled gracefully
+    try{
+        // ✓ with await — JS waits until file is fully loaded
+        const response = await fetch('data.json');
 
-    //data.difficulty   // ✗ looks for key literally named "difficulty" — undefined!
-    // ✓ looks for key "easy" — correct!
-    const passages = data[difficulty];
+        //fetch returns a Response object — not your actual data yet. It is
+        //  like receiving a sealed box. .json() opens the box and converts 
+        // the contents into a JavaScript object you can use:
+        // data = { easy: [...], medium: [...], hard: [...] } ← opened box
+        const data = await response.json();
+    
+   
+        //data.difficulty   // ✗ looks for key literally named "difficulty" — undefined!
+        // ✓ looks for key "easy" — correct!
+        const passages = data[difficulty];
 
-    // returns decimal between 0 (inclusive) and 1 (exclusive)
-    // Math.floor rounds DOWN to nearest whole number
-    const randomIndex = Math.floor(Math.random() * passages.length);
+        // returns decimal between 0 (inclusive) and 1 (exclusive)
+        // Math.floor rounds DOWN to nearest whole number
+        const randomIndex = Math.floor(Math.random() * passages.length);
 
-    // randomPassage = { id: "easy-7", text: "The cat sat..." }
-    const randomPassage = passages[randomIndex];
-}
+        // randomPassage = { id: "easy-7", text: "The cat sat..." }
+        const randomPassage = passages[randomIndex];
+
+        // After picking a random passage from the array, randomPassage holds 
+        // one object from data.json which is text properties.
+        passage = randomPassage.text;
+        // step 1 — split() breaks string into array of characters
+        // step 2 — map() transforms each character into a span string
+        // step 3 — join() merges array back into one string
+        // step 4 — innerHTML puts it into the DOM
+        passageText.innerHTML = passage
+        .split('')
+        .map(char =>`<span>${char}</span>`)
+        .join('');
+    }
+     catch (error) {
+        // if ANYTHING in try{} fails — JS jumps here instead of crashing
+        console.error('Failed to load passage:', error);
+        // you could show a message to the user here
+        passageText.textContent = 'Failed to load passage. Please refresh.';
+    }
+};
+
+//UPDATE TIMER COLOR — changes color based on time left
+const updateTimerColor = () => {
+    if (timeLeft >= 40) {
+        statTime.style.color = 'var(--green-500)';
+    } else if (timeLeft >= 20) {
+        statTime.style.color = 'var(--yellow-400)';
+    } else {
+        statTime.style.color = 'var(--red-500)';
+    }
+};
+
+//START BUTTON TO START TEST
+const startTest = () => {
+
+    //already running? don't start again
+    if (isRunning) return;
+
+    // load passage
+    loadPassage(); 
+
+    //hide start overlay
+    startOverlay.classList.add('hidden');
+
+    //remove blur from message
+    passageText.classList.add('active');
+
+    
+    
+    // set running state
+    isRunning = true;
+
+    //reset counter
+    timeLeft = 60;
+    currentIndex = 0;
+    correctChars = 0;
+    wrongChars = 0;
+
+    //update time display
+    statTime.textContent = timeLeft;
+
+    //update color of timer
+    
+    //start timer
+    timer = setInterval(() => {
+        timeLeft--;                          // decrease time
+        statTime.textContent = timeLeft;    // update display
+        updateTimerColor();                 // update color based on time left
+        if(timeLeft === 0) endTest();      // stop when reaches zero
+    }, 1000);
+};
+
+
+
+
