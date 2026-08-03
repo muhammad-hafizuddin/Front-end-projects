@@ -154,5 +154,23 @@ const startTest = () => {
 };
 
 
+document.addEventListener('keydown', (event) => {
+    if (!isRunning) return;   // only run if test is active
 
+    // Get the key pressed and select all the 
+    // span elements in the passageText
+    const key = event.key;
+    const spans = passageText.querySelectorAll('span');
+
+    //handle backspace — move back one character
+    if (key === 'Backspace') {
+        if (currentIndex > 0) {
+            currentIndex--;
+            spans[currentIndex].className = ''; 
+        }
+        return; // exit early, don't check for correctness
+
+    }
+
+}
 
