@@ -164,12 +164,19 @@ document.addEventListener('keydown', (event) => {
 
     //handle backspace — move back one character
     if (key === 'Backspace') {
+
+        // only go back if we're not already at the first character
         if (currentIndex > 0) {
+
+            // without the check:
+            //currentIndex--;        // 0 - 1 = -1
+            //spans[-1].className = ''; // ✗ spans[-1] doesn't exist — ERROR!
             currentIndex--;
+
+            //// '' means empty string — removes ALL classes from that span either correct or incorrect
             spans[currentIndex].className = ''; 
         }
         return; // exit early, don't check for correctness
-
     }
 
 }
