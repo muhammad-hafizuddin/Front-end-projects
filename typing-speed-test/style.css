@@ -163,6 +163,16 @@ header{
     filter: blur(4px);
     line-height: 1.4;
 }
+/* correct character — typed right */
+.correct {
+  color: var(--green-500);
+}
+
+/* incorrect character — typed wrong */
+.incorrect {
+  color: var(--red-500);
+  text-decoration: underline;
+}
 
 #passage-text.active {
   filter: none;

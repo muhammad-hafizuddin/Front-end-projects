@@ -162,6 +162,11 @@ document.addEventListener('keydown', (event) => {
     const key = event.key;
     const spans = passageText.querySelectorAll('span');
 
+    // 1. Handle Escape key (Reset Passage)
+    // if (key === 'Escape') {
+    //     resetPassage(); // Call your reset function
+    //     return;
+    // }
     //handle backspace — move back one character
     if (key === 'Backspace') {
 
@@ -176,8 +181,32 @@ document.addEventListener('keydown', (event) => {
             //// '' means empty string — removes ALL classes from that span either correct or incorrect
             spans[currentIndex].className = ''; 
         }
-        return; // exit early, don't check for correctness
+        return;// exit early, don't check for correctness
     }
 
-}
+    if (key.length !== 1) return; // ignore non-character keys (Shift, Ctrl, etc.)
 
+    // check if the pressed key matches the current character in the passage    
+    if(key === passage[currentIndex]){
+        spans[currentIndex].classList.add('correct'); // correct and incorrect from css classes for text color
+        correctChars++; //Increments the correct character counter by 1. 
+    } else {
+        spans[currentIndex].classList.add('incorrect');
+        wrongChars++; //Increments the incorrect character counter by 1.
+    }
+    currentIndex++; //Moves forward to the next character — AFTER the correct/wrong check:
+
+    // length      → total count of items
+    //         → use when checking if you've gone PAST the end
+    //         → use with > or === after incrementing
+
+    // length - 1  → index of the last item
+    //         → use when ACCESSING the last item directly
+    //         → use with === when checking if you're ON the last item
+
+    // ✓ length — checking completion AFTER currentIndex++
+    if (currentIndex === passage.length) 
+        endTest();
+
+    updateStats(); // Update WPM and accuracy after each keystroke
+});
