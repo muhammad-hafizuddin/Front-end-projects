@@ -210,3 +210,43 @@ document.addEventListener('keydown', (event) => {
 
     updateStats(); // Update WPM and accuracy after each keystroke
 });
+
+    const updateStats = () => {
+        //minute elapsed = time started ate 60
+        const minutesElapsed = (60 - timeLeft) / 60;
+
+        //WPM = avoid division by zero
+        //the calculation for WPM is based on the number of correct characters typed,
+        //divided by 5 (the average word length), and then divided by the number of
+        //minutes elapsed. The result is rounded to the nearest whole number.
+        const WPM = minutesElapsed > 0
+        ? Math.round((correctChars / 5) / minutesElapsed)
+        : 0;
+        // ❌ WITHOUT THE CHECK (minutesElapsed = 0):
+        // Renders in browser: <h1>WPM: Infinity</h1>
+        // ✅ WITH THE GUARD / TERNARY (minutesElapsed = 0):
+        // Renders in browser: <h1>WPM: 0</h1>
+
+        //accuracy
+        const total = correctChars + wrongChars;
+
+        //correctChars=90  wrongChars=10  → 90/100  * 100 = 90%
+        //correctChars=75  wrongChars=25  → 75/100  * 100 = 75%
+        const accuracy = total > 0
+        ? Math.round((correctChars / total) * 100)
+        // shows 100% at start — makes sense, no errors yet ✓
+        : 100;
+
+        //update display
+        statWpm.textContent = WPM;
+        statAccuracy.textContent = accuracy + '%';
+
+        //custom accuracy color
+        if(accuracy >= 85){
+            statAccuracy.style.color = 'var(--green-500)';
+        } else if(accuracy >= 60){
+            statAccuracy.style.color = 'var(--yellow-400)';
+        } else{
+            statAccuracy.style.color = 'var(--red-500)';
+        }
+    };
