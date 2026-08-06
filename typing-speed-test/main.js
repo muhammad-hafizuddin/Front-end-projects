@@ -268,20 +268,45 @@ document.addEventListener('keydown', (event) => {
 
         //check personal best from localStorage
         const savedPb = localStorage.getItem('personalBest');
+        
+        //Database      → stores data on a SERVER
+        //               → multiple users can share data
+        //               → needs backend (Node.js, MongoDB etc)
+        //               → complex setup
+
+        // localStorage  → stores data in the BROWSER
+        //               → only for ONE user on ONE device
+        //               → no backend needed
+        //               → simple — built into every browser
 
         // first test ever?
         if(!savedPb){
+            localStorage.setItem('personalBest', finalWpm);
             titleBaseline.classList.remove('hidden');
             subtitleBaseline.classList.remove('hidden');
+
+            //childNodes is a property that returns ALL child nodes 
+            // inside an element — including text nodes, elements, and comments.
+            btnAction.childNodes[0].textContent = 'Beat This Score ';
+
         } 
         //new personal best?
         else if(finalWpm > parseInt(savedPb)){
+            localStorage.setItem('personalBest', finalWpm);
             titleHighscore.classList.remove('hidden');
             subtitleHighscore.classList.remove('hidden');
+            btnAction.childNodes[0].textContent = 'Beat This Score ';
+            iconComplete.hidden = true;
+            iconPb.hidden       = false;
+            confetti.hidden     = false;
         }
         //normal score
         else{
             titleComplete.classList.remove('hidden');
             subtitleComplete.classList.remove('hidden');
+            btnAction.childNodes[0].textContent = 'Go Again ';
         }
+        // update personal best in header
+        const updatedPb = localStorage.getItem('personalBest');
+        pbValue.textContent = updatedPb;
     };
