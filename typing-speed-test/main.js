@@ -128,8 +128,6 @@ const startTest = () => {
     //remove blur from message
     passageText.classList.add('active');
 
-    
-    
     // set running state
     isRunning = true;
 
@@ -141,8 +139,6 @@ const startTest = () => {
 
     //update time display
     statTime.textContent = timeLeft;
-
-    //update color of timer
     
     //start timer
     timer = setInterval(() => {
@@ -248,5 +244,44 @@ document.addEventListener('keydown', (event) => {
             statAccuracy.style.color = 'var(--yellow-400)';
         } else{
             statAccuracy.style.color = 'var(--red-500)';
+        }
+    };
+
+    const endTest = () => {
+
+        clearInterval(timer); // stop the timer
+        isRunning = false; // mark test as not running
+
+        //calculate final WPM and accuracy
+        const finalWpm = parseInt(statWpm.textContent);
+        const finalAccuracy = parseInt(statAccuracy.textContent);
+
+        //update result screen stats
+        passageText.classList.remove('active'); 
+        resultScreen.classList.remove('hidden');
+
+        //update result card
+        resultWpm.textContent = finalWpm;
+        resultAccuracy.textContent = finalAccuracy + '%';
+        charCorrect.textContent = correctChars;
+        charIncorrect.textContent = wrongChars;
+
+        //check personal best from localStorage
+        const savedPb = localStorage.getItem('personalBest');
+
+        // first test ever?
+        if(!savedPb){
+            titleBaseline.classList.remove('hidden');
+            subtitleBaseline.classList.remove('hidden');
+        } 
+        //new personal best?
+        else if(finalWpm > parseInt(savedPb)){
+            titleHighscore.classList.remove('hidden');
+            subtitleHighscore.classList.remove('hidden');
+        }
+        //normal score
+        else{
+            titleComplete.classList.remove('hidden');
+            subtitleComplete.classList.remove('hidden');
         }
     };
