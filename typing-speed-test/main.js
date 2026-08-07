@@ -44,7 +44,7 @@ const btnAction=document.getElementById('btn-action');
 const confetti     = document.getElementById('confetti');
 
 // these change as the test runs
-let timer        = null;  // holds the setInterval reference
+let         timer        = null;  // holds the setInterval reference
 let timeLeft     = 60;    // countdown
 let isRunning    = false;  // is test currently active?
 let currentIndex = 0;     // which character is the user on?
@@ -313,15 +313,28 @@ document.addEventListener('keydown', (event) => {
 
     const resetTest = () => {
 
-        resultScreen.style.display = 'none';//hide the result screen
-        loadPassage(); // load a new passage
-        passageText.classList.add('active'); // remove blur from message
+        resultScreen.classList.add('hidden');//hide the result screen
+        
+        passageText.innerHTML = '';//clear passage text
+        passageText.classList.remove('active'); // add blur from message
+        startOverlay.classList.remove('hidden');//show start overlay
         
         //reset counter
         timeLeft = 60;
         currentIndex = 0;
         correctChars = 0;
         wrongChars = 0;
+
+        // clear timer
+        clearInterval(timer);
+        timer = null;
+        
+        //reset timer color and display
+        statTime.style.color = 'var(--neutral-0)';
+        statAccuracy.style.color = 'var(--neutral-0)';
+        statTime.textContent = timeLeft;
+        statWpm.textContent = '0';
+        statAccuracy.textContent = '100%';
 
         //hide all result titles and subtitles
         titleBaseline.classList.add('hidden');
@@ -330,10 +343,12 @@ document.addEventListener('keydown', (event) => {
         subtitleHighscore.classList.add('hidden');
         titleComplete.classList.add('hidden');
         subtitleComplete.classList.add('hidden');
-
+        
         //hide confetti and icons
         iconPb.hidden       = true;
         confetti.hidden     = true;
-
+        iconComplete.hidden = false;
+        
+        loadPassage(); // load a new passage
         
     }
