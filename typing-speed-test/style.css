@@ -213,7 +213,7 @@ header{
 }
 
 .result-screen {
-  /* display: flex;  FOR JS USED*/ 
+  display: flex;  
   flex-direction: column;
   align-items:center;   /* center everything horizontally */
   text-align: center;

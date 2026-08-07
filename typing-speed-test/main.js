@@ -268,7 +268,7 @@ document.addEventListener('keydown', (event) => {
 
         //check personal best from localStorage
         const savedPb = localStorage.getItem('personalBest');
-        
+
         //Database      → stores data on a SERVER
         //               → multiple users can share data
         //               → needs backend (Node.js, MongoDB etc)
@@ -310,3 +310,30 @@ document.addEventListener('keydown', (event) => {
         const updatedPb = localStorage.getItem('personalBest');
         pbValue.textContent = updatedPb;
     };
+
+    const resetTest = () => {
+
+        resultScreen.style.display = 'none';//hide the result screen
+        loadPassage(); // load a new passage
+        passageText.classList.add('active'); // remove blur from message
+        
+        //reset counter
+        timeLeft = 60;
+        currentIndex = 0;
+        correctChars = 0;
+        wrongChars = 0;
+
+        //hide all result titles and subtitles
+        titleBaseline.classList.add('hidden');
+        subtitleBaseline.classList.add('hidden');
+        titleHighscore.classList.add('hidden');
+        subtitleHighscore.classList.add('hidden');
+        titleComplete.classList.add('hidden');
+        subtitleComplete.classList.add('hidden');
+
+        //hide confetti and icons
+        iconPb.hidden       = true;
+        confetti.hidden     = true;
+
+        
+    }
