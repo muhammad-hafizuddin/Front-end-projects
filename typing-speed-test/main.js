@@ -207,7 +207,7 @@ document.addEventListener('keydown', (event) => {
     updateStats(); // Update WPM and accuracy after each keystroke
 });
 
-    const updateStats = () => {
+ const updateStats = () => {
         //minute elapsed = time started ate 60
         const minutesElapsed = (60 - timeLeft) / 60;
 
@@ -245,9 +245,9 @@ document.addEventListener('keydown', (event) => {
         } else{
             statAccuracy.style.color = 'var(--red-500)';
         }
-    };
+};
 
-    const endTest = () => {
+const endTest = () => {
 
         clearInterval(timer); // stop the timer
         isRunning = false; // mark test as not running
@@ -309,9 +309,9 @@ document.addEventListener('keydown', (event) => {
         // update personal best in header
         const updatedPb = localStorage.getItem('personalBest');
         pbValue.textContent = updatedPb;
-    };
+};
 
-    const resetTest = () => {
+const resetTest = () => {
 
         resultScreen.classList.add('hidden');//hide the result screen
         
@@ -320,14 +320,15 @@ document.addEventListener('keydown', (event) => {
         startOverlay.classList.remove('hidden');//show start overlay
         
         //reset counter
-        timeLeft = 60;
+        timeLeft = 60; // ← resets the display number
         currentIndex = 0;
         correctChars = 0;
         wrongChars = 0;
 
         // clear timer
-        clearInterval(timer);
-        timer = null;
+        clearInterval(timer); // ← stops the background process
+        timer = null; // ← clears the reference (good practice)
+
         
         //reset timer color and display
         statTime.style.color = 'var(--neutral-0)';
@@ -351,4 +352,21 @@ document.addEventListener('keydown', (event) => {
         
         loadPassage(); // load a new passage
         
-    }
+};
+
+btnStart.addEventListener('click', startTest);
+passageText.addEventListener('click', loadPassage);
+btnAction.addEventListener('click', endTest);
+
+diffButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        //remove active class from all buttons
+        diffButton.forEach(btn => btn.classList.remove('active'));
+        //add active class to clicked button
+        button.classList.add('active');
+        //update difficulty
+        difficulty = button.dataset.difficulty;
+        //reset test
+        resetTest();
+    });
+});
