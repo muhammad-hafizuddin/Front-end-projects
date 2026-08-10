@@ -369,4 +369,17 @@ diffButtons.forEach(button => {
         //reset test
         resetTest();
     });
+    });
+
+modeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        //remove active class from all buttons
+        modeButton.forEach(btn => btn.classList.remove('active'));
+        //add active class to clicked button
+        button.classList.add('active');
+        //update mode
+        mode = button.dataset.mode;
+        //reset test with new mode
+        resetTest();
+    });
 });
