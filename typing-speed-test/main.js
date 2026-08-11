@@ -153,6 +153,21 @@ const startTest = () => {
     }, 1000);
 };
 
+const resetEsc = () => {
+
+    //reset counter
+        timeLeft = 60; // ← resets the display number
+        currentIndex = 0;
+        correctChars = 0;
+        wrongChars = 0;
+
+        isRunning = false; // mark test as not running
+
+
+        // clear timer
+        clearInterval(timer); // ← stops the background process
+        timer = null; // ← clears the reference (good practice)
+};
 
 document.addEventListener('keydown', (event) => {
     if (!isRunning) return;   // only run if test is active
@@ -162,11 +177,11 @@ document.addEventListener('keydown', (event) => {
     const key = event.key;
     const spans = passageText.querySelectorAll('span');
 
-    // 1. Handle Escape key (Reset Passage)
-    // if (key === 'Escape') {
-    //     resetPassage(); // Call your reset function
-    //     return;
-    // }
+    //Handle Escape key (Reset Passage)
+    if (key === 'Escape') {
+        resetTest(); // Call your reset function
+        return;
+    }
     //handle backspace — move back one character
     if (key === 'Backspace') {
 
