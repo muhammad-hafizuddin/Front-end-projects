@@ -325,6 +325,9 @@ const resetTest = () => {
         correctChars = 0;
         wrongChars = 0;
 
+        isRunning = false; // mark test as not running
+
+
         // clear timer
         clearInterval(timer); // ← stops the background process
         timer = null; // ← clears the reference (good practice)
@@ -355,13 +358,13 @@ const resetTest = () => {
 };
 
 btnStart.addEventListener('click', startTest);
-passageText.addEventListener('click', loadPassage);
-btnAction.addEventListener('click', endTest);
+passageText.addEventListener('click', startTest);
+btnAction.addEventListener('click', resetTest);
 
 diffButtons.forEach(button => {
     button.addEventListener('click', () => {
         //remove active class from all buttons
-        diffButton.forEach(btn => btn.classList.remove('active'));
+        diffButtons.forEach(btn => btn.classList.remove('active'));
         //add active class to clicked button
         button.classList.add('active');
         //update difficulty
@@ -374,7 +377,7 @@ diffButtons.forEach(button => {
 modeButtons.forEach(button => {
     button.addEventListener('click', () => {
         //remove active class from all buttons
-        modeButton.forEach(btn => btn.classList.remove('active'));
+        modeButtons.forEach(btn => btn.classList.remove('active'));
         //add active class to clicked button
         button.classList.add('active');
         //update mode
@@ -382,4 +385,14 @@ modeButtons.forEach(button => {
         //reset test with new mode
         resetTest();
     });
+});
+
+window.addEventListener('load', () => {
+    //load personal best from localStorage
+    const savedPb = localStorage.getItem('personalBest');
+    if(savedPb){
+        pbValue.textContent = savedPb;
+    } 
+    //load first passage immediately on page load
+    loadPassage();
 });
