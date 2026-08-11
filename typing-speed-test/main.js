@@ -11,6 +11,7 @@ const diffButtons  = document.querySelectorAll('.btn-difficulty');
 const modeButtons  = document.querySelectorAll('.btn-mode');
 
 //Passage area
+const passageArea =document.getElementById('passage-area');
 const passageText =document.getElementById('passage-text');
 const btnStart =document.getElementById('btn-start');
 const startOverlay = document.querySelector('.start-overlay');
@@ -85,11 +86,14 @@ const loadPassage = async () => {
         // After picking a random passage from the array, randomPassage holds 
         // one object from data.json which is text properties.
         passage = randomPassage.text;
+        passageArea.classList.remove('active'); 
+
         // step 1 — split() breaks string into array of characters
         // step 2 — map() transforms each character into a span string
         // step 3 — join() merges array back into one string
         // step 4 — innerHTML puts it into the DOM
         passageText.innerHTML = passage
+        
         .split('')
         .map(char =>`<span>${char}</span>`)
         .join('');
@@ -257,8 +261,12 @@ const endTest = () => {
         const finalAccuracy = parseInt(statAccuracy.textContent);
 
         //update result screen stats
+        passageArea.classList.add('active'); 
         passageText.classList.remove('active'); 
         resultScreen.classList.remove('hidden');
+
+        //passage text hidden
+        passageText.textContent = '';
 
         //update result card
         resultWpm.textContent = finalWpm;

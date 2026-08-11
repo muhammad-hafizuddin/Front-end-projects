@@ -156,6 +156,9 @@ header{
     padding: 1rem 2rem;
     min-height: 400px; 
 }
+#passage-area.active{
+    display: none;
+}
 
 #passage-text{
     font-size: 28px;
@@ -212,7 +215,7 @@ header{
   background-color: var(--blue-400);
 }
 
-.result-screen {
+.result-screen  {
   display: flex;  
   flex-direction: column;
   align-items:center;   /* center everything horizontally */
@@ -220,6 +223,10 @@ header{
   padding: 6rem 2rem;
   gap: 3rem;
   position: relative;
+}
+
+.hidden {
+  display: none !important;
 }
 
 .stat-card{
