@@ -18,6 +18,7 @@
     <div class="right-header">
       <img src="assets/images/icon-personal-best.svg" alt="personal-best-logo">
       <p class="personal-best-text">Personal best: <span id="pb-value">--</span>WPM</p>
+      <p class="personal-best-text-mobile">Best: <span id="pb-value">--</span>WPM</p>
     </div>
   </header>
 
@@ -39,7 +40,11 @@
         <button class="btn-difficulty" data-difficulty="medium">Medium</button>
         <button class="btn-difficulty" data-difficulty="hard">Hard</button>
       </div>
-
+      <select id="difficulty-select" class="dropdown-difficulty">
+      <option value="easy" selected>Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
         <span class="divider">|</span>
 
         <div class="control-group">

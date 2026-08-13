@@ -78,6 +78,12 @@ header{
     gap:1rem;
     color: var(--neutral-400);
 }
+.personal-best-text{
+  display: block;
+}
+.personal-best-text-mobile{
+  display: none;
+}
 #pb-value{
     color: var(--neutral-0);
     font-weight: 600;
@@ -89,7 +95,6 @@ header{
     justify-content: space-between;
     padding: 1rem  ;
     border-bottom: solid 1px var(--neutral-800);
-
 }
 
 .stat-left{
@@ -145,6 +150,10 @@ header{
     color: var(--blue-400);
     border: 1px solid var(--blue-400);
 }
+
+.dropdown-difficulty{
+    display: no;
+  }
 
 .divider{
     color: var(--neutral-500);
@@ -312,4 +321,34 @@ header{
     top:24%;
     left: 5%;
     transform: translate(-50%, -30%);
+}
+
+/* Modern Syntax (Shorthand) */
+@media (375px <= width <= 768px) {
+  .container {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .logo-desktop{
+    display: none;
+  }
+  .logo-mobile{
+      display: block;
+  }
+
+  .personal-best-text{
+  display: none;
+  }
+  .personal-best-text-mobile{
+    display: block;
+  }
+
+  .stat-bar{
+    flex-direction: column;
+  }
+
+  .dropdown-difficulty{
+    display: block;
+  }
 }
