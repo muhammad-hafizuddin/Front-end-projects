@@ -78,12 +78,8 @@ header{
     gap:1rem;
     color: var(--neutral-400);
 }
-.personal-best-text{
-  display: block;
-}
-.personal-best-text-mobile{
-  display: none;
-}
+.pb-label { display: inline; }
+
 #pb-value{
     color: var(--neutral-0);
     font-weight: 600;
@@ -323,32 +319,65 @@ header{
     transform: translate(-50%, -30%);
 }
 
+#difficulty-group { display: flex; }
+#mode-group       { display: flex; }
+.mobile-select    { display: none; }
 /* Modern Syntax (Shorthand) */
-@media (375px <= width <= 768px) {
-  .container {
-    width: 100%;
-    padding: 0 16px;
-  }
+@media (max-width: 767px) {
 
-  .logo-desktop{
-    display: none;
-  }
-  .logo-mobile{
-      display: block;
-  }
+  .logo-desktop {display: none;}
+  .logo-mobile  { display: block;}
+  .pb-label     { display: none; }
 
-  .personal-best-text{
-  display: none;
-  }
-  .personal-best-text-mobile{
-    display: block;
-  }
-
-  .stat-bar{
+   .stat-bar {
     flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
   }
 
-  .dropdown-difficulty{
-    display: block;
+  /* mobile — hide desktop buttons, show dropdowns */
+  #difficulty-group { display: none; }
+  #mode-group       { display: none; }
+  .mobile-select    { display: block; }
+
+ .stats-left {
+    width: 100%;
+    justify-content: space-between; /* spread WPM | Acc | Time */
+  }
+
+  .stats-right {
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+  }
+  .mobile-select {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  background-color: var(--neutral-800);
+  color: var(--neutral-0);
+  border: 1px solid var(--neutral-500);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  flex: 1;
+  }
+
+  /* passage text bigger on mobile */
+  #passage-text {
+  font-size: 40px;
+  line-height: 1.6;
+  }
+
+  /* result cards — stack vertically */
+ .stat-card {
+  flex-direction: column;
+  width: 100%;
+  }
+  .card {
+    width: 100%;
+  }
+
+  .result-screen {
+    padding: 2rem 1rem;
   }
 }

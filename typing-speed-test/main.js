@@ -419,3 +419,17 @@ window.addEventListener('load', () => {
     //load first passage immediately on page load
     loadPassage();
 });
+
+// mobile version
+
+// mobile difficulty select option
+document.getElementById('difficulty-select').addEventListener('change', (e) => {
+  difficulty = e.target.value; // 'easy', 'medium', or 'hard'
+  resetTest();
+});
+
+// mobile mode select
+document.getElementById('mode-select').addEventListener('change', (e) => {
+  mode = e.target.value; // 'timed' or 'passage'
+  resetTest();
+});

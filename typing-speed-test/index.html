@@ -17,8 +17,9 @@
     </div>
     <div class="right-header">
       <img src="assets/images/icon-personal-best.svg" alt="personal-best-logo">
-      <p class="personal-best-text">Personal best: <span id="pb-value">--</span>WPM</p>
-      <p class="personal-best-text-mobile">Best: <span id="pb-value">--</span>WPM</p>
+      <p>
+        <span class="pb-label">Personal </span>best:
+        <span id="pb-value">--</span>WPM</p>
     </div>
   </header>
 
@@ -40,18 +41,26 @@
         <button class="btn-difficulty" data-difficulty="medium">Medium</button>
         <button class="btn-difficulty" data-difficulty="hard">Hard</button>
       </div>
-      <select id="difficulty-select" class="dropdown-difficulty">
+
+      <!-- mobile version -->
+      <select id="difficulty-select" class="mobile-select">
       <option value="easy" selected>Easy</option>
       <option value="medium">Medium</option>
       <option value="hard">Hard</option>
     </select>
         <span class="divider">|</span>
 
-        <div class="control-group">
+        <div class="control-group" id="mode-group">
         <p class="control-label">Mode:</p>
         <button class="btn-mode active" data-mode="timed">Timed (60s)</button>
         <button class="btn-mode" data-mode="passage">Passage</button>
       </div>
+
+       <!-- mobile dropdown — hidden on desktop -->
+      <select id="mode-select" class="mobile-select">
+        <option value="timed" selected>Timed (60s)</option>
+        <option value="passage">Passage</option>
+      </select>
       </div>
     </div>
 
