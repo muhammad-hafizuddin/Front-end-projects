@@ -45,7 +45,7 @@ const btnAction=document.getElementById('btn-action');
 const confetti     = document.getElementById('confetti');
 
 // these change as the test runs
-let         timer        = null;  // holds the setInterval reference
+let timer        = null;  // holds the setInterval reference
 let timeLeft     = 60;    // countdown
 let isRunning    = false;  // is test currently active?
 let currentIndex = 0;     // which character is the user on?
@@ -108,6 +108,13 @@ const loadPassage = async () => {
 
 //UPDATE TIMER COLOR — changes color based on time left
 const updateTimerColor = () => {
+    //passage color
+    if (mode === 'passage') {
+    statTime.style.color = 'var(--neutral-0)'; // always white
+    return;
+     }
+
+     //time mode color
     if (timeLeft >= 40) {
         statTime.style.color = 'var(--green-500)';
     } else if (timeLeft >= 20) {
@@ -123,6 +130,9 @@ const startTest = () => {
     //already running? don't start again
     if (isRunning) return;
 
+     // clear any previous timer
+    if (timer) clearInterval(timer);
+
     // load passage
     loadPassage(); 
 
@@ -136,22 +146,29 @@ const startTest = () => {
     isRunning = true;
 
     //reset counter
-    timeLeft = 60;
     currentIndex = 0;
     correctChars = 0;
     wrongChars = 0;
 
     //update time display
+    // in startTest() — reset based on mode
+    timeLeft = mode === 'timed' ? 60 : 0;
     statTime.textContent = timeLeft;
-    
-    //start timer
+
+    //start one timer handle both modes
     timer = setInterval(() => {
+    if (mode === 'timed') {
         timeLeft--;                          // decrease time
-        statTime.textContent = timeLeft;    // update display
-        updateTimerColor();                 // update color based on time left
-        if(timeLeft === 0) endTest();      // stop when reaches zero
+    if (timeLeft === 0) endTest();           // stop when reaches zero
+    } else {
+        timeLeft++;                         // counts UP in passage mode
+    }
+    statTime.textContent = timeLeft;        // update display
+    updateTimerColor();                      // update color based on time left
     }, 1000);
+
 };
+
 
 const resetEsc = () => {
 
@@ -372,7 +389,7 @@ const resetTest = () => {
         subtitleComplete.classList.add('hidden');
         
         //hide confetti and icons
-        iconPb.hidden       = true;
+        iconPb.hidden       = tru
         confetti.hidden     = true;
         iconComplete.hidden = false;
         

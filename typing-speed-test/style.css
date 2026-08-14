@@ -30,6 +30,7 @@
   /* Font */
   --font-family: 'Sora', sans-serif;
   --font-size-base: 16px;
+  --font-size-mobile: 24px;
 }
 
 /* Reset */
@@ -322,6 +323,8 @@ header{
 #difficulty-group { display: flex; }
 #mode-group       { display: flex; }
 .mobile-select    { display: none; }
+
+
 /* Modern Syntax (Shorthand) */
 @media (max-width: 767px) {
 
@@ -336,15 +339,22 @@ header{
   }
 
   /* mobile — hide desktop buttons, show dropdowns */
-  #difficulty-group { display: none; }
-  #mode-group       { display: none; }
-  .mobile-select    { display: block; }
+  .control-group { display: none; }
+  #mode-group    { display: none; }
+  .divider       {display: none;}
+  .mobile-select { display: block; }
 
  .stats-left {
     width: 100%;
     justify-content: space-between; /* spread WPM | Acc | Time */
   }
 
+  #stat-wpm, #stat-accuracy, #stat-time, .stat-left > p{
+   font-size: var(--font-size-mobile);
+}
+  #stat-wpm, #stat-accuracy, #stat-time{
+   padding-left: 20px;
+}
   .stats-right {
     width: 100%;
     display: flex;
@@ -380,4 +390,6 @@ header{
   .result-screen {
     padding: 2rem 1rem;
   }
+
+  
 }
