@@ -297,8 +297,11 @@ const endTest = () => {
         passageText.classList.remove('active'); 
         resultScreen.classList.remove('hidden');
 
+        // hide main on mobile when test ends
+        document.querySelector('main').classList.add('test-complete');
         //passage text hidden
         passageText.textContent = '';
+       
 
         //update result card
         resultWpm.textContent = finalWpm;
@@ -322,7 +325,9 @@ const endTest = () => {
         // first test ever?
         if(!savedPb){
             localStorage.setItem('personalBest', finalWpm);
+            titleBaseline.removeAttribute('hidden');
             titleBaseline.classList.remove('hidden');
+            subtitleBaseline.removeAttribute('hidden');
             subtitleBaseline.classList.remove('hidden');
 
             //childNodes is a property that returns ALL child nodes 
@@ -333,6 +338,8 @@ const endTest = () => {
         //new personal best?
         else if(finalWpm > parseInt(savedPb)){
             localStorage.setItem('personalBest', finalWpm);
+            titleHighscore.removeAttribute('hidden');
+            subtitleHighscore.removeAttribute('hidden');
             titleHighscore.classList.remove('hidden');
             subtitleHighscore.classList.remove('hidden');
             btnAction.childNodes[0].textContent = 'Beat This Score ';
@@ -342,7 +349,9 @@ const endTest = () => {
         }
         //normal score
         else{
+            titleComplete.removeAttribute('hidden');
             titleComplete.classList.remove('hidden');
+            subtitleComplete.removeAttribute('hidden');
             subtitleComplete.classList.remove('hidden');
             btnAction.childNodes[0].textContent = 'Go Again ';
         }
@@ -352,6 +361,9 @@ const endTest = () => {
 };
 
 const resetTest = () => {
+
+        // show main again on mobile
+        document.querySelector('main').classList.remove('test-complete');
 
         resultScreen.classList.add('hidden');//hide the result screen
         
@@ -439,11 +451,39 @@ window.addEventListener('load', () => {
 
 // mobile version
 
-// mobile difficulty select option
-document.getElementById('difficulty-select').addEventListener('change', (e) => {
-  difficulty = e.target.value; // 'easy', 'medium', or 'hard'
-  resetTest();
-});
+// toggle dropdown open/close
+document.getElementById('difficulty-dropdown')
+  .querySelector('.dropdown-btn')
+  .addEventListener('click', () => {
+    const menu = document.querySelector('#difficulty-dropdown .dropdown-menu');
+    menu.classList.toggle('open');
+  });
+
+// handle option selection
+document.querySelectorAll('#difficulty-dropdown .dropdown-item')
+  .forEach(item => {
+    item.addEventListener('click', () => {
+      // update radio circles
+      document.querySelectorAll('#difficulty-dropdown .radio-circle')
+        .forEach(radio => radio.classList.remove('selected'));
+      item.querySelector('.radio-circle').classList.add('selected');
+
+      // update button text
+      document.querySelector('#difficulty-dropdown .dropdown-btn')
+        .childNodes[0].textContent = item.dataset.value.charAt(0).toUpperCase() 
+        + item.dataset.value.slice(1) + ' ';
+
+      // update difficulty state
+      difficulty = item.dataset.value;
+
+      // close menu
+      document.querySelector('#difficulty-dropdown .dropdown-menu')
+        .classList.remove('open');
+
+      resetTest();
+    });
+  });
+
 
 // mobile mode select
 document.getElementById('mode-select').addEventListener('change', (e) => {

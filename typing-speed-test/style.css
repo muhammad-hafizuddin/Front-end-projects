@@ -55,10 +55,7 @@ body {
   min-height:100vh;
 }
 
-/* utility class — used on result-screen and hidden elements */
-.hidden {
-  display:none;
-}
+
 
 header{
     display: flex;
@@ -234,6 +231,7 @@ header{
   position: relative;
 }
 
+/* utility class — used on result-screen and hidden elements */
 .hidden {
   display: none !important;
 }
@@ -272,6 +270,7 @@ header{
 .result-subtitle {
   font-size: var(--font-size-base);
   color: var(--neutral-400);
+
 }
 .card-label {
   font-size: var(--font-size-base);
@@ -325,10 +324,11 @@ header{
 
 #difficulty-group { display: flex; }
 #mode-group       { display: flex; }
-.mobile-select    { display: none; }
 .mobile-select-2   { display: none; }
 
-
+.custom-dropdown {
+  display: none;
+}
 /* Modern Syntax (Shorthand) */
 @media (max-width: 767px) {
 
@@ -339,6 +339,10 @@ header{
    .stat-bar {
     flex-direction: column;
     
+  }
+
+   main.test-complete {
+    display: none;
   }
 
   /* mobile — hide desktop buttons, show dropdowns */
@@ -353,6 +357,78 @@ header{
   .stat-right > .divider {
   display: none;
 }
+.custom-dropdown {
+  display: block;
+  position: relative;
+  width: 160px;
+}
+
+.dropdown-btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--neutral-800);
+  color: var(--neutral-0);
+  border: 1px solid var(--neutral-500);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-family: var(--font-family);
+  font-size: var(--font-size-mobile-select);
+  cursor: pointer;
+  gap: 0.6rem;
+}
+
+.dropdown-menu {
+  display: none; /* hidden by default */
+  position: absolute;
+  top: 120%;
+  left: 0;
+  width: 100%;
+  background-color: var(--neutral-800);
+  border-radius: 8px;
+  list-style: none;
+  z-index: 100;
+  padding: 0.1rem 0;
+}
+
+.dropdown-menu.open {
+  display: block; /* JS adds this class */
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  color: var(--neutral-0);
+  font-size: var(--font-size-mobile-select);
+  border-bottom: 1px solid var(--neutral-500);
+}
+.dropdown-item:nth-child(3){
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background-color: var(--neutral-900);
+}
+
+/* radio circle */
+.radio-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--neutral-500);
+  flex-shrink: 0;
+}
+
+/* selected radio */
+.radio-circle.selected {
+  border-color: var(--blue-400);
+  background-color: var(--blue-400);
+}
+
+
   .mobile-select, .mobile-select-2 {
     display: flex;
     text-align: center;
@@ -422,9 +498,26 @@ header{
     width: 100%;
   }
 
+
   .result-screen {
     padding: 2rem 1rem;
   }
 
+  /* result confetti logo */
+  .star-1{
+    position: absolute;
+    bottom:-8%;
+    right: 5%;
+    transform: translate(-50%, -30%);
+    width: 50px;
+}
+.star-2{
+    position: absolute;
+    top:10%;
+    left: 10%;
+    transform: translate(-50%, -30%);
+    width: 30px;
+
+}
   
 }

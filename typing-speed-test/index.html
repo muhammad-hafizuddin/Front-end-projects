@@ -43,11 +43,29 @@
       </div>
 
       <!-- mobile version -->
-      <select id="difficulty-select" class="mobile-select ">
-      <option value="easy" selected>Easy</option>
-      <option value="medium">Medium</option>
-      <option value="hard">Hard</option>
-    </select>
+      <!-- replace your <select> with this -->
+<div class="custom-dropdown" id="difficulty-dropdown">
+  <button class="dropdown-btn">
+    Hard
+    <img src="assets/images/icon-down-arrow.svg" alt="" class="dropdown-arrow">
+  </button>
+  <ul class="dropdown-menu">
+    <li class="dropdown-item" data-value="easy">
+      <span class="radio-circle"></span>Easy
+    </li>
+    <li class="dropdown-item" data-value="medium">
+      <span class="radio-circle"></span>Medium
+    </li>
+    <li class="dropdown-item active" data-value="hard">
+      <span class="radio-circle selected"></span>Hard
+    </li>
+  </ul>
+</div>
+    <!-- mobile dropdown — hidden on desktop -->
+   <select id="mode-select" class="mobile-select-2">
+     <option value="timed" selected>Timed (60s)</option>
+     <option value="passage">Passage</option>
+   </select>
         <span class="divider">|</span>
 
         <div class="control-group" id="mode-group">
@@ -56,11 +74,6 @@
         <button class="btn-mode" data-mode="passage">Passage</button>
       </div>
 
-       <!-- mobile dropdown — hidden on desktop -->
-      <select id="mode-select" class="mobile-select-2">
-        <option value="timed" selected>Timed (60s)</option>
-        <option value="passage">Passage</option>
-      </select>
       </div>
     </div>
 
