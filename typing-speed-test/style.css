@@ -55,6 +55,10 @@ body {
   min-height:100vh;
 }
 
+main.test-complete .stat-bar,
+main.test-complete .passage-area {
+  display: none;
+}
 
 
 header{
@@ -146,10 +150,6 @@ header{
     border: 1px solid var(--blue-400);
 }
 
-.dropdown-difficulty{
-    display: no;
-  }
-
 .divider{
     height: 30px;
     width: 1px;
@@ -222,6 +222,7 @@ header{
 }
 
 .result-screen  {
+    min-height: calc(100vh - 60px); /* full height minus header */
   display: flex;  
   flex-direction: column;
   align-items:center;   /* center everything horizontally */
@@ -229,6 +230,8 @@ header{
   padding: 6rem 2rem;
   gap: 3rem;
   position: relative;
+  min-height: 80vh;           
+  justify-content: center; 
 }
 
 /* utility class — used on result-screen and hidden elements */
@@ -324,7 +327,6 @@ header{
 
 #difficulty-group { display: flex; }
 #mode-group       { display: flex; }
-.mobile-select-2   { display: none; }
 
 .custom-dropdown {
   display: none;
@@ -347,7 +349,6 @@ header{
 
   /* mobile — hide desktop buttons, show dropdowns */
   .control-group { display: none; }
-  #mode-group    { display: none; }
 
    .stats-right {
     width: 100%;
