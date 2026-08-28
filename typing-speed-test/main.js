@@ -11,7 +11,7 @@ const diffButtons  = document.querySelectorAll('.btn-difficulty');
 const modeButtons  = document.querySelectorAll('.btn-mode');
 
 //Passage area
-const passageArea =document.getElementById('passage-area');
+const passageArea =document.getElementById('.passage-area');
 const passageText =document.getElementById('passage-text');
 const btnStart =document.getElementById('btn-start');
 const startOverlay = document.querySelector('.start-overlay');
@@ -86,7 +86,7 @@ const loadPassage = async () => {
         // After picking a random passage from the array, randomPassage holds 
         // one object from data.json which is text properties.
         passage = randomPassage.text;
-        passageArea.classList.remove('active'); 
+
 
         // step 1 — split() breaks string into array of characters
         // step 2 — map() transforms each character into a span string
@@ -125,7 +125,7 @@ const updateTimerColor = () => {
 };
 
 //START BUTTON TO START TEST
-const startTest = () => {
+const startTest = async () => {
 
     //already running? don't start again
     if (isRunning) return;
@@ -134,7 +134,7 @@ const startTest = () => {
     if (timer) clearInterval(timer);
 
     // load passage
-    loadPassage(); 
+     await loadPassage(); 
 
     //hide start overlay
     startOverlay.classList.add('hidden');
@@ -293,7 +293,6 @@ const endTest = () => {
         const finalAccuracy = parseInt(statAccuracy.textContent);
 
         //update result screen stats
-        passageArea.classList.add('active'); 
         passageText.classList.remove('active'); 
         resultScreen.classList.remove('hidden');
 
@@ -360,19 +359,19 @@ const endTest = () => {
         pbValue.textContent = updatedPb;
 };
 
-const resetTest = () => {
+const resetTest = async () => { //await ensures passage loads with new difficulty
 
         // show main again on mobile
         document.querySelector('main').classList.remove('test-complete');
 
         resultScreen.classList.add('hidden');//hide the result screen
         
-        passageText.innerHTML = '';//clear passage text
+        // passageText.innerHTML = '';//clear passage text
         passageText.classList.remove('active'); // add blur from message
         startOverlay.classList.remove('hidden');//show start overlay
         
         //reset counter
-        timeLeft = 60; // ← resets the display number
+        timeLeft = mode === 'timed' ? 60 : 0;// ← resets the display number
         currentIndex = 0;
         correctChars = 0;
         wrongChars = 0;
@@ -401,11 +400,11 @@ const resetTest = () => {
         subtitleComplete.classList.add('hidden');
         
         //hide confetti and icons
-        iconPb.hidden       = tru
+        iconPb.hidden       = true;
         confetti.hidden     = true;
         iconComplete.hidden = false;
         
-        loadPassage(); // load a new passage
+        await loadPassage(); // ← await ensures difficulty is used correctly
         
 };
 
@@ -419,8 +418,12 @@ diffButtons.forEach(button => {
         diffButtons.forEach(btn => btn.classList.remove('active'));
         //add active class to clicked button
         button.classList.add('active');
+        
+        passageText.classList.remove('active'); // add blur from message
         //update difficulty
         difficulty = button.dataset.difficulty;
+        
+
         //reset test
         resetTest();
     });
@@ -482,11 +485,46 @@ document.querySelectorAll('#difficulty-dropdown .dropdown-item')
 
       resetTest();
     });
+
+    
+   });
+   // mode dropdown toggle
+    document.getElementById('mode-dropdown')
+    .querySelector('.dropdown-btn')
+    .addEventListener('click', () => {
+        const menu = document.querySelector('#mode-dropdown .dropdown-menu');
+        menu.classList.toggle('open');
+    });
+
+    // mode dropdown item selection
+    document.querySelectorAll('#mode-dropdown .dropdown-item')
+    .forEach(item => {
+        item.addEventListener('click', () => {
+        document.querySelectorAll('#mode-dropdown .radio-circle')
+            .forEach(radio => radio.classList.remove('selected'));
+        item.querySelector('.radio-circle').classList.add('selected');
+
+        document.querySelector('#mode-dropdown .dropdown-btn')
+            .childNodes[0].textContent = item.textContent.trim() + ' ';
+
+        mode = item.dataset.value;
+
+        document.querySelector('#mode-dropdown .dropdown-menu')
+            .classList.remove('open');
+
+        resetTest();
+        });
+
+        // close dropdowns when clicking outside
+        document.addEventListener('click', (e) => {
+        const diffDropdown = document.getElementById('difficulty-dropdown');
+        const modeDropdown = document.getElementById('mode-dropdown');
+
+        if (!diffDropdown.contains(e.target)) {
+            diffDropdown.querySelector('.dropdown-menu').classList.remove('open');
+        }
+        if (!modeDropdown.contains(e.target)) {
+            modeDropdown.querySelector('.dropdown-menu').classList.remove('open');
+        }
+        });
   });
-
-
-// mobile mode select
-document.getElementById('mode-select').addEventListener('change', (e) => {
-  mode = e.target.value; // 'timed' or 'passage'
-  resetTest();
-});

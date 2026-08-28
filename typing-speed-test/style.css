@@ -162,9 +162,7 @@ header{
     padding: 1rem 2rem;
     min-height: 400px; 
 }
-#passage-area.active{
-    display: none;
-}
+
 
 #passage-text{
     font-size: 28px;
@@ -172,6 +170,11 @@ header{
     filter: blur(4px);
     line-height: 1.4;
 }
+
+#passage-text.active {
+  filter: none;
+}
+
 /* correct character — typed right */
 .correct {
   color: var(--green-500);
@@ -183,9 +186,6 @@ header{
   text-decoration: underline;
 }
 
-#passage-text.active {
-  filter: none;
-}
 
 .start-overlay{
     position:absolute;
