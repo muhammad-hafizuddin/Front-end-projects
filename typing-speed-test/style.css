@@ -122,6 +122,9 @@ header{
 
 }
 
+.mobile-select-2{
+  display: none;
+}
 .control-group{
     display: flex;
     align-items: center;
@@ -326,11 +329,11 @@ header{
 }
 
 #difficulty-group { display: flex; }
-#mode-group       { display: flex; }
 
 .custom-dropdown {
   display: none;
 }
+
 /* Modern Syntax (Shorthand) */
 @media (max-width: 767px) {
 
