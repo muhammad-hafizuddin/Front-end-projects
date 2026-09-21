@@ -391,7 +391,7 @@ header{
   background-color: var(--neutral-800);
   border-radius: 8px;
   list-style: none;
-  z-index: 100;
+  z-index: 999;
   padding: 0.1rem 0;
 }
 
@@ -427,13 +427,13 @@ header{
 }
 
 /* selected radio */
-.radio-circle.selected {
+.radio-circle.selected, .mobile-select-2.selected {
   border-color: var(--blue-400);
   background-color: var(--blue-400);
 }
 
 
-  .mobile-select, .mobile-select-2 {
+  .mobile-select-2 {
     display: flex;
     text-align: center;
     align-items: center;
@@ -452,15 +452,10 @@ header{
     border-radius: 8px;
     padding: 0.6rem 2rem;
     cursor: pointer;
-  }
-  
-  .mobile-select{
-    background-position: right 40px center;
-    background-size: 10px auto;
-  } 
-  .mobile-select-2{ 
+    position: relative;
     background-position: right 20px center;
     background-size: 10px auto;
+
   }
   
   .divider{
