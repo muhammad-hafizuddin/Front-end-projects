@@ -46,7 +46,7 @@
       <!-- replace your <select> with this -->
 <div class="custom-dropdown" id="difficulty-dropdown">
   <button class="dropdown-btn">
-    Hard
+    Easy
     <img src="assets/images/icon-down-arrow.svg" alt="" class="dropdown-arrow">
   </button>
   <ul class="dropdown-menu">
@@ -62,10 +62,20 @@
   </ul>
 </div>
     <!-- mobile dropdown — hidden on desktop -->
-   <select id="mode-select" class="mobile-select-2">
-     <option value="timed" selected>Timed (60s)</option>
-     <option value="passage">Passage</option>
-   </select>
+  <div class="custom-dropdown" id="mode-dropdown">
+  <button class="dropdown-btn">
+    Timed (60s)
+    <img src="assets/images/icon-down-arrow.svg" alt="" class="dropdown-arrow">
+  </button>
+  <ul class="dropdown-menu">
+    <li class="dropdown-item1 active" data-value="timed">
+      <span class="radio-circle selected"></span>Timed (60s)
+    </li>
+    <li class="dropdown-item1" data-value="passage">
+      <span class="radio-circle"></span>Passage
+    </li>
+  </ul>
+</div>
         <span class="divider">|</span>
 
       <!-- desktop -->
@@ -85,9 +95,7 @@
       <p>Or click the text and start typing</p>
     </div>
   </section>
-  </main>
- 
-  
+
   <section class="result-screen hidden">
 
       <!-- icon — swapped by JS -->
@@ -136,6 +144,10 @@
     <img src="assets/images/pattern-confetti.svg" alt="" id="confetti" hidden>
 
   </section>
+
+  </main>
+ 
+  
 
  
 

@@ -497,7 +497,7 @@ document.querySelectorAll('#difficulty-dropdown .dropdown-item')
     });
 
     // mode dropdown item selection
-    document.querySelectorAll('#mode-dropdown .dropdown-item')
+    document.querySelectorAll('#mode-dropdown .dropdown-item1')
     .forEach(item => {
         item.addEventListener('click', () => {
         document.querySelectorAll('#mode-dropdown .radio-circle')
