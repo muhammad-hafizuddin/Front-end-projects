@@ -99,6 +99,8 @@ header{
 .stat-left{
     display: flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     gap: 2rem;
     padding: 1rem 2rem;
 }
@@ -191,14 +193,14 @@ header{
 
 
 .start-overlay{
-    position:absolute;
-    top: 50%; 
-    left: 50%;
-    transform: translate(-50%, -50%);
-     display: flex;
-    flex-direction: column;
-     align-items: center;
-    gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position:absolute;
+  top: 50%; 
+  left: 50%;
+  transform: translate(-50%, -50%);
+  gap: 1rem;
 }
 
 .start-overlay p {
@@ -361,6 +363,11 @@ header{
   .stat-right > .divider {
   display: none;
 }
+
+#stat-wpm, #stat-accuracy, #stat-time{
+    padding-right: 0.8rem;
+}
+
 .custom-dropdown {
   display: block;
   position: relative;
@@ -427,43 +434,24 @@ header{
 }
 
 /* selected radio */
-.radio-circle.selected, .mobile-select-2.selected {
+.radio-circle.selected{
   border-color: var(--blue-400);
   background-color: var(--blue-400);
 }
-
-
-  .mobile-select-2 {
-    display: flex;
-    text-align: center;
-    align-items: center;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: url('assets/images/icon-down-arrow.svg');
-    background-repeat: no-repeat;
-    gap: 0;
-    width: 180px; 
-    font-family: var(--font-family);
-    font-size: var(--font-size-mobile-select);
-    background-color: var(--neutral-800);
-    color: var(--neutral-0);
-    border: 1px solid var(--neutral-500);
-    border-radius: 8px;
-    padding: 0.6rem 2rem;
-    cursor: pointer;
-    position: relative;
-    background-position: right 20px center;
-    background-size: 10px auto;
-
-  }
   
   .divider{
     height: 60px;
     width: 1px;
     background-color: var(--neutral-800);
   }
-  
+
+  .start-overlay {
+    top: 60%; 
+    position: fixed;
+  }
+  .start-overlay p{
+    text-align: center;
+  }
  .stats-left {
     width: 100%;
     justify-content: center;
