@@ -135,6 +135,12 @@
         <div class="daily-forecast">
           <p class="section-label">Daily forecast</p>
           <div class="daily-list" id="daily-list">
+             <div class="day-card">
+                <p class="day-name">Tue</p>
+                <img src="icon-sunny.webp" alt="sunny">
+                <p class="day-high">24°</p>
+                <p class="day-low">14°</p>
+             </div>
             <!-- JS fills this -->
           </div>
         </div>
@@ -147,6 +153,8 @@
         <div class="hourly-forecast">
           <div class="hourly-header">
             <h3 class="section-label">Hourly forecast</h3>
+
+            <!-- day selector dropdown -->
             <div class="days-dropdown-wrapper">
               <button class="days-btn" id="days-btn">
                 Tuesday
@@ -157,6 +165,8 @@
               </ul>
             </div>
           </div>
+
+          <!-- hourly entries list -->
           <ul class="hourly-list" id="hourly-list">
             <!-- JS fills this -->
           </ul>
