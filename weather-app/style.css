@@ -1,0 +1,69 @@
+/* use @font-face when the font files is directly in assets folder */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('assets/fonts/DMSans-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('assets/fonts/DMSans-Italic-VariableFont_opsz_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+:root {
+  /* Neutral */
+  --neutral-900: hsl(243, 96%, 9%);
+  --neutral-800: hsl(243, 27%, 20%);
+  --neutral-700: hsl(243, 23%, 24%);
+  --neutral-600: hsl(243, 23%, 30%);
+  --neutral-300: hsl(240, 6%, 70%);
+  --neutral-200: hsl(250, 6%, 84%);
+  --neutral-0:   hsl(0, 0%, 100%);
+
+  /* Blue */
+  --blue-500: hsl(233, 67%, 56%);
+  --blue-700: hsl(248, 70%, 36%);
+
+  /* Orange */
+  --orange-500: hsl(28, 100%, 52%);
+
+  /* Font */
+  --font-family: 'DM Sans', sans-serif;
+  --font-size-base: 16px;
+
+}
+
+/* Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--neutral-900);
+  color: var(--neutral-0);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.hidden{
+    display: none !important;
+}
+
+.header{
+    display: flex;
+    align-items: center;
+    justify-content:space-between;
+    padding: 1rem 2rem;
+}
