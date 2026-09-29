@@ -61,6 +61,7 @@ body {
     display: none !important;
 }
 
+/* HEADER SECTION  */
 .header{
     display: flex;
     align-items: center;
@@ -149,4 +150,16 @@ body {
 
 ul > li:nth-child(3), ul > li:nth-child(6)  {
     border-bottom: 1px solid var(--neutral-700);
+}
+
+/* MAIN SECTION  */
+
+/* SEARCH SECTION  */
+.search{
+    position: relative;
+    display: flex;
+    gap:0.6rem;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
 }
