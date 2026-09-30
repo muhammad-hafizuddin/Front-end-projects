@@ -153,6 +153,50 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 }
 
 /* MAIN SECTION  */
+.main{
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.main-heading{
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--neutral-0);
+    max-width: 600px;
+}
+
+/* weather content */
+.weather-content{
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.weather-card{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    overflow: hidden;
+    min-height: 200px;
+}
+
+.bg-large{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    opacity: 0.2;
+    pointer-events: none;
+
+}
 
 /* SEARCH SECTION  */
 .search{
