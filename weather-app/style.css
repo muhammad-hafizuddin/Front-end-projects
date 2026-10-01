@@ -162,8 +162,8 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 }
 
 .main-heading{
-    font-size: 2rem;
-    font-weight: 700;
+    font-size: 2.4rem;
+    font-weight: 600;
     text-align: center;
     color: var(--neutral-0);
     max-width: 600px;
@@ -359,8 +359,67 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
     to { transform: rotate(360deg); }
 }
 
-/* below weather card */
+/* error state */
+.state-error,
+.state-no-results{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.5rem;
+}
 
+.state-error h2{
+    font-weight: 600;
+}
+.state-error p{
+    color: var(--neutral-300);
+    max-width: 400px;
+}
+
+#btn-retry{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--neutral-800);
+    color: var(--neutral-0);
+    border: none;
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+
+}
+
+.state-no-results p{
+    font-size: 1.4rem;
+}
+
+/* skeleton loading */
+.skeleton-card,
+.skeleton-details {
+  background-color: var(--neutral-800);
+  border-radius: 1rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-card {
+  height: 210px;
+  width: 100%;
+}
+
+.skeleton-details {
+  height: 100px;
+  width: 100%;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* below weather card */
 .detail-cards{
     display: grid;
     grid-template-columns: repeat(4, 1fr);
