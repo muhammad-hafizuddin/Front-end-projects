@@ -67,7 +67,7 @@
     </div>
 
     <!-- loading state -->
-    <div class="state-loading" id="state-loading">
+    <div class="state-loading hidden" id="state-loading">
       <div class="weather-content loading-skeleton">
         <div class="skeleton-card"></div>
         <div class="skeleton-details"></div>
@@ -93,7 +93,7 @@
     </div>
 
     <!-- weather content — hidden until data loads -->
-    <div class="weather-content hidden" id="weather-content">
+    <div class="weather-content " id="weather-content">
 
       <div class="left-column">
 
@@ -163,7 +163,6 @@
                 <img src="./assets/images/icon-dropdown.svg" alt="" class="dropdown-icon">
               </button>
               <ul class="days-list " id="days-list">
-                <li>monday</li>
                 <!-- JS fills this with the 7 days -->
               </ul>
             </div>
@@ -171,9 +170,6 @@
 
           <!-- hourly entries list -->
           <ul class="hourly-list" id="hourly-list">
-            <li>3pm</li>
-            <li>3pm</li>
-            <li>3pm</li>
             <!-- JS fills this -->
           </ul>
         </div>

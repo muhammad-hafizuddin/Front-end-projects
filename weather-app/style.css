@@ -203,15 +203,15 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 }
 
 .bg-small {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-  display: none; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    display: none; 
 }
 
 .location-date, 
@@ -366,11 +366,16 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 0.5rem;
+    gap: 1.5rem;
 }
 
+.state-error > img:first-child {
+  width: 48px;
+  height: 48px;
+}
 .state-error h2{
-    font-weight: 600;
+    font-weight: 700;
+    color: var(--neutral-0);
 }
 .state-error p{
     color: var(--neutral-300);
@@ -394,6 +399,7 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 
 .state-no-results p{
     font-size: 1.4rem;
+
 }
 
 /* skeleton loading */
@@ -609,4 +615,65 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 .hourly-item img {
   width: 32px;
   height: 32px;
+}
+
+@media (max-width: 768px){
+    .main-heading{
+        font-size: 4rem;
+    }
+
+    /* search section  */
+    .search{
+        flex-direction: column;
+    }
+
+    .search-btn{
+        width: 100%;
+    }
+
+
+    /* weather section  */
+    .weather-card{
+        flex-direction: column;
+    }
+    .bg-large{
+    display: none;
+    }
+
+    .bg-small {
+    display: flex; 
+    }
+
+    .weather-content{
+        grid-template-columns: 1fr;
+    }
+
+    /* detail section  */
+    .detail-cards{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    
+    /* daily section  */
+    .daily-list{
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        gap: 0.75rem;
+        overflow-x: unset;
+    }
+
+    .day-card{
+        min-width:unset;
+        flex-shrink: unset;
+    }
+
+    /* hourly section  */
+    .hourly-forecast{
+        height: auto;
+        overflow-y:unset;
+    }
+
+    .hourly-list{
+        overflow-y: unset;
+    }
 }
