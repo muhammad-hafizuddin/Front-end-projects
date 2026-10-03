@@ -618,6 +618,11 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 }
 
 @media (max-width: 768px){
+
+    .main{
+    padding: 1rem;
+
+}
     .main-heading{
         font-size: 4rem;
     }
@@ -676,4 +681,8 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
     .hourly-list{
         overflow-y: unset;
     }
+
+    .section-label{
+    font-size: 1rem;
+}
 }
