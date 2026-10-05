@@ -65,3 +65,10 @@ function getWeatherIcon(code) {
   
   return './assets/images/icon-sunny.webp';
 }
+
+const getDayName = (dateString, short = true) => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', {
+    weekday: short ? 'short' : 'long'
+  });
+  };
