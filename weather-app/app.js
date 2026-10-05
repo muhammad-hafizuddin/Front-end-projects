@@ -49,3 +49,19 @@ let units = {
   windSpeed:     'kmh',    // 'kmh' or 'mph'
   precipitation: 'mm',    // 'mm' or 'inch'
 };
+ 
+
+
+function getWeatherIcon(code) {
+  if (code === 0) return './assets/images/icon-sunny.webp';
+  if ([1, 2].includes(code)) return './assets/images/icon-partly-cloudy.webp';
+  if (code === 3) return './assets/images/icon-overcast.webp';
+  if ([45, 48].includes(code)) return './assets/images/icon-fog.webp';
+  if ([51, 53].includes(code)) return './assets/images/icon-drizzle.webp';
+  if ([61,63,65].includes(code)) return './assets/images/icon-rain.webp';
+  if ([71, 73, 75].includes(code)) return './assets/images/icon-snow.webp';
+  if (code === 95) return './assets/images/icon-storm.webp';
+
+  
+  return './assets/images/icon-sunny.webp';
+}
