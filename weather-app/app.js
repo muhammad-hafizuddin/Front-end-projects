@@ -76,13 +76,38 @@ const getWeatherDescription = (code) => {
     if ([71, 73, 75].includes(code)) return 'Snow';
     if ([80, 81, 82].includes(code)) return 'Rain showers';
     if ([95, 96, 99].includes(code)) return 'Thunderstorm';
-    
+
     return 'Clear sky';
 };
 
+// converts a date string to short day name
 const getDayName = (dateString, short = true) => {
   const date = new Date(dateString);
   return date.toLocaleDateString('en-US', {
     weekday: short ? 'short' : 'long'
   });
+  };
+
+  //temperature conversion
+  const convertTemp = (celsius) =>{
+    if(units.temperature === 'fahrenheit'){
+        return Math.round((celsius * 9/5) + 32)+ '°';
+    }
+    return Math.round(celsius) + '°'
+  };
+
+  //wind speed conversion
+  const convertWind = (kmh) =>{
+    if(units.windSpeed === 'mph'){
+        return Math.round(kmh * 0.621371)+ ' mph';
+    }
+    return Math.round(kmh) + '  kmh'
+  };
+
+  //Precipitation conversion
+  const convertPrecip = (mm) =>{
+    if(units.precipitation === 'inch'){
+        return (mm * 0.0393701).toFixed(2) + ' in';  
+    }
+    return mm + ' mm';
   };
