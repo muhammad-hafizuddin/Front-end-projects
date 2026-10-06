@@ -111,3 +111,19 @@ const getDayName = (dateString, short = true) => {
     }
     return mm + ' mm';
   };
+
+  //showState helper function
+  const showState = (state) => {
+
+    //hide All section first
+    stateLoading.classList.add('hidden');
+    stateError.classList.add('hidden');
+    stateNoResults.classList.add('hidden');
+    weatherContent.classList.add('hidden');
+
+    // show only when requested one
+    if(state === 'loading') stateLoading.classList.remove('hidden');
+    if(state === 'error') stateError.classList.remove('hidden');
+    if(state === 'no-results') stateNoResults.classList.remove('hidden');
+    if(state === 'weather') weatherContent.classList.remove('hidden');
+  };
