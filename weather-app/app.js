@@ -127,3 +127,49 @@ const getDayName = (dateString, short = true) => {
     if(state === 'no-results') stateNoResults.classList.remove('hidden');
     if(state === 'weather') weatherContent.classList.remove('hidden');
   };
+
+  const searchCities = async () =>{
+    const query = searchInput.ariaValueMax.trim();
+
+    // dont search if input is empty
+    if(!query) return;
+
+    //show search in progress
+    searchInProgress.classList.remove('hidden');
+    searchDropdown.classList.remove('hidden');
+
+     try {
+    const response = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${query}&count=5&language=en`
+    );
+    const data = await response.json();
+
+    // hide progress indicator
+    searchInProgress.classList.add('hidden');
+
+    // no results found
+    if (!data.results || data.results.length === 0) {
+      showState('no-result');
+      return;
+    }
+
+    // build city suggestion list
+    searchResults.innerHTML = data.results.map(city => `
+      <li class="search-result-item"
+          data-lat="${???}"
+          data-lng="${???}"
+          data-name="${???}, ${???}">
+        ${city.name}, ${city.country}
+      </li>
+    `).join('');
+
+    // show dropdown
+    searchDropdown.classList.remove('hidden');
+
+  } catch (error) {
+    searchInProgress.classList.add('hidden');
+    showState('error');
+    console.error('Search failed:', error);
+  }
+  };
+  
