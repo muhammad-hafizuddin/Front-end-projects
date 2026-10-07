@@ -129,7 +129,7 @@ const getDayName = (dateString, short = true) => {
   };
 
   const searchCities = async () =>{
-    const query = searchInput.ariaValueMax.trim();
+    const query = searchInput.value.trim();
 
     // dont search if input is empty
     if(!query) return;
@@ -149,7 +149,7 @@ const getDayName = (dateString, short = true) => {
 
     // no results found
     if (!data.results || data.results.length === 0) {
-      showState('no-result');
+      showState('no-results');
       return;
     }
 
@@ -176,10 +176,15 @@ const getDayName = (dateString, short = true) => {
   const fetchWeather = async () => {
   showState('loading'); // show loading first
 
+  if (selectedLat === null || selectedLng === null) {
+    showState('error');
+    return;
+  }
+
   try {
     const response = await fetch(
       `https://api.open-meteo.com/v1/forecast?` +
-      `latitude=${city.latitude}&longitude=${city.longitude}` +
+      `latitude=${selectedLat}&longitude=${selectedLng}` +
       `&current=temperature_2m,apparent_temperature,precipitation,windspeed_10m,weathercode` +
       `&hourly=temperature_2m,weathercode` +
       `&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum` +
@@ -189,9 +194,10 @@ const getDayName = (dateString, short = true) => {
     const data = await response.json();
 
     // store raw data for unit conversion later
-    ??? = data;
+    weatherData = data;
 
     // display the data
+    showState('weather');
     displayWeather();
 
   } catch (error) {
