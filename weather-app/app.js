@@ -176,6 +176,7 @@ const getDayName = (dateString, short = true) => {
   const fetchWeather = async () => {
   showState('loading'); // show loading first
 
+  // prevents calling API with null coordinates
   if (selectedLat === null || selectedLng === null) {
     showState('error');
     return;
