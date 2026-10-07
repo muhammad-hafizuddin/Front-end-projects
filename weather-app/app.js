@@ -156,9 +156,9 @@ const getDayName = (dateString, short = true) => {
     // build city suggestion list
     searchResults.innerHTML = data.results.map(city => `
       <li class="search-result-item"
-          data-lat="${???}"
-          data-lng="${???}"
-          data-name="${???}, ${???}">
+          data-lat="${city.latitude}"
+          data-lng="${city.longitude}"
+          data-name="${city.name}, ${city.country}">
         ${city.name}, ${city.country}
       </li>
     `).join('');
@@ -172,4 +172,31 @@ const getDayName = (dateString, short = true) => {
     console.error('Search failed:', error);
   }
   };
+
+  const fetchWeather = async () => {
+  showState('loading'); // show loading first
+
+  try {
+    const response = await fetch(
+      `https://api.open-meteo.com/v1/forecast?` +
+      `latitude=${city.latitude}&longitude=${city.longitude}` +
+      `&current=temperature_2m,apparent_temperature,precipitation,windspeed_10m,weathercode` +
+      `&hourly=temperature_2m,weathercode` +
+      `&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum` +
+      `&timezone=auto`
+    );
+
+    const data = await response.json();
+
+    // store raw data for unit conversion later
+    ??? = data;
+
+    // display the data
+    displayWeather();
+
+  } catch (error) {
+    showState('error');
+    console.error('Weather fetch failed:', error);
+  }
+};
   
