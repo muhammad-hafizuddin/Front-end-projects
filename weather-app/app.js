@@ -206,4 +206,39 @@ const getDayName = (dateString, short = true) => {
     console.error('Weather fetch failed:', error);
   }
 };
+const displayWeather = () => {
+  const current = weatherData.current;
+  const daily   = weatherData.daily;
+  const hourly  = weatherData.hourly;
+
+  // ── weather card ──────────────────────────────
+  locationName.textContent = selectedCity;
+
+  // format today's date — "Tuesday, Aug 5, 2025"
+  const today = new Date();
+  currentDate.textContent = today.toLocaleDateString('en-US', {
+    weekday: 'long',
+    month:   'short',
+    day:     'numeric',
+    year:    'numeric'
+  });
+
+  // weather icon and temperature
+  weatherIcon.src = getWeatherIcon(current.???);
+  weatherIcon.alt = getWeatherDescription(current.???);
+  temperature.textContent = convertTemp(current.???);
+
+  // ── detail cards ──────────────────────────────
+  feelsLike.textContent     = convertTemp(current.???);
+  humidity.textContent      = current.??? + '%';
+  wind.textContent          = convertWind(current.???);
+  precipitation.textContent = convertPrecip(current.???);
+
+  // ── daily forecast ────────────────────────────
+  renderDailyForecast();
+
+  // ── hourly forecast ───────────────────────────
+  renderDaySelector();
+  renderHourlyForecast(???); // pass selected day index
+};
   
