@@ -243,4 +243,64 @@ const displayWeather = () => {
   renderHourlyForecast(selectedDay);
   // pass selected day index
 };
+
+
+//daily forecast rendering
+const renderDailyForecast = () => {
+  const daily = weatherData.daily;
+
+  dailyList.innerHTML = daily.time.map((date, i) => `
+    <div class="day-card">
+      <p class="day-name">${getDayName(???, true)}</p>
+      <img src="${getWeatherIcon(daily.weathercode[???])}"
+           alt="${getWeatherDescription(daily.weathercode[???])}">
+      <div class="day-temps">
+        <span class="day-high">${convertTemp(daily.temperature_2m_max[???])}</span>
+        <span class="day-low">${convertTemp(daily.temperature_2m_min[???])}</span>
+      </div>
+    </div>
+  `).join('');
+};
+
+const renderDaySelector = () => {
+  const daily = weatherData.daily;
+
+  daysList.innerHTML = daily.time.map((date, i) => `
+    <li class="${i === selectedDay ? 'active' : ''}"
+        data-day="${???}">
+      ${getDayName(???, false)}
+    </li>
+  `).join('');
+
+  // update button text to show selected day
+  daysBtn.childNodes[0].textContent = getDayName(
+    daily.time[???], false
+  ) + ' ';
+};
+
+const renderHourlyForecast = (dayIndex) => {
+  const hourly = weatherData.hourly;
+  const start  = ??? * 24;
+  const end    = start + ???;
+
+  const hours        = hourly.time.slice(???, ???);
+  const temps        = hourly.temperature_2m.slice(???, ???);
+  const weatherCodes = hourly.weathercode.slice(???, ???);
+
+  hourlyList.innerHTML = hours.map((time, i) => {
+    const hour = new Date(time).toLocaleTimeString('en-US', {
+      hour:   'numeric',
+      minute: '2-digit',
+      hour12: true
+    });
+    return `
+      <li class="hourly-item">
+        <p class="hour">${???}</p>
+        <img src="${getWeatherIcon(weatherCodes[???])}"
+             alt="${getWeatherDescription(weatherCodes[???])}">
+        <p class="hour-temp">${convertTemp(temps[???])}</p>
+      </li>
+    `;
+  }).join('');
+};
   
