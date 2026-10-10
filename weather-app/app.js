@@ -66,6 +66,7 @@ function getWeatherIcon(code) {
   
   return './assets/images/icon-sunny.webp';
 }
+
 const getWeatherDescription = (code) => {
     if (code === 0) return 'Clear sky';
     if ([1, 2].includes(code)) return 'Partly cloudy';
@@ -186,7 +187,7 @@ const getDayName = (dateString, short = true) => {
     const response = await fetch(
       `https://api.open-meteo.com/v1/forecast?` +
       `latitude=${selectedLat}&longitude=${selectedLng}` +
-      `&current=temperature_2m,apparent_temperature,precipitation,windspeed_10m,weathercode` +
+      `&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,windspeed_10m,weathercode` +
       `&hourly=temperature_2m,weathercode` +
       `&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum` +
       `&timezone=auto`
@@ -224,21 +225,22 @@ const displayWeather = () => {
   });
 
   // weather icon and temperature
-  weatherIcon.src = getWeatherIcon(current.???);
-  weatherIcon.alt = getWeatherDescription(current.???);
-  temperature.textContent = convertTemp(current.???);
+  weatherIcon.src = getWeatherIcon(current.weathercode);
+  weatherIcon.alt = getWeatherDescription(current.weathercode);
+  temperature.textContent = convertTemp(current.temperature_2m);
 
   // ── detail cards ──────────────────────────────
-  feelsLike.textContent     = convertTemp(current.???);
-  humidity.textContent      = current.??? + '%';
-  wind.textContent          = convertWind(current.???);
-  precipitation.textContent = convertPrecip(current.???);
+  feelsLike.textContent     = convertTemp(current.apparent_temperature);
+  humidity.textContent      = current.relative_humidity_2m + '%';
+  wind.textContent          = convertWind(current.windspeed_10m);
+  precipitation.textContent = convertPrecip(current.precipitation);
 
   // ── daily forecast ────────────────────────────
   renderDailyForecast();
 
   // ── hourly forecast ───────────────────────────
   renderDaySelector();
-  renderHourlyForecast(???); // pass selected day index
+  renderHourlyForecast(selectedDay);
+  // pass selected day index
 };
   
