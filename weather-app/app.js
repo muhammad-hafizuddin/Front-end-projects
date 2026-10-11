@@ -304,3 +304,46 @@ const renderHourlyForecast = (dayIndex) => {
   }).join('');
 };
   
+// called whenever the user changes any unit setting
+// checks if weather data exists before re-rendering
+// prevents crash if user changes units before searching a city
+const updateUnits = () => {
+  if (weatherData) {
+    ???(); // re-render everything with new units
+  }
+};
+
+// called when user clicks a specific unit option
+// e.g. handleUnitOption('temperature', 'fahrenheit')
+// type  → which category: 'temperature', 'speed', or 'precip'
+// value → which unit was selected: 'celsius', 'fahrenheit', 'kmh', 'mph', 'mm', 'inch'
+const handleUnitOption = (type, value) => {
+
+  // update the global units object so all conversion functions use the new unit
+  // e.g. units.temperature = 'fahrenheit'
+  // convertTemp() reads units.temperature — so next render uses fahrenheit
+  units[???] = ???;
+
+  // remove active class and hide checkmark from ALL options in this category
+  // e.g. if type is 'temperature' — removes active from both celsius AND fahrenheit
+  // .temperature-option targets all li elements with that class in HTML
+  document.querySelectorAll(`.${???}-option`)
+    .forEach(opt => {
+      opt.classList.remove('active');
+      // hide the checkmark svg inside each option
+      opt.querySelector('.checkmark').style.display = 'none';
+    });
+
+  // find the specific option that was clicked using its data-unit attribute
+  // e.g. finds the li with data-unit="fahrenheit" inside .temperature-option elements
+  const selected = document.querySelector(`.${???}-option[data-unit="${???}"]`);
+
+  // mark it as visually active
+  selected.classList.add('active');
+
+  // show its checkmark — confirms to user which option is currently selected
+  selected.querySelector('.checkmark').style.display = '???';
+
+  // re-render all weather data with the newly selected unit
+  updateUnits();
+};
