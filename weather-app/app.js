@@ -347,3 +347,34 @@ const handleUnitOption = (type, value) => {
   // re-render all weather data with the newly selected unit
   updateUnits();
 };
+
+// handleunit toggle()
+
+// called when user clicks "Switch to Imperial" or "Switch to Metric" button
+// switches ALL three units at once instead of one by one
+// this is the shortcut button at the top of the units dropdown
+const handleUnitsToggle = () => {
+
+  // check current mode by reading the temperature unit
+  // if temperature is celsius → currently metric → switch to imperial
+  // if temperature is fahrenheit → currently imperial → switch to metric
+  const isMetric = units.temperature === '???';
+
+  if (isMetric) {
+    // currently metric — switch everything to imperial
+    // temperature: celsius → fahrenheit
+    handleUnitOption('temperature', '???');
+    // wind speed: km/h → mph
+    handleUnitOption('speed', '???');
+    // precipitation: mm → inch
+    handleUnitOption('precip', '???');
+    // update button text to offer the reverse switch
+    unitsToggleBtn.textContent = 'Switch to ???';
+  } else {
+    // currently imperial — switch everything back to metric
+    handleUnitOption('temperature', '???');
+    handleUnitOption('speed', '???');
+    handleUnitOption('precip', '???');
+    unitsToggleBtn.textContent = 'Switch to ???';
+  }
+};
