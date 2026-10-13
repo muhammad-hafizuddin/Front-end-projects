@@ -251,12 +251,12 @@ const renderDailyForecast = () => {
 
   dailyList.innerHTML = daily.time.map((date, i) => `
     <div class="day-card">
-      <p class="day-name">${getDayName(???, true)}</p>
-      <img src="${getWeatherIcon(daily.weathercode[???])}"
-           alt="${getWeatherDescription(daily.weathercode[???])}">
+      <p class="day-name">${getDayName(date, true)}</p>
+      <img src="${getWeatherIcon(daily.weathercode[i])}"
+           alt="${getWeatherDescription(daily.weathercode[i])}">
       <div class="day-temps">
-        <span class="day-high">${convertTemp(daily.temperature_2m_max[???])}</span>
-        <span class="day-low">${convertTemp(daily.temperature_2m_min[???])}</span>
+        <span class="day-high">${convertTemp(daily.temperature_2m_max[i])}</span>
+        <span class="day-low">${convertTemp(daily.temperature_2m_min[i])}</span>
       </div>
     </div>
   `).join('');
@@ -267,14 +267,14 @@ const renderDaySelector = () => {
 
   daysList.innerHTML = daily.time.map((date, i) => `
     <li class="${i === selectedDay ? 'active' : ''}"
-        data-day="${???}">
-      ${getDayName(???, false)}
+        data-day="${i}">
+      ${getDayName(date, false)}
     </li>
   `).join('');
 
   // update button text to show selected day
   daysBtn.childNodes[0].textContent = getDayName(
-    daily.time[???], false
+    daily.time[selectedDay], false
   ) + ' ';
 };
 
