@@ -378,3 +378,100 @@ const handleUnitsToggle = () => {
     unitsToggleBtn.textContent = 'Switch to ???';
   }
 };
+
+// ─── EVENT LISTENERS ──────────────────────────────
+
+// opens/closes the units dropdown panel when gear button is clicked
+// e.stopPropagation() prevents the document click handler below from
+// immediately closing the dropdown that was just opened
+???.addEventListener('click', (e) => {
+  e.stopPropagation();
+  ???.classList.toggle('hidden');
+});
+
+// handles clicking any individual unit option (celsius, fahrenheit, km/h etc)
+// reads data-unit-type to know WHICH category (temperature/speed/precip)
+// reads data-unit to know WHICH value was selected
+document.querySelectorAll('.unit-option').forEach(option => {
+  option.addEventListener('click', () => {
+    // data-unit-type tells us the category
+    // you need to add data-unit-type="temperature" etc to your HTML unit options
+    const type  = option.dataset.unitType;
+    // data-unit tells us the specific unit value
+    const value = option.dataset.unit;
+    handleUnitOption(type, value);
+  });
+});
+
+// "Switch to Imperial/Metric" button — toggles all units at once
+???.addEventListener('click', handleUnitsToggle);
+
+// search button — triggers city search when clicked
+???.addEventListener('click', searchCities);
+
+// allows user to press Enter instead of clicking Search button
+// checks if the pressed key is Enter — if yes calls searchCities
+???.addEventListener('keydown', (e) => {
+  if (e.key === '???') searchCities();
+});
+
+// handles clicking a city in the search dropdown
+// uses event delegation — one listener on the ul handles all li clicks
+// checks if clicked element has search-result-item class
+???.addEventListener('click', (e) => {
+  if (e.target.classList.contains('???')) {
+    // read the stored coordinates and city name from data attributes
+    // these were set when JS built the li elements in searchCities()
+    selectedLat  = e.target.dataset.???;
+    selectedLng  = e.target.dataset.???;
+    selectedCity = e.target.dataset.???;
+    // hide the dropdown — user made their selection
+    searchDropdown.classList.add('hidden');
+    // clear the input field
+    searchInput.value = '';
+    // now fetch weather using the selected coordinates
+    ???();
+  }
+});
+
+// opens/closes the day selector dropdown in hourly forecast header
+// e.stopPropagation() prevents document click from closing it immediately
+???.addEventListener('click', (e) => {
+  e.stopPropagation();
+  ???.classList.toggle('hidden');
+});
+
+// handles clicking a day in the hourly forecast day dropdown
+// uses event delegation — one listener on the ul handles all li clicks
+// tagName === 'LI' confirms the click was on a list item not the ul itself
+???.addEventListener('click', (e) => {
+  if (e.target.tagName === '???') {
+    // read which day index was stored in data-day attribute
+    // parseInt converts "2" string to 2 number for slice calculation
+    selectedDay = parseInt(e.target.dataset.???);
+    // close the dropdown
+    ???.classList.add('hidden');
+    // update the dropdown button text to show newly selected day
+    renderDaySelector();
+    // re-render hourly list for the newly selected day
+    renderHourlyForecast(???);
+  }
+});
+
+// retry button — re-attempts the last weather fetch after an error
+// selectedLat and selectedLng are still stored from the failed attempt
+// so fetchWeather() uses the same city coordinates
+???.addEventListener('click', fetchWeather);
+
+// closes ALL dropdowns when user clicks anywhere outside them
+// runs on every click on the document
+// the stopPropagation() calls above prevent this from firing
+// when clicking INSIDE a dropdown
+document.addEventListener('click', () => {
+  // hide units dropdown
+  ???.classList.add('hidden');
+  // hide search dropdown
+  ???.classList.add('hidden');
+  // hide days dropdown
+  ???.classList.add('hidden');
+});
