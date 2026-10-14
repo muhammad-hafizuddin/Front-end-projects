@@ -280,12 +280,12 @@ const renderDaySelector = () => {
 
 const renderHourlyForecast = (dayIndex) => {
   const hourly = weatherData.hourly;
-  const start  = ??? * 24;
-  const end    = start + ???;
+  const start  = 1 * 24;
+  const end    = start + 24;
 
-  const hours        = hourly.time.slice(???, ???);
-  const temps        = hourly.temperature_2m.slice(???, ???);
-  const weatherCodes = hourly.weathercode.slice(???, ???);
+  const hours        = hourly.time.slice(1, 25);
+  const temps        = hourly.temperature_2m.slice(1, 25);
+  const weatherCodes = hourly.weathercode.slice(1, 25);
 
   hourlyList.innerHTML = hours.map((time, i) => {
     const hour = new Date(time).toLocaleTimeString('en-US', {
@@ -295,10 +295,10 @@ const renderHourlyForecast = (dayIndex) => {
     });
     return `
       <li class="hourly-item">
-        <p class="hour">${???}</p>
-        <img src="${getWeatherIcon(weatherCodes[???])}"
-             alt="${getWeatherDescription(weatherCodes[???])}">
-        <p class="hour-temp">${convertTemp(temps[???])}</p>
+        <p class="hour">${hour}</p>
+        <img src="${getWeatherIcon(weatherCodes[i])}"
+             alt="${getWeatherDescription(weatherCodes[i])}">
+        <p class="hour-temp">${convertTemp(temps[i])}</p>
       </li>
     `;
   }).join('');
