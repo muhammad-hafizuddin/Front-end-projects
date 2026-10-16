@@ -280,12 +280,12 @@ const renderDaySelector = () => {
 
 const renderHourlyForecast = (dayIndex) => {
   const hourly = weatherData.hourly;
-  const start  = 1 * 24;
+  const start  = dayIndex * 24;
   const end    = start + 24;
 
-  const hours        = hourly.time.slice(1, 25);
-  const temps        = hourly.temperature_2m.slice(1, 25);
-  const weatherCodes = hourly.weathercode.slice(1, 25);
+  const hours        = hourly.time.slice(start, end);
+  const temps        = hourly.temperature_2m.slice(start, end);
+  const weatherCodes = hourly.weathercode.slice(start, end);
 
   hourlyList.innerHTML = hours.map((time, i) => {
     const hour = new Date(time).toLocaleTimeString('en-US', {
