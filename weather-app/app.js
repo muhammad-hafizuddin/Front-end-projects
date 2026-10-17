@@ -290,7 +290,6 @@ const renderHourlyForecast = (dayIndex) => {
   hourlyList.innerHTML = hours.map((time, i) => {
     const hour = new Date(time).toLocaleTimeString('en-US', {
       hour:   'numeric',
-      minute: '2-digit',
       hour12: true
     });
     return `
@@ -309,7 +308,7 @@ const renderHourlyForecast = (dayIndex) => {
 // prevents crash if user changes units before searching a city
 const updateUnits = () => {
   if (weatherData) {
-    ???(); // re-render everything with new units
+    renderWeatherData(); // re-render everything with new units
   }
 };
 
@@ -322,12 +321,12 @@ const handleUnitOption = (type, value) => {
   // update the global units object so all conversion functions use the new unit
   // e.g. units.temperature = 'fahrenheit'
   // convertTemp() reads units.temperature — so next render uses fahrenheit
-  units[???] = ???;
+  units[type] = value;
 
   // remove active class and hide checkmark from ALL options in this category
   // e.g. if type is 'temperature' — removes active from both celsius AND fahrenheit
   // .temperature-option targets all li elements with that class in HTML
-  document.querySelectorAll(`.${???}-option`)
+  document.querySelectorAll(`.${type}-option`)
     .forEach(opt => {
       opt.classList.remove('active');
       // hide the checkmark svg inside each option
@@ -336,13 +335,13 @@ const handleUnitOption = (type, value) => {
 
   // find the specific option that was clicked using its data-unit attribute
   // e.g. finds the li with data-unit="fahrenheit" inside .temperature-option elements
-  const selected = document.querySelector(`.${???}-option[data-unit="${???}"]`);
+  const selected = document.querySelector(`.${type}-option[data-unit="${value}"]`);
 
   // mark it as visually active
   selected.classList.add('active');
 
   // show its checkmark — confirms to user which option is currently selected
-  selected.querySelector('.checkmark').style.display = '???';
+  selected.querySelector('.checkmark').style.display = 'block';
 
   // re-render all weather data with the newly selected unit
   updateUnits();
