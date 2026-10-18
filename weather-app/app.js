@@ -308,7 +308,7 @@ const renderHourlyForecast = (dayIndex) => {
 // prevents crash if user changes units before searching a city
 const updateUnits = () => {
   if (weatherData) {
-    renderWeatherData(); // re-render everything with new units
+    displayWeather(); // re-render everything with new units
   }
 };
 
