@@ -357,24 +357,24 @@ const handleUnitsToggle = () => {
   // check current mode by reading the temperature unit
   // if temperature is celsius → currently metric → switch to imperial
   // if temperature is fahrenheit → currently imperial → switch to metric
-  const isMetric = units.temperature === '???';
+  const isMetric = units.temperature === 'celsius';
 
   if (isMetric) {
     // currently metric — switch everything to imperial
     // temperature: celsius → fahrenheit
-    handleUnitOption('temperature', '???');
+    handleUnitOption('temperature', 'fahrenheit');
     // wind speed: km/h → mph
-    handleUnitOption('speed', '???');
+    handleUnitOption('windSpeed', 'mph');
     // precipitation: mm → inch
-    handleUnitOption('precip', '???');
+    handleUnitOption('precipitation', 'inch');
     // update button text to offer the reverse switch
-    unitsToggleBtn.textContent = 'Switch to ???';
+    unitsToggleBtn.textContent = 'Switch to Metric';
   } else {
     // currently imperial — switch everything back to metric
-    handleUnitOption('temperature', '???');
-    handleUnitOption('speed', '???');
-    handleUnitOption('precip', '???');
-    unitsToggleBtn.textContent = 'Switch to ???';
+    handleUnitOption('temperature', 'celsius');
+    handleUnitOption('windSpeed', 'km/h');
+    handleUnitOption('precipitation', 'mm');
+    unitsToggleBtn.textContent = 'Switch to Imperial';
   }
 };
 
@@ -383,9 +383,9 @@ const handleUnitsToggle = () => {
 // opens/closes the units dropdown panel when gear button is clicked
 // e.stopPropagation() prevents the document click handler below from
 // immediately closing the dropdown that was just opened
-???.addEventListener('click', (e) => {
+unitsDropdown.addEventListener('click', (e) => {
   e.stopPropagation();
-  ???.classList.toggle('hidden');
+  unitsDropdown.classList.toggle('hidden');
 });
 
 // handles clicking any individual unit option (celsius, fahrenheit, km/h etc)
@@ -403,22 +403,22 @@ document.querySelectorAll('.unit-option').forEach(option => {
 });
 
 // "Switch to Imperial/Metric" button — toggles all units at once
-???.addEventListener('click', handleUnitsToggle);
+unitsToggleBtn.addEventListener('click', handleUnitsToggle);
 
 // search button — triggers city search when clicked
-???.addEventListener('click', searchCities);
+searchBtn.addEventListener('click', searchCities);
 
 // allows user to press Enter instead of clicking Search button
 // checks if the pressed key is Enter — if yes calls searchCities
-???.addEventListener('keydown', (e) => {
-  if (e.key === '???') searchCities();
+searchInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') searchCities();
 });
 
 // handles clicking a city in the search dropdown
 // uses event delegation — one listener on the ul handles all li clicks
 // checks if clicked element has search-result-item class
-???.addEventListener('click', (e) => {
-  if (e.target.classList.contains('???')) {
+searchDropdown.addEventListener('click', (e) => {
+  if (e.target.classList.contains('search-result-item')) {
     // read the stored coordinates and city name from data attributes
     // these were set when JS built the li elements in searchCities()
     selectedLat  = e.target.dataset.???;
