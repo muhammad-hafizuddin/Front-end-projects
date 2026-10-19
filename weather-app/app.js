@@ -372,7 +372,7 @@ const handleUnitsToggle = () => {
   } else {
     // currently imperial — switch everything back to metric
     handleUnitOption('temperature', 'celsius');
-    handleUnitOption('windSpeed', 'km/h');
+    handleUnitOption('windSpeed', 'kmh');
     handleUnitOption('precipitation', 'mm');
     unitsToggleBtn.textContent = 'Switch to Imperial';
   }
@@ -383,7 +383,7 @@ const handleUnitsToggle = () => {
 // opens/closes the units dropdown panel when gear button is clicked
 // e.stopPropagation() prevents the document click handler below from
 // immediately closing the dropdown that was just opened
-unitsDropdown.addEventListener('click', (e) => {
+unitsBtn.addEventListener('click', (e) => {
   e.stopPropagation();
   unitsDropdown.classList.toggle('hidden');
 });
@@ -406,7 +406,7 @@ document.querySelectorAll('.unit-option').forEach(option => {
 unitsToggleBtn.addEventListener('click', handleUnitsToggle);
 
 // search button — triggers city search when clicked
-searchBtn.addEventListener('click', searchCities);
+btnSearch.addEventListener('click', searchCities);
 
 // allows user to press Enter instead of clicking Search button
 // checks if the pressed key is Enter — if yes calls searchCities
@@ -421,35 +421,35 @@ searchDropdown.addEventListener('click', (e) => {
   if (e.target.classList.contains('search-result-item')) {
     // read the stored coordinates and city name from data attributes
     // these were set when JS built the li elements in searchCities()
-    selectedLat  = e.target.dataset.???;
-    selectedLng  = e.target.dataset.???;
-    selectedCity = e.target.dataset.???;
+    selectedLat  = e.target.dataset.lat;
+    selectedLng  = e.target.dataset.lng;
+    selectedCity = e.target.dataset.name;
     // hide the dropdown — user made their selection
     searchDropdown.classList.add('hidden');
     // clear the input field
     searchInput.value = '';
     // now fetch weather using the selected coordinates
-    ???();
+    fetchWeather();
   }
 });
 
 // opens/closes the day selector dropdown in hourly forecast header
 // e.stopPropagation() prevents document click from closing it immediately
-???.addEventListener('click', (e) => {
+daysBtn.addEventListener('click', (e) => {
   e.stopPropagation();
-  ???.classList.toggle('hidden');
+  daysList.classList.toggle('hidden');
 });
 
 // handles clicking a day in the hourly forecast day dropdown
 // uses event delegation — one listener on the ul handles all li clicks
 // tagName === 'LI' confirms the click was on a list item not the ul itself
-???.addEventListener('click', (e) => {
-  if (e.target.tagName === '???') {
+daysList.addEventListener('click', (e) => {
+  if (e.target.tagName === 'LI') {
     // read which day index was stored in data-day attribute
     // parseInt converts "2" string to 2 number for slice calculation
     selectedDay = parseInt(e.target.dataset.???);
     // close the dropdown
-    ???.classList.add('hidden');
+    daysList.classList.add('hidden');
     // update the dropdown button text to show newly selected day
     renderDaySelector();
     // re-render hourly list for the newly selected day
