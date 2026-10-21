@@ -137,7 +137,7 @@ const getDayName = (dateString, short = true) => {
 
     //show search in progress
     searchInProgress.classList.remove('hidden');
-    searchDropdown.classList.remove('hidden');
+    searchDropdown.classList.add('hidden');
 
      try {
     const response = await fetch(

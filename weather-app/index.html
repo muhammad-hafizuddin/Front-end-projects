@@ -83,15 +83,51 @@
       </div>
     </div>
 
-    <!-- loading state -->
-    <div class="state-loading hidden" id="state-loading">
-      <div class="weather-content loading-skeleton">
-        <div class="skeleton-card"></div>
-        <div class="skeleton-details"></div>
-        <div class="skeleton-daily"></div>
-        <div class="skeleton-hourly"></div>
+   <!-- loading state — mimics the full weather layout with skeleton boxes -->
+<div class="state-loading hidden" id="state-loading">
+  <div class="loading-layout">
+
+    <div class="loading-left">
+      <!-- skeleton weather card -->
+      <div class="skeleton-card"></div>
+
+      <!-- skeleton detail cards -->
+      <div class="skeleton-detail-row">
+        <div class="skeleton-detail"></div>
+        <div class="skeleton-detail"></div>
+        <div class="skeleton-detail"></div>
+        <div class="skeleton-detail"></div>
+      </div>
+
+      <!-- skeleton daily forecast -->
+      <div class="skeleton-daily-row">
+        <div class="skeleton-day"></div>
+        <div class="skeleton-day"></div>
+        <div class="skeleton-day"></div>
+        <div class="skeleton-day"></div>
+        <div class="skeleton-day"></div>
+        <div class="skeleton-day"></div>
+        <div class="skeleton-day"></div>
       </div>
     </div>
+
+    <div class="loading-right">
+      <!-- skeleton hourly forecast -->
+      <div class="skeleton-hourly">
+        <div class="skeleton-hourly-header"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+        <div class="skeleton-hourly-item"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
 
     <!-- error state -->
     <div class="state-error hidden " id="state-error">
