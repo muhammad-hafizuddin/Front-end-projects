@@ -447,20 +447,20 @@ daysList.addEventListener('click', (e) => {
   if (e.target.tagName === 'LI') {
     // read which day index was stored in data-day attribute
     // parseInt converts "2" string to 2 number for slice calculation
-    selectedDay = parseInt(e.target.dataset.???);
+    selectedDay = parseInt(e.target.dataset.day);
     // close the dropdown
     daysList.classList.add('hidden');
     // update the dropdown button text to show newly selected day
     renderDaySelector();
     // re-render hourly list for the newly selected day
-    renderHourlyForecast(???);
+    renderHourlyForecast(selectedDay);
   }
 });
 
 // retry button — re-attempts the last weather fetch after an error
 // selectedLat and selectedLng are still stored from the failed attempt
 // so fetchWeather() uses the same city coordinates
-???.addEventListener('click', fetchWeather);
+btnRetry.addEventListener('click', fetchWeather);
 
 // closes ALL dropdowns when user clicks anywhere outside them
 // runs on every click on the document
@@ -468,9 +468,9 @@ daysList.addEventListener('click', (e) => {
 // when clicking INSIDE a dropdown
 document.addEventListener('click', () => {
   // hide units dropdown
-  ???.classList.add('hidden');
+  unitsDropdown.classList.add('hidden');
   // hide search dropdown
-  ???.classList.add('hidden');
+  searchDropdown.classList.add('hidden');
   // hide days dropdown
-  ???.classList.add('hidden');
+  daysList.classList.add('hidden');
 });

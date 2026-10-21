@@ -20,23 +20,40 @@
       <div class="units-dropdown hidden" id="units-dropdown">
         <button class="units-toggle-btn" id="units-toggle-btn">Switch to Imperial</button>
         <ul class="units-list">
+
           <li class="unit-group-label">Temperature</li>
-          <li class="unit-option temperature-option active" data-unit="celsius">
+          <li class="unit-option temperature-option active" 
+              data-unit="celsius"
+              data-unit-type="temperature">
             Celsius (°C) <img src="./assets/images/icon-checkmark.svg" alt="selected" class="checkmark">
           </li>
-          <li class="unit-option temperature-option" data-unit="fahrenheit">Fahrenheit (°F)</li>
+          <li class="unit-option temperature-option"
+              data-unit="fahrenheit" 
+              data-unit-type="temperature">Fahrenheit (°F)
+          </li>
 
           <li class="unit-group-label">Wind Speed</li>
-          <li class="unit-option speed-option active" data-unit="kmh">
+          <li class="unit-option speed-option active" 
+              data-unit="kmh" 
+              data-unit-type="windSpeed">
             km/h <img src="./assets/images/icon-checkmark.svg" alt="selected" class="checkmark">
           </li>
-          <li class="unit-option speed-option" data-unit="mph">mph</li>
+          <li class="unit-option speed-option" 
+              data-unit="mph" 
+              data-unit-type="windSpeed">mph
+          </li>
 
           <li class="unit-group-label">Precipitation</li>
-          <li class="unit-option precip-option active" data-unit="mm">
+          <li class="unit-option precip-option active" 
+              data-unit="mm" 
+              data-unit-type="precipitation">
             Millimeters (mm) <img src="./assets/images/icon-checkmark.svg" alt="selected" class="checkmark">
           </li>
-          <li class="unit-option precip-option" data-unit="inch">Inches (in)</li>
+          <li class="unit-option precipitation-option" 
+              data-unit="inch" 
+              data-unit-type="precipitation">
+            Inches (in)
+          </li>
         </ul>
       </div>
     </div>
