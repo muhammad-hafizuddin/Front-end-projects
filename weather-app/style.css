@@ -774,10 +774,12 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
     .hourly-forecast{
         height: auto;
         overflow-y:unset;
+        height:540px;
     }
 
     .hourly-list{
-        overflow-y: unset;
+        overflow-y: auto;
+        
     }
 
     .section-label{
