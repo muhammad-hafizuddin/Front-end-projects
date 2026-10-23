@@ -84,7 +84,7 @@
     </div>
 
    <!-- loading state — mimics the full weather layout with skeleton boxes -->
-<div class="state-loading  " id="state-loading">
+<div class="state-loading hidden" id="state-loading">
   <div class="loading-layout">
     <div class="loading-left">
       <!-- skeleton weather card -->
@@ -100,20 +100,20 @@
       <!-- skeleton detail cards -->
       <div class="skeleton-detail-row">
         <div class="skeleton-detail">
-          <p class="detail-label">Feels Like</p>
-          <p class="detail-value" id="feels-like">--</p>
+          <p>Feels Like</p>
+          <p>--</p>
         </div>
         <div class="skeleton-detail">
-          <p class="detail-label">Humidity</p>
-          <p class="detail-value" id="humidity">--</p>
+          <p>Humidity</p>
+          <p>--</p>
         </div>
         <div class="skeleton-detail">
-          <p class="detail-label">Wind</p>
-          <p class="detail-value" id="wind">--</p>
+          <p>Wind</p>
+          <p>--</p>
         </div>
         <div class="skeleton-detail">
-          <p class="detail-label">Precipitation</p>
-          <p class="detail-value" id="precipitation">--</p>
+          <p>Precipitation</p>
+          <p>--</p>
         </div>
       </div>
       
@@ -136,9 +136,9 @@
         <div class="skeleton-hourly-header">
            <h3 class="section-label">Hourly forecast</h3>
 
-            <!-- day selector dropdown -->
+            <!-- skeleton selector dropdown -->
             <div class="days-dropdown-wrapper">
-              <button class="days-btn" id="days-btn">
+              <button class="days-btn-skeleton">
                 ...
                 <img src="./assets/images/icon-dropdown.svg" alt="" class="dropdown-icon">
               </button>
@@ -263,8 +263,7 @@
   </main>
 
   <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>.
-    Coded by <a href="https://github.com/muhammad-hafizuddin" target="_blank">Muhammad</a>.
+    GitHub <a href="https://github.com/muhammad-hafizuddin" target="_blank">Muhammad</a>
   </footer>
 
   <script src="app.js"></script>

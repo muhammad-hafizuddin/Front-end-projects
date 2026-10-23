@@ -407,6 +407,9 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 
 .state-loading{
     width: 100%;
+    display: flex;
+    justify-content: center;
+
 }
 .loading-layout {
   display: grid;
@@ -438,6 +441,10 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
   display: flex;
   justify-content: center;
   gap: 0.4rem;
+}
+
+.skeleton-card-circle .loading-circle:nth-child(2) {
+  transform: translateY(-5px); /* Moves it up (negative value goes up) */
 }
 .loading-circle {
   width: 10px;
@@ -626,7 +633,8 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
 }
 
 /* day selector button */
-.days-btn{
+.days-btn,
+.days-btn-skeleton {
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -790,4 +798,11 @@ ul > li:nth-child(3), ul > li:nth-child(6)  {
   .skeleton-hourly {
     height: auto;
   }
+}
+
+.attribution{
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--neutral-300);
+    margin-top: 4rem;
 }
