@@ -86,7 +86,6 @@
    <!-- loading state — mimics the full weather layout with skeleton boxes -->
 <div class="state-loading  " id="state-loading">
   <div class="loading-layout">
-
     <div class="loading-left">
       <!-- skeleton weather card -->
       <div class="skeleton-card">
@@ -118,8 +117,6 @@
         </div>
       </div>
       
-        
-
       <!-- skeleton daily forecast -->
       <p class="section-label">Daily forecast</p>
       <div class="skeleton-daily-row">
@@ -136,7 +133,17 @@
     <div class="loading-right">
       <!-- skeleton hourly forecast -->
       <div class="skeleton-hourly">
-        <div class="skeleton-hourly-header"></div>
+        <div class="skeleton-hourly-header">
+           <h3 class="section-label">Hourly forecast</h3>
+
+            <!-- day selector dropdown -->
+            <div class="days-dropdown-wrapper">
+              <button class="days-btn" id="days-btn">
+                ...
+                <img src="./assets/images/icon-dropdown.svg" alt="" class="dropdown-icon">
+              </button>
+            </div>
+        </div>
         <div class="skeleton-hourly-item"></div>
         <div class="skeleton-hourly-item"></div>
         <div class="skeleton-hourly-item"></div>
