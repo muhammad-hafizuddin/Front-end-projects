@@ -84,22 +84,44 @@
     </div>
 
    <!-- loading state — mimics the full weather layout with skeleton boxes -->
-<div class="state-loading hidden" id="state-loading">
+<div class="state-loading  " id="state-loading">
   <div class="loading-layout">
 
     <div class="loading-left">
       <!-- skeleton weather card -->
-      <div class="skeleton-card"></div>
+      <div class="skeleton-card">
+        <div class="skeleton-card-circle">
+          <div class="loading-circle"></div> 
+          <div class="loading-circle"></div>
+          <div class="loading-circle"></div>
+        </div>
+        <p class="skeleton-card-text">Loading...</p>
+      </div>
 
       <!-- skeleton detail cards -->
       <div class="skeleton-detail-row">
-        <div class="skeleton-detail"></div>
-        <div class="skeleton-detail"></div>
-        <div class="skeleton-detail"></div>
-        <div class="skeleton-detail"></div>
+        <div class="skeleton-detail">
+          <p class="detail-label">Feels Like</p>
+          <p class="detail-value" id="feels-like">--</p>
+        </div>
+        <div class="skeleton-detail">
+          <p class="detail-label">Humidity</p>
+          <p class="detail-value" id="humidity">--</p>
+        </div>
+        <div class="skeleton-detail">
+          <p class="detail-label">Wind</p>
+          <p class="detail-value" id="wind">--</p>
+        </div>
+        <div class="skeleton-detail">
+          <p class="detail-label">Precipitation</p>
+          <p class="detail-value" id="precipitation">--</p>
+        </div>
       </div>
+      
+        
 
       <!-- skeleton daily forecast -->
+      <p class="section-label">Daily forecast</p>
       <div class="skeleton-daily-row">
         <div class="skeleton-day"></div>
         <div class="skeleton-day"></div>
