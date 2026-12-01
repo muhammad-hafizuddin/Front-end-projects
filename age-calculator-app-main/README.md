@@ -34,7 +34,7 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
+![](age-calculator.png)
 
 _Add a screenshot of your solution here._
 
