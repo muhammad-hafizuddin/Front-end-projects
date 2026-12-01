@@ -39,7 +39,7 @@ Users should be able to:
 
 ### Links
 
-- Live Site URL: [Age Calculator](https://front-end-projects-age-calculator-a.vercel.app))
+- Live Site URL: [Age Calculator](https://front-end-projects-age-calculator-a.vercel.app)
 
 ## My process
 
