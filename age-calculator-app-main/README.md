@@ -36,7 +36,6 @@ Users should be able to:
 
 ![](age-calculator.png)
 
-_Add a screenshot of your solution here._
 
 ### Links
 
