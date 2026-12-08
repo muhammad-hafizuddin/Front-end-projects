@@ -1,162 +1,133 @@
-# Frontend Mentor - Typing Speed Test
+# Frontend Mentor - Weather App solution
 
-![Design preview for the Typing Speed Test coding challenge](./preview.jpg)
+This is my solution to the Weather App challenge on [Frontend Mentor](https://www.frontendmentor.io). It uses the free [Open-Meteo](https://open-meteo.com/) APIs (no API key needed) and is built with plain HTML, CSS and JavaScript.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [How it works](#how-it-works)
+  - [What I learned](#what-i-learned)
+  - [Challenges I ran into](#challenges-i-ran-into)
+  - [Continued development](#continued-development)
+  - [AI collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+### The challenge
 
-## The challenge
+Users should be able to:
 
-Your challenge is to build out this typing speed test app and get it looking as close to the design as possible.
+- Search for a city and see its weather
+- View current conditions: temperature, weather icon, location and date
+- See feels-like temperature, humidity, wind and precipitation
+- Browse a 7-day forecast with daily high and low temperatures
+- View an hourly forecast and switch the day with a dropdown
+- Switch between metric and imperial units, or change temperature, wind speed and precipitation units individually
+- See loading, error and no-results states
+- View the optimal layout for their screen size, with hover and focus states on interactive elements
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+### Screenshot
 
-We store the passage data in a local `data.json` file. You can use that to randomly select passages of varying difficulty.
+![](./screenshot.jpg)
 
-Your users should be able to:
+_Add a screenshot of your solution here._
 
-#### Test Controls
+### Links
 
-- Start a test by clicking the start button or by clicking the passage and typing
-- Select a difficulty level (Easy, Medium, Hard) for passages of varying complexity
-- Switch between "Timed (60s)" mode and "Passage" mode (timer counts up, no limit)
-- Restart at any time to get a new random passage from the selected difficulty
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-#### Typing Experience
+## My process
 
-- See real-time WPM, accuracy, and time stats while typing
-- See visual feedback showing correct characters (green), errors (red/underlined), and cursor position
-- Correct mistakes with backspace (original errors still count against accuracy)
+### Built with
 
-#### Results & Progress
+- Semantic HTML5 markup
+- CSS custom properties, Grid, Flexbox and media queries
+- Local variable font (DM Sans) loaded with `@font-face`
+- Vanilla JavaScript (`fetch`, `async/await`, DOM events)
+- [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) and [Forecast API](https://open-meteo.com/en/docs)
 
-- View results showing WPM, accuracy, and characters (correct/incorrect) after completing a test
-- See a "Baseline Established!" message on their first test, setting their personal best
-- See a "High Score Smashed!" celebration with confetti when beating their personal best
-- Have their personal best persist across sessions via localStorage
+### How it works
 
-#### UI & Responsiveness
-
-- View the optimal layout depending on their device's screen size
-- See hover and focus states for all interactive elements
-
-### Data Model
-
-A `data.json` file is provided with passages organized by difficulty. Each passage has the following structure:
-
-```json
-{
-  "id": "easy-1",
-  "text": "The sun rose over the quiet town. Birds sang in the trees as people woke up and started their day."
-}
+```
+user types a city
+  → Geocoding API returns matching cities (name, country, latitude, longitude)
+  → user picks one
+  → Forecast API is called with those coordinates
+  → raw data is stored in one variable
+  → every section (card, details, daily, hourly) is rendered from that data
 ```
 
-| Property | Type | Description |
-| --- | --- | --- |
-| `id` | string | Unique identifier for the passage (e.g., "easy-1", "medium-3", "hard-10") |
-| `text` | string | The passage text the user will type |
+Because the raw data is stored once and converted when it is displayed, changing units never calls the API again.
 
-### Expected Behaviors
+### What I learned
 
-- **Starting the test**: The timer begins when the user starts typing or clicks the start button. Clicking directly on the passage text and typing also initiates the test
-- **Timed mode**: 60-second countdown. Test ends when timer reaches 0 or passage is completed
-- **Passage mode**: Timer counts up with no limit. Test ends when the full passage is typed
-- **Error handling**: Incorrect characters are highlighted in red with an underline. Backspace allows corrections, but errors still count against accuracy
-- **Results logic**:
-  - First completed test: "Baseline Established!" - sets initial personal best
-  - New personal best: "High Score Smashed!" with confetti animation
-  - Normal completion: "Test Complete!" with encouragement message
+**Working with APIs**
 
-### Data Persistence
+- Two APIs are needed: the geocoding API turns a city name into coordinates, and the forecast API needs those coordinates.
+- The values returned depend on the parameters I request (`current=`, `hourly=`, `daily=`). If I forget one, such as `relative_humidity_2m`, it is simply missing from the response.
+- `timezone=auto` makes the times match the searched city instead of UTC.
+- Reading the raw JSON in the browser or the Network tab is the fastest way to understand a response before writing code for it.
+- The daily and hourly data come as parallel arrays. Index `i` in `time` matches index `i` in `temperature_2m_max`, `weathercode` and so on.
 
-The personal best score should persist across browser sessions using `localStorage`. When a user beats their high score, the new value should be saved and displayed on subsequent visits.
+**Rendering data**
 
-### Want some support on the challenge? 
+- `array.map()` with a template literal followed by `.join('')` builds lists of cards, and `innerHTML` places them on the page.
+- Hourly data arrives as 7 days × 24 hours in one flat array. Day `n` is `slice(n * 24, n * 24 + 24)`.
+- `data-*` attributes (`data-lat`, `data-lng`, `data-day`, `data-unit`) store values on elements so click handlers can read them with `dataset`.
+- A lookup function maps the numeric weather code to an icon and a text description.
+- One `showState('loading' | 'error' | 'no-results' | 'weather')` function hides everything and shows only the requested section, so two states can never be visible together.
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+**Units**
 
-## Where to find everything
+- The conversion functions read a `units` object, so one function handles all three categories:
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+```js
+const convertTemp = (celsius) => {
+  if (units.temperature === 'fahrenheit') {
+    return Math.round((celsius * 9 / 5) + 32) + '°';
+  }
+  return Math.round(celsius) + '°';
+};
+```
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- A dynamic selector such as `` `.${type}-option[data-unit="${value}"]` `` lets one function update every unit category.
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+**Events and UI**
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Event delegation: one listener on the list handles clicks on all its items, including items created later by JavaScript.
+- CSS for elements created by JavaScript (`.search-result-item`, `.day-card`, `.hourly-item`) has to be written before those elements exist.
+- A skeleton loading screen uses a CSS `@keyframes` pulse animation so the layout does not jump when real data arrives.
+- Dropdowns close on outside clicks, and `stopPropagation()` stops the click that opens one from closing it immediately.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### Challenges I ran into
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+- A placeholder was left inside a URL template string, and the API answered with a 400 error. Logging the final URL before calling `fetch` showed it immediately.
+- The font files returned 404 because they had not been copied into the project's `assets/fonts` folder.
+- Class names and data values did not match between HTML, CSS and JS (`precip` vs `precipitation`, `km/h` vs `kmh`, `covertTemp` vs `convertTemp`).
+- The units listener was attached to the dropdown panel instead of the button that opens it.
+- `renderHourlyForecast` was given a DOM element instead of a day index, and an early version hardcoded `slice(1, 25)`, so it always showed tomorrow.
+- A button cannot contain another button or a `div`, so the hourly header had to be restructured.
+- The first loading state hid everything instead of showing skeleton placeholders matching the final layout.
 
-## Using AI coding assistants
+### Continued development
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- Remember the chosen units in `localStorage`.
+- Add a debounce to the city search so it does not call the API on every keystroke.
+- Ignore outdated search responses when the user keeps typing (a race condition).
+- Improve keyboard support for the dropdowns with `aria-expanded` and focus management.
+- Rebuild it in React with Tailwind CSS.
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+### AI collaboration
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+I used Claude as a tutor: to explain concepts, review my code and help me debug. It helped most when I wrote the code first and asked why it failed, and least when I copied a solution I could not explain afterwards. Next time I will write the whole first version myself and use AI only after I am stuck.
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+## Author
 
-## Building your project
-
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
-
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
-
-## Deploying your project
-
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
-
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
-
-## Create a custom `README.md`
-
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
-
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- GitHub - [@muhammad-hafizuddin](https://github.com/muhammad-hafizuddin)
+- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
