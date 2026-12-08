@@ -1,116 +1,131 @@
-# Frontend Mentor - Weather app
+#  Weather App solution
 
-![Design preview for the Weather app coding challenge](./preview.jpg)
+This is my solution to the Weather App challenge. It uses the free [Open-Meteo](https://open-meteo.com/) APIs (no API key needed) and is built with plain HTML, CSS and JavaScript.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [How it works](#how-it-works)
+  - [What I learned](#what-i-learned)
+  - [Challenges I ran into](#challenges-i-ran-into)
+  - [Continued development](#continued-development)
+  - [AI collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+### The challenge
 
-## The challenge
+Users should be able to:
 
-Build a weather app using the [Open-Meteo API](https://open-meteo.com/) and get it looking as close to the design as possible.
+- Search for a city and see its weather
+- View current conditions: temperature, weather icon, location and date
+- See feels-like temperature, humidity, wind and precipitation
+- Browse a 7-day forecast with daily high and low temperatures
+- View an hourly forecast and switch the day with a dropdown
+- Switch between metric and imperial units, or change temperature, wind speed and precipitation units individually
+- See loading, error and no-results states
+- View the optimal layout for their screen size, with hover and focus states on interactive elements
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+### Screenshot
 
-Your users should be able to:
+![](https://github.com/muhammad-hafizuddin/Front-end-projects/blob/0a4d4227b5cb45a8bdb6290bf83a1d434e5826c4/weather-app/weather%20app.png)
 
-- Search for weather information by entering a location in the search bar
-- View current weather conditions including temperature, weather icon, and location details
-- See additional weather metrics like "feels like" temperature, humidity percentage, wind speed, and precipitation amounts
-- Browse a 7-day weather forecast with daily high/low temperatures and weather icons
-- View an hourly forecast showing temperature changes throughout the day
-- Switch between different days of the week using the day selector in the hourly forecast section
-- Toggle between Imperial and Metric measurement units via the units dropdown
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+### Links
 
-## Getting started
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-### What's included
+## My process
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design.
+### Built with
 
-**In your download:**
-- Mobile and desktop designs (JPG format)
-- All required assets in the `/assets` folder
-- Variable and static font files (or link to Google Fonts)
-- `style-guide.md` with colors, fonts, and other design specs
+- Semantic HTML5 markup
+- CSS custom properties, Grid, Flexbox and media queries
+- Local variable font (DM Sans) loaded with `@font-face`
+- Vanilla JavaScript (`fetch`, `async/await`, DOM events)
+- [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) and [Forecast API](https://open-meteo.com/en/docs)
 
-**Want more accurate builds?** The designs are in JPG static format, which means you'll need to use your best judgment for styles such as `font-size`, `padding`, and `margin`. If you'd like the Figma design file to help build a more accurate solution faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### How it works
 
-### API setup
+```
+user types a city
+  → Geocoding API returns matching cities (name, country, latitude, longitude)
+  → user picks one
+  → Forecast API is called with those coordinates
+  → raw data is stored in one variable
+  → every section (card, details, daily, hourly) is rendered from that data
+```
 
-This project uses the [Open-Meteo API](https://open-meteo.com/) to fetch weather data.
+Because the raw data is stored once and converted when it is displayed, changing units never calls the API again.
 
-**Good news:** Open-Meteo is completely free and doesn't require an API key! You can start making requests right away.
+### What I learned
 
-- **API Documentation:** [https://open-meteo.com/en/docs](https://open-meteo.com/en/docs)
-- **No rate limits** for reasonable personal use
-- Example endpoint: `https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current_weather=true`
+**Working with APIs**
 
-Check their documentation for all available weather parameters and location search capabilities.
+- Two APIs are needed: the geocoding API turns a city name into coordinates, and the forecast API needs those coordinates.
+- The values returned depend on the parameters I request (`current=`, `hourly=`, `daily=`). If I forget one, such as `relative_humidity_2m`, it is simply missing from the response.
+- `timezone=auto` makes the times match the searched city instead of UTC.
+- Reading the raw JSON in the browser or the Network tab is the fastest way to understand a response before writing code for it.
+- The daily and hourly data come as parallel arrays. Index `i` in `time` matches index `i` in `temperature_2m_max`, `weathercode` and so on.
 
-## Using AI coding assistants
+**Rendering data**
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+- `array.map()` with a template literal followed by `.join('')` builds lists of cards, and `innerHTML` places them on the page.
+- Hourly data arrives as 7 days × 24 hours in one flat array. Day `n` is `slice(n * 24, n * 24 + 24)`.
+- `data-*` attributes (`data-lat`, `data-lng`, `data-day`, `data-unit`) store values on elements so click handlers can read them with `dataset`.
+- A lookup function maps the numeric weather code to an icon and a text description.
+- One `showState('loading' | 'error' | 'no-results' | 'weather')` function hides everything and shows only the requested section, so two states can never be visible together.
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+**Units**
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+- The conversion functions read a `units` object, so one function handles all three categories:
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+```js
+const convertTemp = (celsius) => {
+  if (units.temperature === 'fahrenheit') {
+    return Math.round((celsius * 9 / 5) + 32) + '°';
+  }
+  return Math.round(celsius) + '°';
+};
+```
 
-## Building your project
+- A dynamic selector such as `` `.${type}-option[data-unit="${value}"]` `` lets one function update every unit category.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**Events and UI**
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- Event delegation: one listener on the list handles clicks on all its items, including items created later by JavaScript.
+- CSS for elements created by JavaScript (`.search-result-item`, `.day-card`, `.hourly-item`) has to be written before those elements exist.
+- A skeleton loading screen uses a CSS `@keyframes` pulse animation so the layout does not jump when real data arrives.
+- Dropdowns close on outside clicks, and `stopPropagation()` stops the click that opens one from closing it immediately.
 
-### Want some support on the challenge?
+### Challenges I ran into
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- A placeholder was left inside a URL template string, and the API answered with a 400 error. Logging the final URL before calling `fetch` showed it immediately.
+- The font files returned 404 because they had not been copied into the project's `assets/fonts` folder.
+- Class names and data values did not match between HTML, CSS and JS (`precip` vs `precipitation`, `km/h` vs `kmh`, `covertTemp` vs `convertTemp`).
+- The units listener was attached to the dropdown panel instead of the button that opens it.
+- `renderHourlyForecast` was given a DOM element instead of a day index, and an early version hardcoded `slice(1, 25)`, so it always showed tomorrow.
+- A button cannot contain another button or a `div`, so the hourly header had to be restructured.
+- The first loading state hid everything instead of showing skeleton placeholders matching the final layout.
 
-## Deploying your project
+### Continued development
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+- Remember the chosen units in `localStorage`.
+- Add a debounce to the city search so it does not call the API on every keystroke.
+- Ignore outdated search responses when the user keeps typing (a race condition).
+- Improve keyboard support for the dropdowns with `aria-expanded` and focus management.
+- Rebuild it in React with Tailwind CSS.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+### AI collaboration
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+I used Claude as a tutor: to explain concepts, review my code and help me debug. It helped most when I wrote the code first and asked why it failed, and least when I copied a solution I could not explain afterwards. Next time I will write the whole first version myself and use AI only after I am stuck.
 
-## Submitting your solution
+## Author
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-**We strongly recommend overwriting this `README.md` with a custom one.** We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code. The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Submit it on the platform and share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community)
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-**This challenge is completely free. Please share it with anyone who will find it useful for practice.**
-
-**Have fun building!** 🚀
+- GitHub - [@muhammad-hafizuddin](https://github.com/muhammad-hafizuddin)
+- Linkedin - [@muhammad-hafizuddin](www.linkedin.com/in/hafizuddin99)

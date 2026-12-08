@@ -1,6 +1,6 @@
-#  Weather App solution
+# Typing Speed Test solution
 
-This is my solution to the Weather App challenge. It uses the free [Open-Meteo](https://open-meteo.com/) APIs (no API key needed) and is built with plain HTML, CSS and JavaScript.
+This is my solution to the Typing Speed Test challenge. It is built with plain HTML, CSS and JavaScript, with no frameworks.
 
 ## Table of contents
 
@@ -23,21 +23,27 @@ This is my solution to the Weather App challenge. It uses the free [Open-Meteo](
 
 Users should be able to:
 
-- Search for a city and see its weather
-- View current conditions: temperature, weather icon, location and date
-- See feels-like temperature, humidity, wind and precipitation
-- Browse a 7-day forecast with daily high and low temperatures
-- View an hourly forecast and switch the day with a dropdown
-- Switch between metric and imperial units, or change temperature, wind speed and precipitation units individually
-- See loading, error and no-results states
+- Start a test with the start button, or by clicking the passage and typing
+- Choose a difficulty (Easy, Medium, Hard)
+- Switch between **Timed (60s)** mode and **Passage** mode (the timer counts up with no limit)
+- Restart at any time to get a new random passage
+- See live WPM, accuracy and time while typing
+- See correct characters in green and mistakes in red with an underline
+- Correct mistakes with backspace (original errors still count against accuracy)
+- See results (WPM, accuracy, correct/incorrect characters) when the test ends
+- See "Baseline Established!" on the first test, and "High Score Smashed!" with confetti when beating their personal best
+- Keep their personal best between visits (saved in `localStorage`)
 - View the optimal layout for their screen size, with hover and focus states on interactive elements
 
 ### Screenshot
 
-![](https://github.com/muhammad-hafizuddin/Front-end-projects/blob/80177d1e567f4ae17d30cce586c2e2d197420850/typing-speed-test/typing-speed%20test.png)
+![](https://github.com/muhammad-hafizuddin/Front-end-projects/blob/8249a0719e9c8bef5bb86caf7f0be6fb5a79785c/typing-speed-test/typing-speed%20test.png)
+
+
 
 ### Links
 
+- Solution URL: [Add solution URL here](https://github.com/muhammad-hafizuddin/FrontEndMentorExercise)
 - Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
 ## My process
@@ -45,81 +51,77 @@ Users should be able to:
 ### Built with
 
 - Semantic HTML5 markup
-- CSS custom properties, Grid, Flexbox and media queries
-- Local variable font (DM Sans) loaded with `@font-face`
-- Vanilla JavaScript (`fetch`, `async/await`, DOM events)
-- [Open-Meteo Geocoding API](https://open-meteo.com/en/docs/geocoding-api) and [Forecast API](https://open-meteo.com/en/docs)
+- CSS custom properties, Flexbox and media queries
+- Local variable font (Sora) loaded with `@font-face`
+- Vanilla JavaScript (`fetch`, `async/await`, DOM events, `setInterval`)
+- `localStorage` for the personal best
+- Mobile-first, with a custom dropdown on small screens
 
 ### How it works
 
-```
-user types a city
-  → Geocoding API returns matching cities (name, country, latitude, longitude)
-  → user picks one
-  → Forecast API is called with those coordinates
-  → raw data is stored in one variable
-  → every section (card, details, daily, hourly) is rendered from that data
-```
-
-Because the raw data is stored once and converted when it is displayed, changing units never calls the API again.
+1. `loadPassage()` fetches `data.json`, picks a random passage for the chosen difficulty and renders every character inside its own `<span>`.
+2. `startTest()` hides the start overlay, removes the blur and starts one timer.
+3. A `keydown` listener compares each key with the expected character, colours that `<span>` and updates the counters.
+4. `updateStats()` recalculates WPM and accuracy after every keystroke.
+5. `endTest()` stops the timer, shows the results screen and compares the score with the saved personal best.
+6. `resetTest()` puts everything back to its starting state.
 
 ### What I learned
 
-**Working with APIs**
+**Async JavaScript and data**
 
-- Two APIs are needed: the geocoding API turns a city name into coordinates, and the forecast API needs those coordinates.
-- The values returned depend on the parameters I request (`current=`, `hourly=`, `daily=`). If I forget one, such as `relative_humidity_2m`, it is simply missing from the response.
-- `timezone=auto` makes the times match the searched city instead of UTC.
-- Reading the raw JSON in the browser or the Network tab is the fastest way to understand a response before writing code for it.
-- The daily and hourly data come as parallel arrays. Index `i` in `time` matches index `i` in `temperature_2m_max`, `weathercode` and so on.
+- `fetch` returns a response, not the data. I need `await response.json()` to get the object, and `try/catch` so a failed request does not crash the app.
+- Bracket notation lets a variable choose the key: `data[difficulty]` works, `data.difficulty` does not.
+- A random item from an array: `Math.floor(Math.random() * passages.length)`.
 
-**Rendering data**
+**The typing logic**
 
-- `array.map()` with a template literal followed by `.join('')` builds lists of cards, and `innerHTML` places them on the page.
-- Hourly data arrives as 7 days × 24 hours in one flat array. Day `n` is `slice(n * 24, n * 24 + 24)`.
-- `data-*` attributes (`data-lat`, `data-lng`, `data-day`, `data-unit`) store values on elements so click handlers can read them with `dataset`.
-- A lookup function maps the numeric weather code to an icon and a text description.
-- One `showState('loading' | 'error' | 'no-results' | 'weather')` function hides everything and shows only the requested section, so two states can never be visible together.
-
-**Units**
-
-- The conversion functions read a `units` object, so one function handles all three categories:
+- Splitting text into characters with `split('')`, turning each into a `<span>` with `map`, and joining with `join('')` is what makes per-character colouring possible.
+- The spans are rebuilt for every passage, so I select them inside the `keydown` handler instead of once at the top of the file.
+- `e.key.length !== 1` is a simple way to ignore Shift, Ctrl, Enter and other special keys.
+- The test is complete when `currentIndex === passage.length`, checked after the index has moved forward.
+- WPM is `(correctChars / 5) / minutesElapsed`. A ternary guards against dividing by zero at the very start.
 
 ```js
-const convertTemp = (celsius) => {
-  if (units.temperature === 'fahrenheit') {
-    return Math.round((celsius * 9 / 5) + 32) + '°';
-  }
-  return Math.round(celsius) + '°';
-};
+const WPM = minutesElapsed > 0
+  ? Math.round((correctChars / 5) / minutesElapsed)
+  : 0;
 ```
 
-- A dynamic selector such as `` `.${type}-option[data-unit="${value}"]` `` lets one function update every unit category.
+**State and timers**
 
-**Events and UI**
+- `setInterval` keeps running until `clearInterval(timer)` is called. Resetting the `timeLeft` number does not stop it.
+- One timer can handle both modes (count down for timed, count up for passage).
+- An `isRunning` flag stops a second click on Start from creating a second timer.
 
-- Event delegation: one listener on the list handles clicks on all its items, including items created later by JavaScript.
-- CSS for elements created by JavaScript (`.search-result-item`, `.day-card`, `.hourly-item`) has to be written before those elements exist.
-- A skeleton loading screen uses a CSS `@keyframes` pulse animation so the layout does not jump when real data arrives.
-- Dropdowns close on outside clicks, and `stopPropagation()` stops the click that opens one from closing it immediately.
+**Saving data**
+
+- `localStorage` only stores strings, so the saved score needs `parseInt` before comparing.
+- Three outcomes need three branches: no saved score (first test), a higher score (update and celebrate), a lower score (leave the saved one alone).
+
+**HTML and CSS**
+
+- The `hidden` HTML attribute and a `.hidden` CSS class are separate things. Removing one does not remove the other.
+- A start overlay is an absolutely positioned element on top of a blurred passage.
+- Setting an element's `textContent` replaces everything inside it, so to change a button's text without losing its icon I changed only `childNodes[0]`.
+- The options inside a native `<select>` cannot be styled, so on mobile I built a custom dropdown with a button, a list and a small amount of JavaScript.
+- Colour rings around the success icon are made with stacked `box-shadow` values.
 
 ### Challenges I ran into
 
-- A placeholder was left inside a URL template string, and the API answered with a 400 error. Logging the final URL before calling `fetch` showed it immediately.
-- The font files returned 404 because they had not been copied into the project's `assets/fonts` folder.
-- Class names and data values did not match between HTML, CSS and JS (`precip` vs `precipitation`, `km/h` vs `kmh`, `covertTemp` vs `convertTemp`).
-- The units listener was attached to the dropdown panel instead of the button that opens it.
-- `renderHourlyForecast` was given a DOM element instead of a day index, and an early version hardcoded `slice(1, 25)`, so it always showed tomorrow.
-- A button cannot contain another button or a `div`, so the hourly header had to be restructured.
-- The first loading state hid everything instead of showing skeleton placeholders matching the final layout.
+- Two `setInterval` calls in one function created two timers, and the first became impossible to stop.
+- The results screen was outside `<main>`, so the class that hides the main content could not reach it.
+- Mobile dropdown code ended up nested inside another `forEach` by mistake, so it only ran for some elements.
+- Clicking a new difficulty showed the old passage, because `loadPassage()` is async and `resetTest()` did not `await` it.
+- Typos in variable names (`diffButton` vs `diffButtons`) only showed up as console errors.
+- Class names in JavaScript did not match the CSS (`auto-complete-item` vs `autocomplete-item`), so styles silently did not apply.
 
 ### Continued development
 
-- Remember the chosen units in `localStorage`.
-- Add a debounce to the city search so it does not call the API on every keystroke.
-- Ignore outdated search responses when the user keeps typing (a race condition).
-- Improve keyboard support for the dropdowns with `aria-expanded` and focus management.
-- Rebuild it in React with Tailwind CSS.
+- Store the personal best separately for each difficulty and mode.
+- Add keyboard support and `aria` attributes to the custom dropdowns.
+- Show a history of past results.
+- Rebuild it in React with Tailwind CSS as a component and state-management exercise.
 
 ### AI collaboration
 
