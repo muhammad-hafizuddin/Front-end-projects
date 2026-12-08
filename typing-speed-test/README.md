@@ -1,6 +1,6 @@
-# Frontend Mentor - Weather App solution
+#  Weather App solution
 
-This is my solution to the Weather App challenge on [Frontend Mentor](https://www.frontendmentor.io). It uses the free [Open-Meteo](https://open-meteo.com/) APIs (no API key needed) and is built with plain HTML, CSS and JavaScript.
+This is my solution to the Weather App challenge. It uses the free [Open-Meteo](https://open-meteo.com/) APIs (no API key needed) and is built with plain HTML, CSS and JavaScript.
 
 ## Table of contents
 
@@ -34,9 +34,7 @@ Users should be able to:
 
 ### Screenshot
 
-![](./screenshot.jpg)
-
-_Add a screenshot of your solution here._
+![](https://github.com/muhammad-hafizuddin/Front-end-projects/blob/80177d1e567f4ae17d30cce586c2e2d197420850/typing-speed-test/typing-speed%20test.png)
 
 ### Links
 
@@ -130,4 +128,4 @@ I used Claude as a tutor: to explain concepts, review my code and help me debug.
 ## Author
 
 - GitHub - [@muhammad-hafizuddin](https://github.com/muhammad-hafizuddin)
-- Frontend Mentor - [@yourusername](https://www.frontendmentor.io/profile/yourusername)
+- Linkedin - [@muhammad-hafizuddin](www.linkedin.com/in/hafizuddin99)
