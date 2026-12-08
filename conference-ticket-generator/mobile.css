@@ -20,6 +20,14 @@
         display: block;
         width: 375px;
         height: 30%;
+         z-index: 2;
+         position: absolute;
+         bottom: 0;
+         left: 0;
+         width: 768px;
+         height: 40%;
+         object-fit: cover;
+     
     }
 
     .pattern-squiggly-line-top {
@@ -30,6 +38,10 @@
         width: 120px;
         height: 60px;
     }
+
+    .pattern-circles {
+        display: none;
+     }
 
     .main {
         max-width: 375px;
@@ -46,11 +58,12 @@
         height: 30px;
     }
 
+    
     .ticket-title {
         font-size: 1.8rem;
         align-items: center;
         color: var(--clr-neutral-0);
-        margin-top: 2rem;
+        margin-top: 12rem;
         z-index:2;
     }
 
@@ -160,14 +173,6 @@
         z-index: 2;
 
     }
-    .ticket-title {
-        font-size: 1.8rem;
-        align-items: center;
-        color: var(--clr-neutral-0);
-        margin-top: 10rem;
-        z-index:2;
-    }
-
 
     .ticket-header {
         display: flex;

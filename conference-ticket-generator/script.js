@@ -55,6 +55,10 @@
   // this needs to be let because its value changes over time.
   let avatarDataUrl = null;
 
+  uploadContainer.addEventListener('click', (e) => {
+  if (e.target.closest('button, label')) return;
+  avatarInput.click();
+});
   // ---------- generic error helpers ----------
   //A reusable function — instead of repeating "add red border, write the message, 
   // unhide it" for every field, any field can call showError(theInput, theErrorSpan,
@@ -232,7 +236,6 @@
 
   //validateEmail() and validateUsername() follow the identical shape, just swapping in
   //  emailPattern / usernamePattern and their own input/error elements —
-  //  I won't repeat the walkthrough since the logic is line-for-line the same structure.
   function validateName() {
     const value = nameInput.value.trim();
 
