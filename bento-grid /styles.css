@@ -39,10 +39,10 @@ body {
   /* Typography */
   --font-family: "DM Sans", sans-serif;
 
-  --fs-reg: 1.35rem; /* 18px, using rem so it respects user font-size settings */
-  --fs-md: 2.15rem; /* 18px, using rem so it respects user font-size settings */
-  --fs-lg: 2.5rem; /* 18px, using rem so it respects user font-size settings */
-  --fs-xl: 3rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-reg: 1.15rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-md: 1.95rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-lg: 2.3rem; /* 18px, using rem so it respects user font-size settings */
+  --fs-xl: 2.8rem; /* 18px, using rem so it respects user font-size settings */
 
 }
 /* 3. Make images/media behave */
@@ -96,7 +96,9 @@ html {
 
 .bento-grid {
   display: grid;
-  gap:24px;
+  gap:14px;
+  margin-top: 24px;
+  margin-bottom: 24px;
   /*"You can grow as wide as the screen stretches, but the moment you
    hit 1200px, stop growing." This prevents lines of text from becoming
     too long and hard to read on massive desktop monitors.*/
@@ -106,7 +108,7 @@ html {
   This pushes the container directly into the dead center of the
    browser viewport.*/
   margin-inline:auto;
-    grid-template-areas: 
+    /* grid-template-areas: 
   'one'
   'two'
   'three'
@@ -114,39 +116,40 @@ html {
   'five'
   'six'
   'seven'
-  'eight';
+  'eight'; */
   
-    /* @media (width > 960px){
+    @media (width > 960px){
         grid-template-areas: 
         "one two two three"
         "one five six three"
         "four five six three "
         "four seven eight eight";
+    }
          /* " two two "
         "one three"
         "four five  "
         "six seven "
         "eight eight"; 
-    }*/
+    }
     @media (width > 660px){
         grid-template-areas: 
         /* "one two two three"
         "one five six three"
         "four five six three "
         "four seven eight eight"; */
-         " two two "
+         /* " two two "
         "one three"
         "four five  "
         "six seven "
-        "eight eight";
-    }
+        "eight eight"; */
+    /* } */
 }
 
 /* using * to selected all child element from bento-grid(parent) e*/
 .bento-grid > *{
     background-color:var(--bento-card-surface,var(--clr-white));
     padding: var(--bento-card-padding,32px);
-    border-radius:var(--bento-card-radius, 30px);
+    border-radius:var(--bento-card-radius, 20px);
     color: var(--bento-card-foreground, var( --clr-black));
 
     display: grid;
@@ -175,7 +178,7 @@ html {
     --bento-card-foreground: var(--clr-black);
     --heading-span-foreground:var(--clr-purple-500);
     --heading-span-style: italic;
-    --bento-card-image-width:60%;
+    --bento-card-image-width:50%;
     --heading-font-size: var(--fs-md);
 
 
