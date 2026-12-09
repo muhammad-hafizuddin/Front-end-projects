@@ -1,102 +1,135 @@
-# Frontend Mentor - Conference ticket generator
+# Conference Ticket Generator solution
 
-![Design preview for the Conference ticket generator coding challenge](./preview.jpg)
+This is my solution to the Conference Ticket Generator. It is built with plain HTML, CSS and JavaScript, with no frameworks.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for checking out this front-end coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [How it works](#how-it-works)
+  - [What I learned](#what-i-learned)
+  - [Challenges I ran into](#challenges-i-ran-into)
+  - [Continued development](#continued-development)
+  - [AI collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Overview
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+### The challenge
 
-## The challenge
+Users should be able to:
 
-Your challenge is to build out this conference ticket generator and get it looking as close to the design as possible.
+- Complete the form with their details (avatar, full name, email address, GitHub username)
+- Receive validation messages if:
+  - any field is missed
+  - the email address is not formatted correctly
+  - the avatar upload is too big or the wrong image format
+- Complete the form using only the keyboard
+- Have inputs, hints and error messages announced by a screen reader
+- See the generated conference ticket when the form is submitted successfully
+- View the optimal layout for their screen size
+- See hover and focus states for all interactive elements
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+### Screenshot
 
-Your users should be able to: 
+![](https://github.com/muhammad-hafizuddin/Front-end-projects/blob/db1f7a9924af10961862668daf17e7a7bf93bcef/conference-ticket-generator/ticket%20generator.png)
 
-- Complete the form with their details
-- Receive form validation messages if:
-  - Any field is missed
-  - The email address is not formatted correctly
-  - The avatar upload is too big or the wrong image format
-- Complete the form only using their keyboard
-- Have inputs, form field hints, and error messages announced on their screen reader
-- See the generated conference ticket when they successfully submit the form
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+### Links
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
 
-## Where to find everything
+## My process
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Built with
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Semantic HTML5 markup
+- CSS custom properties, Flexbox and media queries
+- Inconsolata font from Google Fonts
+- Vanilla JavaScript: File API, `FileReader`, drag-and-drop events, regular expressions
+- ARIA attributes (`aria-invalid`, `aria-describedby`, `role="alert"`) for accessible errors
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### How it works
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+1. The user picks an image by clicking or dragging a file onto the upload box.
+2. `validateAvatarFile()` checks the file type (PNG or JPEG) and size (500KB maximum).
+3. If the file is valid, `FileReader` turns it into a data URL and the box shows a preview with **Remove image** and **Change image** buttons.
+4. The name, email and GitHub username are validated with regular expressions, on `blur` and while typing once an error is showing.
+5. On submit, every field is validated again. If any fails, focus moves to the first invalid field.
+6. If everything is valid, the form is hidden and the ticket is filled with the user's details, their avatar and a random ticket number.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### What I learned
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+**The File API**
 
-## Building your project
+- A `File` object has `.type` and `.size` (in bytes), so a 500KB limit is `500 * 1024`.
+- `FileReader.readAsDataURL()` reads a file asynchronously. The `onload` callback receives the result as a string that can be used directly as an image `src`.
+- Setting `input.value = ''` is the way to clear a chosen file.
+- For drag and drop, `dragover` and `drop` need `preventDefault()`, otherwise the browser opens the dropped file. Assigning `e.dataTransfer.files` to the input and dispatching a `change` event lets one handler serve both click and drop uploads.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+**Validation**
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- One `showError(input, errorEl, message)` and one `clearError(input, errorEl)` function handle every field, so the validation functions stay short.
+- Regular expressions describe each field's shape. The email pattern only checks for text, an `@`, text, a dot and text:
 
-## Deploying your project
+```js
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+```
 
-As mentioned above, there are many ways to host your project for free. Our recommend hosts are:
+- `.trim()` before checking stops a field containing only spaces from counting as filled in.
+- Validating on submit as well as on blur is needed, because someone can tab straight to the button without touching the fields.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+**Accessibility**
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+- `aria-invalid` tells a screen reader a field currently fails validation, and `aria-describedby` links a field to its hint and error text.
+- `role="alert"` makes an error message announced when it appears.
+- After a failed submit, moving focus to the first invalid field helps keyboard and screen-reader users.
+- Setting text with `textContent` instead of `innerHTML` stops user input from being treated as HTML.
 
-## Create a custom `README.md`
+**CSS and structure**
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- Gradient text uses `background-image`, `background-clip: text` and a transparent text fill.
+- The page background is made of several stacked images (background, lines, squiggles, circles) in a fixed container, with different images for mobile, tablet and desktop.
+- Wrapping the script in an IIFE keeps its variables out of the global scope.
+- Array destructuring in `forEach` let me wire the same blur and input listeners to three fields in one loop:
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+```js
+[
+  [nameInput, nameError, validateName],
+  [emailInput, emailError, validateEmail],
+  [usernameInput, usernameError, validateUsername]
+].forEach(([input, errorEl, validateFn]) => {
+  input.addEventListener('blur', validateFn);
+});
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### Challenges I ran into
 
-## Submitting your solution
+- Matching the ticket shape, text positions and the rotated ticket number at three screen sizes took a lot of trial and error with fixed widths.
+- Keeping two stylesheets (`styles.css` and `mobile.css`) in sync led to duplicated and conflicting rules, such as the same class declared twice with different margins.
+- Making the avatar box behave like a real form field (error styling, focus ring, filled state) when the real input is a hidden file input.
+- Typos in class names (`clas` instead of `class`) and in the visible text broke styles and differed from the design without any error message.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+### Continued development
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+Things I know still need work:
 
-## Sharing your solution
+- Make the file input keyboard-focusable. It is hidden with `display: none`, which removes it from the tab order, so a visually-hidden pattern is needed.
+- Remove `overflow-y: hidden` from `html` so small screens can scroll to the button.
+- Rebuild the CSS mobile-first with `min-width` breakpoints and one stylesheet, and replace fixed pixel widths with `width: 100%` and `max-width`.
+- Add hover and focus styles to the Generate button, and a clearer focus ring on the inputs.
+- Show the avatar error in place of the hint, with an icon, as in the design.
+- Allow more names in the name pattern, for example accented letters and `a/l` or `a/p`.
+- Rewrite the project in React with Tailwind CSS.
 
-There are multiple places you can share your solution:
+### AI collaboration
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+I used Claude as a tutor and code reviewer: to explain concepts, compare my code with the design and point out bugs. It helped most when I wrote the code first and asked why something failed, and least when I copied a solution I could not explain afterwards. Next time I will write the whole first version myself and use AI only after I am stuck.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+## Author
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- GitHub - [@muhammad-hafizuddin](https://github.com/muhammad-hafizuddin)
+- Linkedin - [@muhammad-hafizuddin](www.linkedin.com/in/hafizuddin99)
