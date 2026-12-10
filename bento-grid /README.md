@@ -1,110 +1,96 @@
-# Frontend Mentor - Bento grid
+# Bento Grid
 
-![Design preview for the Bento grid coding challenge](./preview.jpg)
+## Table of contents
 
-## Welcome! 👋
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Challenges I ran into](#challenges-i-ran-into)
+  - [Continued development](#continued-development)
+  - [AI collaboration](#ai-collaboration)
+- [Author](#author)
 
-Thanks for checking out this front-end coding challenge.
+## Overview
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+### The challenge
 
-**To do this challenge, you need a good understanding of HTML and CSS.**
-
-## The challenge
-
-Your challenge is to build out this bento grid and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to: 
+Users should be able to:
 
 - View the optimal layout for the interface depending on their device's screen size
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![](./preview.jpg)
 
-### Expected behaviour
+### Links
 
-The two components in the left column on desktop are placed at the bottom on mobile. This is a good opportunity to practice your CSS Grid placement skills.
+- Live Site URL: [Bento Grid](https://your-bento-grid-url.vercel.app)
 
-## Where to find everything
+## My process
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Built with
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Semantic HTML5 markup
+- CSS custom properties (variables)
+- CSS Grid (`grid-template-areas`)
+- Responsive media queries
+- Google Fonts (DM Sans)
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### What I learned
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+**HTML**
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+- Structuring the eight bento cards with `<section class="card ...">` inside a single `.bento-grid` container keeps the markup clean and semantic while letting CSS Grid handle the desktop placement
+- Using descriptive `alt` attributes for each card's illustration (`create-post`, `five-star`, `schedule-post`, `ai-content`, `multi-platform`, `consistent-schedule`, `audience-growth`, `growth-follower`) makes the content clearer for screen readers
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+**CSS**
 
-## Using AI coding assistants
+- Defining colours (`--clr-purple-100`, `--clr-purple-500`, `--clr-yellow-100`, `--clr-yellow-500`, `--clr-white`, `--clr-black`) and font sizes (`--fs-reg`, `--fs-md`, `--fs-lg`, `--fs-xl`) in `:root` keeps the design tokens consistent across all eight cards
+- Defining scoped custom properties with fallback values on `.bento-grid > *` (such as `--bento-card-surface`, `--bento-card-image-width`, `--bento-card-image-order`, and `--heading-font-size`) lets each `:nth-child()` card override only what it needs without repeating layout rules
+- Mapping named grid areas (`one` through `eight`) inside `@media (width > 960px)` makes the asymmetric desktop layout easy to read and adjust:
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+```css
+.bento-grid {
+  display: grid;
+  gap: 14px;
+  max-inline-size: 1200px;
+  margin-inline: auto;
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+  @media (width > 960px) {
+    grid-template-areas:
+      "one two two three"
+      "one five six three"
+      "four five six three"
+      "four seven eight eight";
+  }
+}
+```
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+- Using `order: var(--bento-card-image-order)` with `-1` flips the visual order so the image appears above the heading on cards 5 and 8 without changing the HTML source order
+- Using `filter: drop-shadow()` wraps a shadow around the silhouette of transparent PNG/WebP graphics instead of drawing a rectangular border like `box-shadow`
+- Using `overflow: clip` cleanly crops oversized illustrations (such as card 3's `180%` image width and card 6's negative bottom margin) without creating hidden scrollbars
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+### Challenges I ran into
 
-## Building your project
+- Getting transparent cutout graphics (like the social platform icons in card 5) to cast a clean shadow without showing a rectangular box around the image file—solved by switching from `box-shadow` to `filter: drop-shadow()`
+- Extending illustrations past the card boundaries on desktop (cards 3, 5, and 6) without breaking the rounded card corners or causing horizontal overflow—solved by combining `overflow: clip` on `.bento-grid > *` with custom image width variables and negative margins
+- Rearranging the desktop column order compared to the mobile stacked order—solved by assigning each card a `grid-area` (`one` to `eight`) and rearranging them with `grid-template-areas` above `960px`
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### Continued development
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- Add a dedicated tablet breakpoint (around `660px` to `960px`) so intermediate screen sizes transition smoothly between the single-column mobile stack and the four-column desktop layout
+- Refactor `:nth-child()` selectors to use the semantic card class names (`.create-card`, `.hero-card`, `.schedule-card`, etc.) already present in `index.html` so styles are not tied to DOM order
+- Add subtle hover transitions or scroll-reveal animations to the bento cards
 
-## Deploying your project
+### AI collaboration
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+I used AI as a tutor while building this: to explain CSS Grid concepts, review my layout code, and help troubleshoot image overflow and shadow issues. It worked best when I structured the HTML and grid areas myself first and then asked targeted questions when an illustration or alignment behaved unexpectedly.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+## Author
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
-
-## Create a custom `README.md`
-
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
-
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
-
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
-
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- GitHub - [@muhammad-hafizuddin](https://github.com/muhammad-hafizuddin)
+- Linkedin - [@muhammad-hafizuddin](www.linkedin.com/in/hafizuddin99)
