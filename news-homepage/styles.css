@@ -44,6 +44,7 @@ h6 {
 ul[role="list"],
 ol[role="list"] {
   list-style: none;
+  
 }
 
 /* ==========================================================================
@@ -125,11 +126,13 @@ header {
   list-style: none;   /* removes bullets */
   margin: 0;
   padding: 0;
+  cursor: pointer;
 }
 
 .header-content li {
   margin: 0;
   padding: 0;
+
 }
 
 .header-content a {
@@ -137,10 +140,11 @@ header {
   color: inherit;
 }
 
-header a:hover{
+.header-content > ul li:hover {
   color: var(--clr-soft-red);
-  cursor: pointer;
+  /* cursor: pointer; */
 }
+
 /*MAIN SECTION*/
 
 main {

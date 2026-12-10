@@ -16,13 +16,30 @@ function openMenu() {
   nav.removeAttribute('inert');
 
 }
+const MOBILE_QUERY = window.matchMedia('(max-width: 480px)');
+
+function syncInertState() {
+  if (!MOBILE_QUERY.matches) {
+    // Desktop: navigation is visible, never inert
+    nav.removeAttribute('inert');
+    return;
+  }
+
+  // Mobile: inert only while drawer is closed
+  const isClosed = !nav.classList.contains('is-open');
+  if (isClosed) {
+    nav.setAttribute('inert', '');
+  } else {
+    nav.removeAttribute('inert');
+  }
+}
 
 // Hide the menu
 function closeMenu() {
   nav.classList.remove('is-open');
   overlay.classList.remove('is-open');
   menuBtn.setAttribute('aria-expanded', 'false');
-  nav.setAttribute('inert', '');
+  syncInertState();
 
 }
 
