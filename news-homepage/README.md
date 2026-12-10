@@ -1,107 +1,104 @@
-# Frontend Mentor - News homepage
+# News Homepage
 
-![Design preview for the News homepage coding challenge](preview.jpg)
+## Table of contents
 
-## Welcome! 👋
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [What I learned](#what-i-learned)
+  - [Challenges I ran into](#challenges-i-ran-into)
+  - [Continued development](#continued-development)
+  - [AI collaboration](#ai-collaboration)
+- [Author](#author)
 
-Thanks for checking out this front-end coding challenge.
+## Overview
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+### The challenge
 
-**To do this challenge, you need a good understanding of HTML and CSS, and basic JavaScript.**
-
-## The challenge
-
-Your challenge is to build out this news website homepage and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-Your users should be able to:
+Users should be able to:
 
 - View the optimal layout for the interface depending on their device's screen size
 - See hover and focus states for all interactive elements on the page
 
-### Want some support on the challenge? 
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![](https://github.com/muhammad-hafizuddin/Front-end-projects/blob/1a4d6b971db6cd3311e6e927d11cb0509814ea57/news-homepage/new_home_page.png)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+- Live Site URL: [News Homepage](https://your-news-homepage-url.vercel.app)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+## My process
 
-If you would like the Figma design file to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Built with
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- Semantic HTML5 markup (`<header>`, `<nav>`, `<main>`, `<section>`, `<aside>`, `<article>`, `<footer>`)
+- `<picture>` and `<source>` for responsive art-directed hero images
+- CSS custom properties (variables)
+- CSS Grid & Flexbox
+- Responsive media queries (`max-width: 480px`)
+- Vanilla JavaScript (DOM manipulation, `window.matchMedia`, keyboard & resize events)
+- Google Fonts (Inter)
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+### What I learned
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+**HTML**
 
-## Using AI coding assistants
+- Using the `<picture>` element with `<source media="(max-width: 480px)" srcset="assets/images/image-web-3-mobile.jpg">` serves the mobile-cropped hero image on small screens while falling back to the desktop image on wider viewports.
+- Adding accessibility attributes (`aria-label`, `aria-expanded`, and `aria-controls="primary-nav"`) to the mobile menu buttons makes the off-canvas drawer understandable for screen readers.
+- Understanding the **`inert` boolean attribute**: adding `inert` to a closed mobile navigation drawer disables clicks, pointer/hover events, keyboard `Tab` focus, and screen-reader access for hidden off-screen links until the menu opens.
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+**CSS**
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+- Defining colour tokens (`--clr-soft-orange`, `--clr-soft-red`, `--clr-off-white`, `--clr-grayish-blue`, `--clr-dark-grayish-blue`, `--clr-very-dark-blue`) and a fluid `rem` typography scale in `:root` keeps styles consistent across the header, hero section, sidebar, and numbered footer cards.
+- Combining a 2-column CSS Grid (`grid-template-columns: 2fr 1fr`) on `<main>` with a 3-column CSS Grid (`grid-template-columns: repeat(3, 1fr)`) on `.footer`, then collapsing both to `1fr` on mobile (`max-width: 480px`).
+- Building a sliding mobile drawer with `position: fixed`, `transform: translateX(100%)` -> `translateX(0)`, and a dimmed `.nav-overlay` backdrop.
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+**JavaScript**
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+- Synchronizing the `inert` boolean attribute with both the mobile breakpoint (`window.matchMedia('(max-width: 480px)')`) and the drawer's `.is-open` state so desktop navigation stays interactive while closed mobile drawers remain inaccessible to background tabbing:
 
-## Building your project
+```js
+const MOBILE_QUERY = window.matchMedia('(max-width: 480px)');
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+function syncInertState() {
+  if (!MOBILE_QUERY.matches) {
+    // Desktop: navigation is visible, never inert
+    nav.removeAttribute('inert');
+    return;
+  }
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+  // Mobile: inert only while drawer is closed
+  const isClosed = !nav.classList.contains('is-open');
+  if (isClosed) {
+    nav.setAttribute('inert', '');
+  } else {
+    nav.removeAttribute('inert');
+  }
+}
+```
 
-## Deploying your project
+- Supporting multiple ways to dismiss the mobile navigation drawer: clicking the close button (`×`), clicking the dimmed backdrop overlay, pressing the `Escape` key, or resizing the browser window past `480px`.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+### Challenges I ran into
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+- **Hardcoding `inert` on `<nav>` broke desktop hover and pointer styling:** Leaving `inert` directly in the HTML markup disabled pointer interaction on desktop widths (`> 480px`), preventing `:hover` color changes and `cursor: pointer` from appearing on the header navigation links. Solved by removing `inert` from the initial HTML and managing it dynamically in JavaScript with `syncInertState()` and `window.matchMedia('(max-width: 480px)')`.
+- **Ensuring `syncInertState()` runs on initial load and viewport changes:** Calling `syncInertState()` on page load and listening for viewport changes keeps the attribute accurate when switching between mobile and desktop widths without reloading.
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+### Continued development
 
-## Create a custom `README.md`
+- Call `syncInertState()` on initial page load and listen to `MOBILE_QUERY.addEventListener('change', syncInertState)` so the mobile drawer starts `inert` automatically on small screens without needing a hardcoded attribute in HTML.
+- Add `:focus-visible` outlines alongside `:hover` styles for all navigation links, the `Read more` button, and article headings to strengthen keyboard accessibility.
+- Add an intermediate tablet breakpoint (between `481px` and `900px`) so the 2-column hero/aside layout and 3-column footer don't feel cramped before reaching `480px`.
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+### AI collaboration
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+I used AI as a tutor while building this: to debug why hover styles were blocked on the desktop navigation bar, understand how the HTML `inert` boolean attribute affects pointer and focus behavior, and structure responsive JavaScript state syncing with `matchMedia`. It worked best when I built the layout and drawer toggle first and then asked targeted questions when an attribute caused unexpected side effects.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+## Author
 
-## Submitting your solution
-
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
-
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
-
-## Sharing your solution
-
-There are multiple places you can share your solution:
-
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
-
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
-
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
-
-## Got feedback for us?
-
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
-
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
-
-**Have fun building!** 🚀
+- GitHub - [@muhammad-hafizuddin](https://github.com/muhammad-hafizuddin)
+- Linkedin - [@muhammad-hafizuddin](www.linkedin.com/in/hafizuddin99)
