@@ -96,53 +96,30 @@ html {
 
 .bento-grid {
   display: grid;
-  gap:14px;
-  margin-top: 24px;
-  margin-bottom: 24px;
-  /*"You can grow as wide as the screen stretches, but the moment you
-   hit 1200px, stop growing." This prevents lines of text from becoming
-    too long and hard to read on massive desktop monitors.*/
-  max-inline-size:1200px;
-/*t takes all the leftover empty space on both the left and right sides
- of your 1200px container and divides it completely evenly.
-  This pushes the container directly into the dead center of the
-   browser viewport.*/
-  margin-inline:auto;
-    /* grid-template-areas: 
-  'one'
-  'two'
-  'three'
-  'four'
-  'five'
-  'six'
-  'seven'
-  'eight'; */
-  
-    @media (width > 960px){
-        grid-template-areas: 
-        "one two two three"
-        "one five six three"
-        "four five six three "
-        "four seven eight eight";
-    }
-         /* " two two "
-        "one three"
-        "four five  "
-        "six seven "
-        "eight eight"; 
-    }
-    @media (width > 660px){
-        grid-template-areas: 
-        /* "one two two three"
-        "one five six three"
-        "four five six three "
-        "four seven eight eight"; */
-         /* " two two "
-        "one three"
-        "four five  "
-        "six seven "
-        "eight eight"; */
-    /* } */
+  gap: 14px;
+  padding-inline: 16px;
+  margin-block: 24px;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "two"
+    "five"
+    "six"
+    "three"
+    "eight"
+    "seven"
+    "one"
+    "four";
+
+  @media (width > 960px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "one two two three"
+      "one five six three"
+      "four five six three"
+      "four seven eight eight";
+  }
 }
 
 /* using * to selected all child element from bento-grid(parent) e*/
