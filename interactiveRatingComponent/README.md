@@ -31,7 +31,7 @@ Users should be able to:
 
 ### Links
 
-- Live Site URL: [Interactive Rating Component](https://your-interactive-rating-url.vercel.app)
+- Live Site URL: [Interactive Rating Component](https://interactive-rating-component-eta-liart.vercel.app)
 
 ## My process
 
