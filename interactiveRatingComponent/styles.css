@@ -92,7 +92,8 @@
       color: var(--Light-grey);
     }
 
-    .rating:active {
+    .rating:active,
+    .rating.selected {
       background-color: var(--Orange);
       color: var(--Dark-Blue);
     }
