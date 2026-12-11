@@ -29,7 +29,7 @@ Users should be able to:
 
 ### Links
 
-- Live Site URL: [News Homepage](https://your-news-homepage-url.vercel.app)
+- Live Site URL: [News Homepage](https://news-homepage-mu-six.vercel.app)
 
 ## My process
 
