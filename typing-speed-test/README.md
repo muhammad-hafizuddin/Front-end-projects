@@ -43,8 +43,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Add solution URL here](https://github.com/muhammad-hafizuddin/FrontEndMentorExercise)
-- Live Site URL: [Add live site URL here](https://your-live-site-url.com)
+- Live Site URL: [Typing speed test](https://typing-speed-test-beryl-tau.vercel.app)
 
 ## My process
 
