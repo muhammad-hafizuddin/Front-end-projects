@@ -28,7 +28,7 @@ Users should be able to:
 
 ### Links
 
-* Live Site URL: [Bento Grid](https://your-bento-grid-url.vercel.app)
+* Live Site URL: [Bento Grid](https://grid-bento-one.vercel.app)
 
 ## My process
 
